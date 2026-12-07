@@ -8,7 +8,7 @@ ZentrixPad is an independent Windows desktop launcher built with Electron, React
 
 > ZentrixPad is a community project. It is not affiliated with Mojang Studios, Microsoft, FabricMC, QuiltMC or Modrinth.
 
-## 1.1.1 features
+## 1.1.2 features
 
 | Area | Included |
 |---|---|
@@ -26,14 +26,14 @@ ZentrixPad is an independent Windows desktop launcher built with Electron, React
 
 ## Download
 
-The download-page source is [docs/index.html](docs/index.html). It checks the latest GitHub Release and resolves the Windows x64 installer when the release is accessible.
+The download-page source is [docs/index.html](docs/index.html). It automatically lists successful, unexpired Windows build artifacts from GitHub Actions. Each version links directly to its matching artifact download page.
 
 To publish with GitHub Pages, open **Settings → Pages**, choose **GitHub Actions** as the source, then run the **Deploy ZentrixPad download page** workflow. For private repositories, Pages availability and visibility depend on the repository plan and settings. This project does not change repository visibility.
 
 A Windows release is published when a version tag is pushed:
 
-    git tag v1.1.1
-    git push origin v1.1.1
+    git tag v1.1.2
+    git push origin v1.1.2
 
 ## Mod Installer
 
@@ -45,7 +45,7 @@ A Windows release is published when a version tag is pushed:
 
 ### Compatibility
 
-The integrated loader installer supports **Fabric** and **Quilt** in 1.1.1. Forge and NeoForge profiles are not implemented in this release. Do not mix mods built for different loaders. Some Fabric mods also require Fabric API or other dependencies; required Modrinth dependencies are installed when declared by the project.
+The integrated loader installer supports **Fabric** and **Quilt** in 1.1.2. Forge and NeoForge profiles are not implemented in this release. Do not mix mods built for different loaders. Some Fabric mods also require Fabric API or other dependencies; required Modrinth dependencies are installed when declared by the project.
 
 Modrinth metadata is retrieved through its public API. Files are downloaded from HTTPS Modrinth CDN URLs and verified against the supplied SHA-1 hash.
 
