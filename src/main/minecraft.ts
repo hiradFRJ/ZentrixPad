@@ -10,6 +10,7 @@ import type {
   CreateInstanceInput,
   InstanceConfig,
   InstallProgress,
+  LocalAccount,
   MinecraftVersionInfo,
   UpdateInstanceInput,
   VersionCatalog
@@ -42,7 +43,7 @@ async function fetchManifest(signal?: AbortSignal): Promise<MojangVersionManifes
 
   const response = await fetch(MANIFEST_URL, {
     signal: requestSignal,
-    headers: { "User-Agent": "ZentrixPad/1.0.0" }
+    headers: { "User-Agent": "ZentrixPad/1.0.1" }
   });
   if (!response.ok) {
     throw new Error(`Could not load Mojang's version list (HTTP ${response.status}).`);
@@ -352,7 +353,7 @@ async function checkJavaVersion(
 
 export async function launchInstance(
   id: string,
-  accessToken: string,
+  account: LocalAccount,
   onProgress: (progress: InstallProgress) => void,
   onExit: (event: { instanceId: string; code: number | null; signal: NodeJS.Signals | null }) => void
 ): Promise<void> {
@@ -389,11 +390,11 @@ export async function launchInstance(
       resourcePath: getPaths().runtime,
       javaPath,
       version: resolved,
-      accessToken,
-      gameProfile: { id: await getPublicAccountId(), name: await getPublicAccountName() },
+      userType: "legacy",
+      gameProfile: { id: account.id, name: account.name },
       launcherName: "ZentrixPad",
       launcherBrand: "ZentrixPad",
-      versionType: "ZentrixPad 1.0.0",
+      versionType: "ZentrixPad 1.0.1",
       minMemory: instance.minMemory,
       maxMemory: instance.maxMemory,
       extraJVMArgs: instance.extraJvmArgs
@@ -435,24 +436,6 @@ export async function launchInstance(
   } finally {
     activeOperations.delete(id);
   }
-}
-
-async function getPublicAccountId(): Promise<string> {
-  const account = await readJson<{ id: string } | null>(
-    getPaths().accountFile,
-    null
-  );
-  if (!account?.id) throw new Error("Sign in to your Microsoft account before launching.");
-  return account.id;
-}
-
-async function getPublicAccountName(): Promise<string> {
-  const account = await readJson<{ name: string } | null>(
-    getPaths().accountFile,
-    null
-  );
-  if (!account?.name) throw new Error("Sign in to your Microsoft account before launching.");
-  return account.name;
 }
 
 export async function openInstanceDirectory(id: string): Promise<string> {

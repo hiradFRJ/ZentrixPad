@@ -1,13 +1,12 @@
 import { contextBridge, ipcRenderer } from "electron";
 import type {
-  AuthProgress,
   BootstrapData,
   CreateInstanceInput,
   GameExitEvent,
   InstallProgress,
   InstanceConfig,
   LauncherSettings,
-  PublicAccount,
+  LocalAccount,
   UpdateInstanceInput,
   VersionCatalog,
   ZentrixApi
@@ -27,8 +26,9 @@ const api: ZentrixApi = {
     ipcRenderer.invoke("instance:launch", id) as Promise<void>,
   cancelInstance: (id: string) =>
     ipcRenderer.invoke("instance:cancel", id) as Promise<void>,
-  signIn: () => ipcRenderer.invoke("auth:sign-in") as Promise<PublicAccount>,
-  signOut: () => ipcRenderer.invoke("auth:sign-out") as Promise<void>,
+  createLocalAccount: (name: string) =>
+    ipcRenderer.invoke("account:create-local", name) as Promise<LocalAccount>,
+  signOut: () => ipcRenderer.invoke("account:clear") as Promise<void>,
   saveSettings: (settings: LauncherSettings) =>
     ipcRenderer.invoke("settings:save", settings) as Promise<LauncherSettings>,
   chooseJava: () => ipcRenderer.invoke("system:choose-java") as Promise<string | null>,
@@ -43,11 +43,6 @@ const api: ZentrixApi = {
     const listener = (_event: Electron.IpcRendererEvent, value: InstallProgress) => callback(value);
     ipcRenderer.on("install:progress", listener);
     return () => ipcRenderer.removeListener("install:progress", listener);
-  },
-  onAuthProgress: (callback: (progress: AuthProgress) => void) => {
-    const listener = (_event: Electron.IpcRendererEvent, value: AuthProgress) => callback(value);
-    ipcRenderer.on("auth:progress", listener);
-    return () => ipcRenderer.removeListener("auth:progress", listener);
   },
   onGameExit: (callback: (event: GameExitEvent) => void) => {
     const listener = (_event: Electron.IpcRendererEvent, value: GameExitEvent) => callback(value);

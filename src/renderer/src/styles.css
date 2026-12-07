@@ -401,3 +401,12 @@ button:disabled { opacity: .48; cursor: not-allowed !important; }
   .instance-row { gap: 7px; padding: 10px 8px; }
   .status-tag { display: none; }
 }
+
+.local-account-form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.local-account-description { min-width: 180px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.local-account-description strong { color: var(--text); font-size: 10px; }
+.local-account-description span { color: var(--muted); font-size: 9px; }
+.local-account-controls { width: min(390px, 100%); display: flex; align-items: center; gap: 8px; }
+.local-account-controls input { min-width: 0; flex: 1; }
+.local-account-controls .secondary-button { min-height: 37px; }
+.local-account-note { margin-top: 12px; }

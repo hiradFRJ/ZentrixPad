@@ -39,7 +39,6 @@ import {
   Zap
 } from "lucide-react";
 import type {
-  AuthProgress,
   BootstrapData,
   InstanceConfig,
   InstallProgress,
@@ -92,9 +91,8 @@ function App() {
   const [versions, setVersions] = useState<MinecraftVersionInfo[]>([]);
   const [latestRelease, setLatestRelease] = useState("Loading…");
   const [account, setAccount] = useState<BootstrapData["account"]>(null);
-  const [authConfigured, setAuthConfigured] = useState(false);
-  const [authBusy, setAuthBusy] = useState(false);
-  const [authProgress, setAuthProgress] = useState<AuthProgress | null>(null);
+  const [localAccountName, setLocalAccountName] = useState("Player");
+  const [localAccountBusy, setLocalAccountBusy] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState("");
   const [instanceJvmDraft, setInstanceJvmDraft] = useState("");
@@ -161,9 +159,6 @@ function App() {
         }, 4500);
       }
     });
-    const removeAuthListener = window.zentrix.onAuthProgress((progress) => {
-      if (active) setAuthProgress(progress);
-    });
     const removeExitListener = window.zentrix.onGameExit((event) => {
       if (!active) return;
       setBusyInstanceId(null);
@@ -184,7 +179,7 @@ function App() {
         setSettings(data.settings);
         setInstances(data.instances);
         setAccount(data.account);
-        setAuthConfigured(data.authConfigured);
+        setLocalAccountName(data.account?.name ?? "Player");
         setLatestRelease(data.latestRelease);
         setSelectedId(data.instances[0]?.id ?? null);
         applyTheme(data.settings.theme);
@@ -209,7 +204,6 @@ function App() {
     return () => {
       active = false;
       removeInstallListener();
-      removeAuthListener();
       removeExitListener();
     };
   }, []);
@@ -252,7 +246,8 @@ function App() {
 
   async function handleLaunch(instance: InstanceConfig) {
     if (!account) {
-      notify("Connect a Microsoft account before launching Minecraft.", "info");
+      notify("Create a Local Account in Settings before launching Minecraft.", "info");
+      setPage("settings");
       return;
     }
     if (busyInstanceId) return;
@@ -334,23 +329,17 @@ function App() {
     }
   }
 
-  async function handleSignIn() {
-    if (!authConfigured) {
-      notify("Microsoft sign-in needs MICROSOFT_CLIENT_ID to be configured by the developer.", "info");
-      return;
-    }
-    setAuthBusy(true);
-    setAuthProgress({ message: "Starting secure Microsoft sign-in…" });
+  async function handleCreateLocalAccount() {
+    setLocalAccountBusy(true);
     try {
-      const nextAccount = await window.zentrix.signIn();
+      const nextAccount = await window.zentrix.createLocalAccount(localAccountName);
       setAccount(nextAccount);
-      setAuthProgress(null);
-      notify(`Welcome, ${nextAccount.name}!`, "success");
+      setLocalAccountName(nextAccount.name);
+      notify(`Local profile ${nextAccount.name} is ready.`, "success");
     } catch (error) {
-      setAuthProgress(null);
-      notify(error instanceof Error ? error.message : "Microsoft sign-in failed.", "error");
+      notify(error instanceof Error ? error.message : "Could not create the Local Account.", "error");
     } finally {
-      setAuthBusy(false);
+      setLocalAccountBusy(false);
     }
   }
 
@@ -443,7 +432,7 @@ function App() {
         <div className="brand-lockup">
           <div className="brand-mark"><Sparkles size={18} strokeWidth={2.2} /></div>
           <span className="brand-name">Zentrix<span>Pad</span></span>
-          <span className="brand-version">1.0.0</span>
+          <span className="brand-version">1.0.1</span>
         </div>
         <div className="titlebar-center"><span className="titlebar-dot" /> MINECRAFT JAVA LAUNCHER</div>
         <div className="window-actions">
@@ -525,7 +514,7 @@ function App() {
                   <div className="hero-glow hero-glow-one" />
                   <div className="hero-glow hero-glow-two" />
                   <div className="hero-content">
-                    <div className="hero-tag"><Sparkles size={13} /> ZENTRIXPAD 1.0.0</div>
+                    <div className="hero-tag"><Sparkles size={13} /> ZENTRIXPAD 1.0.1</div>
                     <h2>One launcher.<br /><span>Every adventure.</span></h2>
                     <p>Keep versions, settings and game files organized in one beautifully simple place.</p>
                     <button className="hero-button" onClick={openCreateDialog}>Create your first instance <ArrowRight size={16} /></button>
@@ -667,8 +656,35 @@ function App() {
                   </div>
 
                   <div className="settings-card account-settings">
-                    <div className="settings-card-heading"><div className="settings-card-icon green"><ShieldCheck size={18} /></div><div><h3>Microsoft account</h3><p>Secure sign-in for your owned Minecraft Java Edition.</p></div></div>
-                    {account ? <div className="connected-account"><div className="account-avatar"><UserRound size={18} /></div><div><strong>{account.name}</strong><span>Connected · Minecraft profile verified</span></div><button className="secondary-button" onClick={() => void handleSignOut()}>Sign out</button></div> : <div className="connect-account"><div><strong>No account connected</strong><span>{authConfigured ? "Sign in with Microsoft to play." : "Microsoft app configuration is needed before sign-in can be enabled."}</span></div><button className="secondary-button" disabled={!authConfigured || authBusy} onClick={() => void handleSignIn()}>{authBusy ? <Loader2 size={15} className="spin" /> : <UserRound size={15} />} Sign in</button></div>}
+                    <div className="settings-card-heading"><div className="settings-card-icon green"><UserRound size={18} /></div><div><h3>Local Account</h3><p>Create an offline player profile. No Microsoft login, email, or password.</p></div></div>
+                    {account ? (
+                      <div className="connected-account">
+                        <div className="account-avatar"><UserRound size={18} /></div>
+                        <div><strong>{account.name}</strong><span>Local profile · Offline UUID active</span></div>
+                        <button className="secondary-button" onClick={() => void handleSignOut()}>Remove profile</button>
+                      </div>
+                    ) : (
+                      <div className="local-account-form">
+                        <div className="local-account-description"><strong>Choose your player name</strong><span>Use 3–16 letters, numbers, or underscores.</span></div>
+                        <div className="local-account-controls">
+                          <input
+                            className="number-input"
+                            type="text"
+                            autoComplete="off"
+                            maxLength={16}
+                            value={localAccountName}
+                            onChange={(event) => setLocalAccountName(event.target.value)}
+                            onKeyDown={(event) => { if (event.key === "Enter") void handleCreateLocalAccount(); }}
+                            placeholder="PlayerName"
+                          />
+                          <button className="secondary-button" disabled={localAccountBusy || !localAccountName.trim()} onClick={() => void handleCreateLocalAccount()}>
+                            {localAccountBusy ? <Loader2 size={15} className="spin" /> : <Plus size={15} />}
+                            Create Local Account
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                    <div className="field-hint local-account-note">Local profiles work in single-player and on servers configured for offline-mode. Servers requiring Microsoft authentication will not accept this profile.</div>
                   </div>
 
                   <div className="settings-footer"><span><ShieldCheck size={14} /> Your tokens are encrypted using Windows secure credential storage.</span><button className="primary-button" onClick={() => void handleSettingsSave()} disabled={settingsSaving}>{settingsSaving ? <Loader2 size={16} className="spin" /> : <Check size={16} />} Save settings</button></div>
@@ -676,7 +692,7 @@ function App() {
               </section>
             )}
 
-            <footer className="app-footer"><span>ZENTRIXPAD <b>1.0.0</b></span><span>Independent community project · Not affiliated with Mojang or Microsoft</span><button onClick={() => void window.zentrix.openExternal("https://github.com/hiradFRJ/ZentrixPad")}>Help & feedback <ExternalLink size={12} /></button></footer>
+            <footer className="app-footer"><span>ZENTRIXPAD <b>1.0.1</b></span><span>Independent community project · Not affiliated with Mojang or Microsoft</span><button onClick={() => void window.zentrix.openExternal("https://github.com/hiradFRJ/ZentrixPad")}>Help & feedback <ExternalLink size={12} /></button></footer>
           </div>
         </main>
       </div>
@@ -706,17 +722,6 @@ function App() {
             <div className="modal-actions"><button className="secondary-button" onClick={() => setCreateOpen(false)}>Cancel</button><button className="primary-button" disabled={!createName.trim() || !createVersion} onClick={() => void handleCreateInstance()}>Create instance <ArrowRight size={15} /></button></div>
             <div className="modal-footnote"><ShieldCheck size={13} /> Version metadata is provided by Mojang's official manifest.</div>
           </div>
-        </div>
-      )}
-
-      {authBusy && authProgress && (
-        <div className="auth-floating">
-          <div className="auth-spinner"><Loader2 className="spin" size={18} /></div>
-          <div className="auth-content"><strong>Microsoft sign-in</strong><span>{authProgress.message}</span>
-            {authProgress.userCode && <div className="device-code">{authProgress.userCode}</div>}
-            {authProgress.verificationUri && <button className="text-button" onClick={() => void window.zentrix.openExternal(authProgress.verificationUri!)}>Open Microsoft sign-in <ExternalLink size={13} /></button>}
-          </div>
-          <button className="icon-button" aria-label="Dismiss" onClick={() => setAuthProgress(null)}><X size={15} /></button>
         </div>
       )}
 

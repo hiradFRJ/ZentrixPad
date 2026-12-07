@@ -39,17 +39,17 @@ export interface LauncherSettings {
   extraJvmArgs: string;
 }
 
-export interface PublicAccount {
+export interface LocalAccount {
   id: string;
   name: string;
-  expiresAt: number;
+  type: "local";
+  createdAt: string;
 }
 
 export interface BootstrapData {
   settings: LauncherSettings;
   instances: InstanceConfig[];
-  account: PublicAccount | null;
-  authConfigured: boolean;
+  account: LocalAccount | null;
   appVersion: string;
   latestRelease: string;
 }
@@ -74,12 +74,6 @@ export interface InstallProgress {
   percent: number;
 }
 
-export interface AuthProgress {
-  message: string;
-  userCode?: string;
-  verificationUri?: string;
-}
-
 export interface GameExitEvent {
   instanceId: string;
   code: number | null;
@@ -94,7 +88,7 @@ export interface ZentrixApi {
   deleteInstance(id: string): Promise<void>;
   launchInstance(id: string): Promise<void>;
   cancelInstance(id: string): Promise<void>;
-  signIn(): Promise<PublicAccount>;
+  createLocalAccount(name: string): Promise<LocalAccount>;
   signOut(): Promise<void>;
   saveSettings(settings: LauncherSettings): Promise<LauncherSettings>;
   chooseJava(): Promise<string | null>;
@@ -104,6 +98,5 @@ export interface ZentrixApi {
   toggleMaximizeWindow(): void;
   closeWindow(): void;
   onInstallProgress(callback: (progress: InstallProgress) => void): () => void;
-  onAuthProgress(callback: (progress: AuthProgress) => void): () => void;
   onGameExit(callback: (event: GameExitEvent) => void): () => void;
 }

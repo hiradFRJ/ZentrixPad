@@ -6,12 +6,9 @@ import type {
   UpdateInstanceInput
 } from "../shared/types";
 import {
-  clearExpiredSession,
-  getPublicAccount,
-  isMicrosoftAuthConfigured,
-  signIn,
-  signOut,
-  getMinecraftAccessToken
+  createLocalAccount,
+  getLocalAccount,
+  signOut
 } from "./auth";
 import {
   cancelInstance,
@@ -76,14 +73,13 @@ function registerIpc(): void {
     const [settings, instances, account] = await Promise.all([
       getSettings(),
       getInstances(),
-      getPublicAccount()
+      getLocalAccount()
     ]);
 
     return {
       settings,
       instances,
       account,
-      authConfigured: isMicrosoftAuthConfigured(),
       appVersion: app.getVersion(),
       latestRelease: "Loading…"
     };
@@ -106,10 +102,13 @@ function registerIpc(): void {
   });
 
   ipcMain.handle("instance:launch", async (_event, id: string) => {
-    const token = await getMinecraftAccessToken();
+    const account = await getLocalAccount();
+    if (!account) {
+      throw new Error("Create a Local Account before launching Minecraft.");
+    }
     await launchInstance(
       id,
-      token,
+      account,
       (progress) => send("install:progress", progress),
       (event) => send("game:exit", event)
     );
@@ -119,11 +118,11 @@ function registerIpc(): void {
     cancelInstance(id);
   });
 
-  ipcMain.handle("auth:sign-in", async () => {
-    return signIn((progress) => send("auth:progress", progress));
+  ipcMain.handle("account:create-local", async (_event, name: string) => {
+    return createLocalAccount(name);
   });
 
-  ipcMain.handle("auth:sign-out", async () => {
+  ipcMain.handle("account:clear", async () => {
     await signOut();
   });
 
@@ -171,7 +170,6 @@ function registerIpc(): void {
 app.whenReady().then(async () => {
   app.setAppUserModelId("ir.zentrixpad.launcher");
   await initializeStore();
-  await clearExpiredSession();
   registerIpc();
   await createWindow();
 

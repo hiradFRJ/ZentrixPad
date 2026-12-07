@@ -1,6 +1,6 @@
 {
   "name": "zentrixpad",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "A modern Minecraft Java Edition launcher.",
   "author": "ZentrixPad",
@@ -11,14 +11,12 @@
     "dev": "electron-vite dev",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && electron-vite build",
-    "dist:win": "npm run build && electron-builder --win nsis --x64",
-    "dist:dir": "npm run build && electron-builder --dir"
+    "dist:win": "npm run build && electron-builder --win nsis --x64 --publish never",
+    "dist:dir": "npm run build && electron-builder --dir --publish never"
   },
   "dependencies": {
-    "@azure/msal-node": "3.8.10",
     "@xmcl/core": "2.15.1",
     "@xmcl/installer": "6.1.2",
-    "@xmcl/user": "4.4.2",
     "lucide-react": "1.88.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
