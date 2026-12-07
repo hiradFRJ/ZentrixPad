@@ -1,0 +1,67 @@
+{
+  "name": "zentrixpad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A modern Minecraft Java Edition launcher.",
+  "author": "ZentrixPad",
+  "license": "MIT",
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && electron-vite build",
+    "dist:win": "npm run build && electron-builder --win nsis --x64",
+    "dist:dir": "npm run build && electron-builder --dir"
+  },
+  "dependencies": {
+    "@azure/msal-node": "3.8.10",
+    "@xmcl/core": "2.16.3",
+    "@xmcl/installer": "6.4.0",
+    "@xmcl/user": "4.4.2",
+    "lucide-react": "1.88.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.1.1",
+    "electron": "45.6.1",
+    "electron-builder": "26.16.1",
+    "electron-vite": "6.0.0",
+    "typescript": "5.9.3",
+    "vite": "7.2.2"
+  },
+  "build": {
+    "appId": "ir.zentrixpad.launcher",
+    "productName": "ZentrixPad",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "ZentrixPad-${version}-Setup-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ZentrixPad",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
