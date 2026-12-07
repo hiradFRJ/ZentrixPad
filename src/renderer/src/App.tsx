@@ -3,6 +3,7 @@ import {
   AlertCircle,
   ArrowDownToLine,
   BookOpen,
+  PackageOpen,
   ArrowRight,
   Boxes,
   Check,
@@ -47,6 +48,9 @@ import type {
   MinecraftVersionInfo,
   ThemeMode,
   AppLanguage,
+  ModLoaderType,
+  ModrinthProject,
+  InstalledMod,
   ZentrixApi
 } from "../../shared/types";
 
@@ -56,7 +60,7 @@ declare global {
   }
 }
 
-type Page = "home" | "instances" | "settings";
+type Page = "home" | "instances" | "mods" | "settings";
 type Toast = { type: "success" | "error" | "info"; message: string };
 
 const faTranslations: Record<string, string> = {
@@ -197,6 +201,47 @@ const faTranslations: Record<string, string> = {
   "Set up profile": "ساخت پروفایل",
   "Create a player profile before your first launch.": "قبل از اولین اجرا، یک پروفایل بازیکن بساز.",
   "Set up account": "تنظیم حساب",
+  "Mods": "مودها",
+  "MODS": "مودها",
+  "Mod Installer": "نصب‌کنندهٔ مود",
+  "Browse and install compatible mods for this game profile.": "مودهای سازگار با این نسخهٔ بازی را پیدا و نصب کن.",
+  "Choose an instance": "یک نسخهٔ بازی انتخاب کن",
+  "Install Fabric": "نصب Fabric",
+  "Install Quilt": "نصب Quilt",
+  "Recommended": "پیشنهادی",
+  "Popular mod loader with a large ecosystem.": "لودر محبوب با مجموعهٔ بزرگی از مودها.",
+  "Lightweight loader compatible with many Fabric mods.": "لودر سبک که با بسیاری از مودهای Fabric سازگار است.",
+  "Loader version is selected automatically for this Minecraft version.": "نسخهٔ مناسب Loader برای این نسخهٔ ماینکرفت خودکار انتخاب می‌شود.",
+  "Search Modrinth": "جست‌وجو در Modrinth",
+  "Search mods by name…": "جست‌وجوی مود با نام…",
+  "Search": "جست‌وجو",
+  "Installed mods": "مودهای نصب‌شده",
+  "Update all": "به‌روزرسانی همه",
+  "No mods installed yet.": "هنوز مودی نصب نشده است.",
+  "No mods found. Try another search.": "مودی پیدا نشد؛ عبارت دیگری را جست‌وجو کن.",
+  "Installed": "نصب‌شده",
+  "Remove": "حذف",
+  "Auto version": "نسخهٔ خودکار",
+  "Automatically selects the newest build compatible with this Minecraft version and loader.": "جدیدترین نسخهٔ سازگار با نسخهٔ ماینکرفت و Loader را خودکار انتخاب می‌کند.",
+  "Loader": "لودر",
+  "Changing your name creates a new offline player identity.": "تغییر نام، شناسهٔ آفلاین بازیکن را هم تغییر می‌دهد.",
+  "Save name": "ذخیرهٔ نام",
+  "This is an offline profile, not a Microsoft account.": "این پروفایل آفلاین است و حساب مایکروسافت نیست.",
+  "Changing the profile name may make existing worlds treat you as a new player.": "با تغییر نام، ممکن است دنیاهای قبلی تو را بازیکن جدیدی در نظر بگیرند.",
+  "Your settings and profile are stored on this device.": "تنظیمات و پروفایل تو روی همین دستگاه ذخیره می‌شوند.",
+  "Install Fabric or Quilt first to browse mods.": "برای دیدن مودها ابتدا Fabric یا Quilt را نصب کن.",
+  "Search results": "نتایج جست‌وجو",
+  "Could not load mods.": "بارگذاری مودها انجام نشد.",
+  "Could not install this mod.": "نصب این مود انجام نشد.",
+  "Could not remove this mod.": "حذف این مود انجام نشد.",
+  "Could not install the loader.": "نصب Loader انجام نشد.",
+  "All mods are up to date.": "همهٔ مودها به‌روز هستند.",
+  "Mod and required dependencies installed.": "مود و وابستگی‌های ضروری آن نصب شدند.",
+  "Mod removed.": "مود حذف شد.",
+  "Local Account name changed.": "نام حساب محلی تغییر کرد.",
+  "Player names must be 3–16 letters, numbers, or underscores.": "نام بازیکن باید ۳ تا ۱۶ حرف انگلیسی، عدد یا زیرخط باشد.",
+  "Remove this Local Account from this device?": "این حساب محلی از دستگاه حذف شود؟",
+  "Change the offline player identity? Existing worlds may store player data under the previous ID.": "شناسهٔ آفلاین بازیکن تغییر کند؟ ممکن است اطلاعات بازیکن در دنیاهای قبلی با شناسهٔ قبلی ذخیره شده باشد.",
   "Minecraft closed normally.": "ماینکرفت به‌درستی بسته شد.",
   "Minecraft has closed. Check the game log if it did not exit as expected.": "ماینکرفت بسته شد. اگر بازی درست خارج نشد، گزارش خطا را بررسی کن.",
   "Your new instance is ready to install.": "نسخهٔ جدیدت آمادهٔ نصب است.",
@@ -298,6 +343,15 @@ function App() {
   const [account, setAccount] = useState<BootstrapData["account"]>(null);
   const [localAccountName, setLocalAccountName] = useState("Player");
   const [localAccountBusy, setLocalAccountBusy] = useState(false);
+  const [accountNameDraft, setAccountNameDraft] = useState("Player");
+  const [accountRenameBusy, setAccountRenameBusy] = useState(false);
+  const [modQuery, setModQuery] = useState("");
+  const [modResults, setModResults] = useState<ModrinthProject[]>([]);
+  const [installedMods, setInstalledMods] = useState<InstalledMod[]>([]);
+  const [modsSearchBusy, setModsSearchBusy] = useState(false);
+  const [modLoaderBusy, setModLoaderBusy] = useState<ModLoaderType | null>(null);
+  const [modActionBusy, setModActionBusy] = useState<string | null>(null);
+  const [modsUpdateBusy, setModsUpdateBusy] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [renameDraft, setRenameDraft] = useState("");
   const [instanceJvmDraft, setInstanceJvmDraft] = useState("");
@@ -317,6 +371,15 @@ function App() {
 
   const selectedInstance = instances.find((item) => item.id === selectedId) ?? null;
   const installedCount = instances.filter((item) => item.installed).length;
+  const localAccountNameValid = /^[A-Za-z0-9_]{3,16}$/.test(localAccountName.trim());
+  const accountNameValid = /^[A-Za-z0-9_]{3,16}$/.test(accountNameDraft.trim());
+  const modLoaderReady = selectedInstance?.modLoader === "fabric" || selectedInstance?.modLoader === "quilt";
+  const installedModIds = useMemo(() => new Set(installedMods.map((item) => item.projectId)), [installedMods]);
+  const t = (value: string) => settings.language === "fa" ? (faTranslations[value] ?? value) : value;
+
+  useEffect(() => {
+    setAccountNameDraft(account?.name ?? "Player");
+  }, [account?.name]);
 
   useEffect(() => {
     setRenameDraft(selectedInstance?.name ?? "");
@@ -566,13 +629,99 @@ function App() {
     }
   }
 
+  async function handleRenameLocalAccount() {
+    if (!account || !accountNameValid || accountNameDraft.trim() === account.name) return;
+    const confirmed = window.confirm(t("Change the offline player identity? Existing worlds may store player data under the previous ID."));
+    if (!confirmed) return;
+    setAccountRenameBusy(true);
+    try {
+      const updated = await window.zentrix.renameLocalAccount(accountNameDraft.trim());
+      setAccount(updated);
+      setLocalAccountName(updated.name);
+      setAccountNameDraft(updated.name);
+      notify(t("Local Account name changed."), "success");
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "Could not change the Local Account name.", "error");
+    } finally {
+      setAccountRenameBusy(false);
+    }
+  }
+
   async function handleSignOut() {
+    if (!window.confirm(t("Remove this Local Account from this device?"))) return;
     try {
       await window.zentrix.signOut();
       setAccount(null);
       notify("You have been signed out.", "success");
     } catch (error) {
       notify(error instanceof Error ? error.message : "Could not sign out.", "error");
+    }
+  }
+
+  async function handleInstallModLoader(loader: ModLoaderType) {
+    if (!selectedInstance) return;
+    setModLoaderBusy(loader);
+    try {
+      const updated = await window.zentrix.installModLoader(selectedInstance.id, loader);
+      setInstances((current) => current.map((item) => item.id === updated.id ? updated : item));
+      setInstalledMods(await window.zentrix.getInstalledMods(updated.id));
+      setModResults(await window.zentrix.searchMods(updated.id, modQuery));
+      notify(`${loader === "fabric" ? "Fabric" : "Quilt"} ${updated.loaderVersion} installed.`, "success");
+    } catch (error) {
+      notify(error instanceof Error ? error.message : t("Could not install the loader."), "error");
+    } finally {
+      setModLoaderBusy(null);
+    }
+  }
+
+  async function handleSearchMods() {
+    if (!selectedInstance || !modLoaderReady) return;
+    setModsSearchBusy(true);
+    try {
+      setModResults(await window.zentrix.searchMods(selectedInstance.id, modQuery.trim()));
+    } catch (error) {
+      notify(error instanceof Error ? error.message : t("Could not load mods."), "error");
+    } finally {
+      setModsSearchBusy(false);
+    }
+  }
+
+  async function handleInstallMod(projectId: string) {
+    if (!selectedInstance) return;
+    setModActionBusy(projectId);
+    try {
+      setInstalledMods(await window.zentrix.installMod(selectedInstance.id, projectId));
+      notify(t("Mod and required dependencies installed."), "success");
+    } catch (error) {
+      notify(error instanceof Error ? error.message : t("Could not install this mod."), "error");
+    } finally {
+      setModActionBusy(null);
+    }
+  }
+
+  async function handleRemoveMod(projectId: string) {
+    if (!selectedInstance) return;
+    setModActionBusy(projectId);
+    try {
+      setInstalledMods(await window.zentrix.removeMod(selectedInstance.id, projectId));
+      notify(t("Mod removed."), "success");
+    } catch (error) {
+      notify(error instanceof Error ? error.message : t("Could not remove this mod."), "error");
+    } finally {
+      setModActionBusy(null);
+    }
+  }
+
+  async function handleUpdateAllMods() {
+    if (!selectedInstance) return;
+    setModsUpdateBusy(true);
+    try {
+      setInstalledMods(await window.zentrix.updateAllMods(selectedInstance.id));
+      notify(t("All mods are up to date."), "success");
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "Could not update mods.", "error");
+    } finally {
+      setModsUpdateBusy(false);
     }
   }
 
@@ -653,6 +802,24 @@ function App() {
     if (tutorialOpen) setPage(tutorialPages[tutorialStep] ?? "home");
   }, [tutorialOpen, tutorialStep]);
 
+  useEffect(() => {
+    if (page !== "mods" || !selectedInstance) return;
+    let active = true;
+    void window.zentrix.getInstalledMods(selectedInstance.id).then((mods) => {
+      if (active) setInstalledMods(mods);
+    }).catch((error) => {
+      if (active) notify(error instanceof Error ? error.message : "Could not load mods.", "error");
+    });
+    if (selectedInstance.modLoader === "fabric" || selectedInstance.modLoader === "quilt") {
+      void window.zentrix.searchMods(selectedInstance.id, modQuery).then((mods) => {
+        if (active) setModResults(mods);
+      }).catch(() => { if (active) setModResults([]); });
+    } else {
+      setModResults([]);
+    }
+    return () => { active = false; };
+  }, [page, selectedId]);
+
   if (booting) {
     return (
       <div className="boot-screen">
@@ -675,7 +842,7 @@ function App() {
         <div className="brand-lockup">
           <div className="brand-mark"><Sparkles size={18} strokeWidth={2.2} /></div>
           <span className="brand-name">Zentrix<span>Pad</span></span>
-          <span className="brand-version">1.0.2</span>
+          <span className="brand-version">{bootstrap?.appVersion ?? "1.1.0"}</span>
         </div>
         <div className="titlebar-center"><span className="titlebar-dot" /> MINECRAFT JAVA LAUNCHER</div>
         <div className="window-actions">
@@ -695,6 +862,9 @@ function App() {
               </button>
               <button className={page === "instances" ? "nav-item active" : "nav-item"} onClick={() => setPage("instances")}>
                 <Boxes size={17} /><span>Instances</span><span className="nav-count">{instances.length}</span>
+              </button>
+              <button className={page === "mods" ? "nav-item active" : "nav-item"} onClick={() => setPage("mods")}>
+                <PackageOpen size={17} /><span>Mods</span>
               </button>
               <button className={page === "settings" ? "nav-item active" : "nav-item"} onClick={() => setPage("settings")}>
                 <Settings2 size={17} /><span>Settings</span>
@@ -735,7 +905,7 @@ function App() {
         <main className="main-content">
           <div className="main-scroll">
             <div className="page-topline">
-              <div className="breadcrumb"><span>ZENTRIXPAD</span><ChevronRight size={13} /><strong>{page === "home" ? "OVERVIEW" : page === "instances" ? "INSTANCES" : "SETTINGS"}</strong></div>
+              <div className="breadcrumb"><span>ZENTRIXPAD</span><ChevronRight size={13} /><strong>{page === "home" ? "OVERVIEW" : page === "instances" ? "INSTANCES" : page === "mods" ? "MODS" : "SETTINGS"}</strong></div>
               <div className="topline-actions">
                 <button className="language-switch" title="Switch language" onClick={() => { const language: AppLanguage = settings.language === "fa" ? "en" : "fa"; const next = { ...settings, language }; setSettings(next); applyPreferences(next.theme, next.language, next.zoom); void window.zentrix.saveSettings(next).then(setSettings).catch(() => notify("Could not save settings.", "error")); }}>{settings.language === "fa" ? "EN" : "فا"}</button>
                 <button className="icon-button" title="Toggle theme" onClick={toggleTheme}>{settings.theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}</button>
@@ -759,7 +929,7 @@ function App() {
                   <div className="hero-glow hero-glow-one" />
                   <div className="hero-glow hero-glow-two" />
                   <div className="hero-content">
-                    <div className="hero-tag"><Sparkles size={13} /> ZENTRIXPAD 1.0.2</div>
+                    <div className="hero-tag"><Sparkles size={13} /> ZENTRIXPAD 1.1.0</div>
                     <h2>One launcher.<br /><span>Every adventure.</span></h2>
                     <p>Keep versions, settings and game files organized in one beautifully simple place.</p>
                     <button className="hero-button" onClick={openCreateDialog}>Create your first instance <ArrowRight size={16} /></button>
@@ -873,6 +1043,113 @@ function App() {
               </section>
             )}
 
+            {page === "mods" && (
+              <section className="page-section">
+                <div className="welcome-row compact">
+                  <div>
+                    <div className="eyebrow"><span className="eyebrow-line" /> MODRINTH MOD LIBRARY</div>
+                    <h1>Mod Installer</h1>
+                    <p className="page-subtitle">Browse and install compatible mods for this game profile.</p>
+                  </div>
+                  <div className="mods-instance-select">
+                    <label className="field-label">Choose an instance</label>
+                    <select className="number-input" value={selectedId ?? ""} onChange={(event) => setSelectedId(event.target.value || null)}>
+                      <option value="" disabled>Select an instance</option>
+                      {instances.map((instance) => <option key={instance.id} value={instance.id}>{instance.name} · {instance.version}</option>)}
+                    </select>
+                  </div>
+                </div>
+
+                {!selectedInstance ? (
+                  <EmptyState onCreate={openCreateDialog} />
+                ) : !modLoaderReady ? (
+                  <div className="loader-setup-card">
+                    <div className="loader-setup-symbol"><PackageOpen size={27} /></div>
+                    <div className="eyebrow"><span className="eyebrow-line" /> MOD SUPPORT SETUP</div>
+                    <h2>Choose a mod loader</h2>
+                    <p>This instance currently uses vanilla Minecraft. Select Fabric or Quilt to enable compatible mods. ZentrixPad will pick the newest stable loader version for Minecraft {selectedInstance.version} automatically.</p>
+                    <div className="loader-choice-grid">
+                      <button className="loader-choice" onClick={() => void handleInstallModLoader("fabric")} disabled={modLoaderBusy !== null}>
+                        <span className="loader-choice-icon fabric-mark">F</span>
+                        <span><strong>Fabric</strong><small>Recommended · large mod ecosystem</small></span>
+                        {modLoaderBusy === "fabric" ? <Loader2 className="spin" size={17} /> : <ArrowRight size={17} />}
+                      </button>
+                      <button className="loader-choice" onClick={() => void handleInstallModLoader("quilt")} disabled={modLoaderBusy !== null}>
+                        <span className="loader-choice-icon quilt-mark">Q</span>
+                        <span><strong>Quilt</strong><small>Lightweight · Fabric-compatible projects</small></span>
+                        {modLoaderBusy === "quilt" ? <Loader2 className="spin" size={17} /> : <ArrowRight size={17} />}
+                      </button>
+                    </div>
+                    <p className="field-hint">A different loader requires a separate instance. Existing saves and settings stay in this instance.</p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="mods-toolbar">
+                      <div className="mods-profile-status">
+                        <span className="loader-status-dot" />
+                        <div><strong>{selectedInstance.name}</strong><small>Minecraft {selectedInstance.version} · {selectedInstance.modLoader} {selectedInstance.loaderVersion}</small></div>
+                        <span className="auto-version-pill">AUTO VERSION</span>
+                      </div>
+                      <form className="mod-search-form" onSubmit={(event) => { event.preventDefault(); void handleSearchMods(); }}>
+                        <div className="mod-search-input"><Search size={16} /><input value={modQuery} onChange={(event) => setModQuery(event.target.value)} placeholder="Search mods by name…" /></div>
+                        <button className="primary-button" type="submit" disabled={modsSearchBusy}>{modsSearchBusy ? <Loader2 className="spin" size={15} /> : <Search size={15} />} Search</button>
+                      </form>
+                    </div>
+                    <div className="mods-info-row">
+                      <span><CheckCircle2 size={14} /> Auto version matching</span>
+                      <p>Automatically selects the newest build compatible with this Minecraft version and loader.</p>
+                      <button className="secondary-button" onClick={() => void handleUpdateAllMods()} disabled={modsUpdateBusy || installedMods.length === 0}>
+                        {modsUpdateBusy ? <Loader2 size={15} className="spin" /> : <RefreshCw size={15} />} Update all
+                      </button>
+                    </div>
+                    <div className="mods-workspace">
+                      <section className="installed-mods-panel">
+                        <div className="mods-panel-heading"><div><h3>Installed mods</h3><span>{installedMods.length} installed</span></div><PackageOpen size={18} /></div>
+                        {installedMods.length === 0 ? (
+                          <div className="mods-empty"><Boxes size={24} /><strong>No mods installed yet.</strong><span>Search Modrinth and add your first compatible mod.</span></div>
+                        ) : installedMods.map((mod) => (
+                          <div className="installed-mod-row" key={mod.projectId}>
+                            <div className="installed-mod-icon"><PackageOpen size={16} /></div>
+                            <div className="installed-mod-copy"><strong>{mod.title}</strong><small>{mod.versionNumber}</small></div>
+                            <button className="remove-mod-button" title="Remove" onClick={() => void handleRemoveMod(mod.projectId)} disabled={modActionBusy !== null}>{modActionBusy === mod.projectId ? <Loader2 size={14} className="spin" /> : <Trash2 size={14} />}</button>
+                          </div>
+                        ))}
+                      </section>
+                      <section className="mod-browser-panel">
+                        <div className="mods-panel-heading"><div><h3>Search results</h3><span>{modResults.length} compatible projects</span></div><span className="modrinth-badge">Modrinth</span></div>
+                        {modResults.length === 0 ? (
+                          <div className="mods-empty"><Search size={24} /><strong>No mods found. Try another search.</strong><span>Only projects matching Minecraft {selectedInstance.version} and {selectedInstance.modLoader} are shown.</span></div>
+                        ) : (
+                          <div className="mod-results-grid">
+                            {modResults.map((mod) => {
+                              const alreadyInstalled = installedModIds.has(mod.project_id);
+                              return (
+                                <article className="mod-card" key={mod.project_id}>
+                                  {mod.icon_url ? <img className="mod-card-icon" src={mod.icon_url} alt="" /> : <div className="mod-card-icon mod-card-icon-fallback"><PackageOpen size={20} /></div>}
+                                  <div className="mod-card-main">
+                                    <div className="mod-card-title"><h4>{mod.title}</h4><span>{mod.downloads.toLocaleString()} downloads</span></div>
+                                    <p>{mod.description}</p>
+                                    <div className="mod-card-meta"><span>{mod.author}</span><span>{selectedInstance.modLoader}</span></div>
+                                    <div className="mod-card-actions">
+                                      <button className="text-button" onClick={() => void window.zentrix.openExternal(`https://modrinth.com/mod/${mod.slug}`)}>View on Modrinth <ExternalLink size={12} /></button>
+                                      <button className={alreadyInstalled ? "secondary-button" : "play-button"} disabled={alreadyInstalled || modActionBusy !== null} onClick={() => void handleInstallMod(mod.project_id)}>
+                                        {modActionBusy === mod.project_id ? <Loader2 className="spin" size={14} /> : alreadyInstalled ? <Check size={14} /> : <Plus size={14} />}
+                                        {alreadyInstalled ? "Installed" : "Install"}
+                                      </button>
+                                    </div>
+                                  </div>
+                                </article>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </section>
+                    </div>
+                  </>
+                )}
+              </section>
+            )}
+
             {page === "settings" && (
               <section className="page-section">
                 <div className="welcome-row compact"><div><div className="eyebrow"><span className="eyebrow-line" /> MAKE IT YOURS</div><h1>Settings</h1><p className="page-subtitle">Tune ZentrixPad to your computer and the way you play.</p></div></div>
@@ -917,41 +1194,42 @@ function App() {
                   <div className="settings-card account-settings">
                     <div className="settings-card-heading"><div className="settings-card-icon green"><UserRound size={18} /></div><div><h3>Local Account</h3><p>Create an offline player profile. No Microsoft login, email, or password.</p></div></div>
                     {account ? (
-                      <div className="connected-account">
-                        <div className="account-avatar"><UserRound size={18} /></div>
-                        <div><strong>{account.name}</strong><span>Local profile · Offline UUID active</span></div>
-                        <button className="secondary-button" onClick={() => void handleSignOut()}>Remove profile</button>
+                      <div className="local-account-active">
+                        <div className="account-avatar account-avatar-large">{account.name.slice(0, 1).toUpperCase()}</div>
+                        <div className="local-account-active-main">
+                          <div className="local-account-description"><strong>Active Local Account</strong><span>This profile is stored on this device only.</span></div>
+                          <div className="local-account-controls account-edit-controls">
+                            <input className="number-input" type="text" autoComplete="off" maxLength={16} value={accountNameDraft} onChange={(event) => setAccountNameDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void handleRenameLocalAccount(); }} />
+                            <button className="secondary-button" disabled={accountRenameBusy || !accountNameValid || accountNameDraft.trim() === account.name} onClick={() => void handleRenameLocalAccount()}>
+                              {accountRenameBusy ? <Loader2 size={15} className="spin" /> : <Check size={15} />} Save name
+                            </button>
+                            <button className="secondary-button danger-outline" onClick={() => void handleSignOut()}>Remove profile</button>
+                          </div>
+                        </div>
                       </div>
                     ) : (
                       <div className="local-account-form">
                         <div className="local-account-description"><strong>Choose your player name</strong><span>Use 3–16 letters, numbers, or underscores.</span></div>
                         <div className="local-account-controls">
-                          <input
-                            className="number-input"
-                            type="text"
-                            autoComplete="off"
-                            maxLength={16}
-                            value={localAccountName}
-                            onChange={(event) => setLocalAccountName(event.target.value)}
-                            onKeyDown={(event) => { if (event.key === "Enter") void handleCreateLocalAccount(); }}
-                            placeholder="PlayerName"
-                          />
-                          <button className="secondary-button" disabled={localAccountBusy || !localAccountName.trim()} onClick={() => void handleCreateLocalAccount()}>
+                          <input className="number-input" type="text" autoComplete="off" maxLength={16} value={localAccountName} onChange={(event) => setLocalAccountName(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && localAccountNameValid) void handleCreateLocalAccount(); }} placeholder="PlayerName" />
+                          <button className="secondary-button" disabled={localAccountBusy || !localAccountNameValid} onClick={() => void handleCreateLocalAccount()}>
                             {localAccountBusy ? <Loader2 size={15} className="spin" /> : <Plus size={15} />}
                             Create Local Account
                           </button>
                         </div>
+                        {localAccountName.length > 0 && !localAccountNameValid && <p className="account-validation">Player names must be 3–16 letters, numbers, or underscores.</p>}
                       </div>
                     )}
-                    <div className="field-hint local-account-note">Local profiles work in single-player and on servers configured for offline-mode. Servers requiring Microsoft authentication will not accept this profile.</div>
+                    <div className="field-hint local-account-note">This is an offline profile, not a Microsoft account. It works in single-player and on servers configured for offline-mode; online-mode servers will reject it.</div>
+                    {account && <div className="account-identity-warning"><AlertCircle size={15} /><span>Changing the profile name may make existing worlds treat you as a new player. Back up your worlds before changing the player name.</span></div>}
                   </div>
 
-                  <div className="settings-footer"><span><ShieldCheck size={14} /> Your tokens are encrypted using Windows secure credential storage.</span><button className="primary-button" onClick={() => void handleSettingsSave()} disabled={settingsSaving}>{settingsSaving ? <Loader2 size={16} className="spin" /> : <Check size={16} />} Save settings</button></div>
+                  <div className="settings-footer"><span><ShieldCheck size={14} /> Your profile is stored locally on this device.</span><button className="primary-button" onClick={() => void handleSettingsSave()} disabled={settingsSaving}>{settingsSaving ? <Loader2 size={16} className="spin" /> : <Check size={16} />} Save settings</button></div>
                 </div>
               </section>
             )}
 
-            <footer className="app-footer"><span>ZENTRIXPAD <b>1.0.2</b></span><span>Independent community project · Not affiliated with Mojang or Microsoft</span><button onClick={() => void window.zentrix.openExternal("https://github.com/hiradFRJ/ZentrixPad")}>Help & feedback <ExternalLink size={12} /></button></footer>
+            <footer className="app-footer"><span>ZENTRIXPAD <b>{bootstrap?.appVersion ?? "1.1.0"}</b></span><span>Independent community project · Not affiliated with Mojang or Microsoft</span><button onClick={() => void window.zentrix.openExternal("https://github.com/hiradFRJ/ZentrixPad")}>Help & feedback <ExternalLink size={12} /></button></footer>
           </div>
         </main>
       </div>
