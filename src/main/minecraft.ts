@@ -96,7 +96,7 @@ async function fetchManifest(signal?: AbortSignal): Promise<MojangVersionManifes
 
   const response = await fetch(MANIFEST_URL, {
     signal: requestSignal,
-    headers: { "User-Agent": "ZentrixPad/1.1.1" }
+    headers: { "User-Agent": "ZentrixPad/1.1.3" }
   });
   if (!response.ok) {
     throw new Error(`Could not load Mojang's version list (HTTP ${response.status}).`);
@@ -268,6 +268,26 @@ function report(
   });
 }
 
+function isRetryableDownloadFailure(error: unknown, seen = new Set<object>()): boolean {
+  if (error && typeof error === "object") {
+    if (seen.has(error)) return false;
+    seen.add(error);
+
+    if (error instanceof AggregateError) {
+      return Array.from(error.errors).some((item) => isRetryableDownloadFailure(item, seen));
+    }
+
+    const cause = (error as Error & { cause?: unknown }).cause;
+    if (cause !== undefined && isRetryableDownloadFailure(cause, seen)) return true;
+  }
+
+  const message = error instanceof Error
+    ? `${error.name} ${error.message}`
+    : String(error ?? "");
+
+  return /ConnectTimeoutError|UND_ERR_CONNECT_TIMEOUT|ECONNRESET|ECONNABORTED|ETIMEDOUT|EAI_AGAIN|ENETUNREACH|UND_ERR_SOCKET|ChecksumNotMatchError|fetch failed/i.test(message);
+}
+
 async function installMinecraft(
   instance: InstanceConfig,
   onProgress: (progress: InstallProgress) => void,
@@ -288,50 +308,79 @@ async function installMinecraft(
 
   report(onProgress, instance.id, "installing", "Preparing official Minecraft files…", 5);
 
-  // The pinned XMCL 6.1.2 task API exposes cancellation and download progress.
-  const task = installTask(installerMetadata, minecraft);
-  const abortTask = () => {
-    void task.cancel(5000).catch(() => undefined);
-  };
-  signal.addEventListener("abort", abortTask, { once: true });
-
-  try {
-    await task.startAndWait({
-      onStart: (childTask) => {
-        report(
-          onProgress,
-          instance.id,
-          "installing",
-          `Downloading ${childTask.name || "Minecraft files"}…`,
-          12
-        );
-      },
-      onUpdate: () => {
-        const ratio = task.total > 0 ? task.progress / task.total : 0;
-        const percent = 12 + Math.round(Math.max(0, Math.min(1, ratio)) * 76);
-        report(
-          onProgress,
-          instance.id,
-          "installing",
-          "Downloading and verifying Minecraft libraries and assets…",
-          percent
-        );
-      },
-      onFailed: (_childTask, error) => {
-        report(
-          onProgress,
-          instance.id,
-          "error",
-          error instanceof Error ? error.message : "A Minecraft download failed.",
-          0
-        );
-      },
-      onCancelled: () => {
-        report(onProgress, instance.id, "cancelled", "Installation cancelled.", 0);
-      }
+  // Keep the official asset CDN load modest: XMCL can otherwise open hundreds
+  // of simultaneous requests, which is fragile on slower or filtered networks.
+  // Retry transient network/checksum failures so interrupted files are verified
+  // and fetched again instead of aborting the whole installation immediately.
+  const maxDownloadAttempts = 3;
+  for (let attempt = 1; attempt <= maxDownloadAttempts; attempt += 1) {
+    const task = installTask(installerMetadata, minecraft, {
+      assetsDownloadConcurrency: 6,
+      librariesDownloadConcurrency: 6
     });
-  } finally {
-    signal.removeEventListener("abort", abortTask);
+    const abortTask = () => {
+      void task.cancel(5000).catch(() => undefined);
+    };
+    signal.addEventListener("abort", abortTask, { once: true });
+
+    try {
+      await task.startAndWait({
+        onStart: (childTask) => {
+          report(
+            onProgress,
+            instance.id,
+            "installing",
+            `Downloading ${childTask.name || "Minecraft files"}…`,
+            12
+          );
+        },
+        onUpdate: () => {
+          const ratio = task.total > 0 ? task.progress / task.total : 0;
+          const percent = 12 + Math.round(Math.max(0, Math.min(1, ratio)) * 76);
+          report(
+            onProgress,
+            instance.id,
+            "installing",
+            "Downloading and verifying Minecraft libraries and assets…",
+            percent
+          );
+        },
+        onFailed: (_childTask, error) => {
+          report(
+            onProgress,
+            instance.id,
+            "installing",
+            error instanceof Error
+              ? `A file download failed; checking whether it can be retried: ${error.message}`
+              : "A Minecraft file download failed; checking whether it can be retried…",
+            12
+          );
+        },
+        onCancelled: () => {
+          report(onProgress, instance.id, "cancelled", "Installation cancelled.", 0);
+        }
+      });
+      break;
+    } catch (error) {
+      const shouldRetry =
+        attempt < maxDownloadAttempts &&
+        !signal.aborted &&
+        isRetryableDownloadFailure(error);
+
+      if (!shouldRetry) throw error;
+
+      report(
+        onProgress,
+        instance.id,
+        "installing",
+        `Network interrupted. Retrying Minecraft downloads (${attempt + 1}/${maxDownloadAttempts})…`,
+        12
+      );
+      await new Promise((resolve) => setTimeout(resolve, 1500 * attempt));
+      signal.throwIfAborted();
+    } finally {
+      signal.removeEventListener("abort", abortTask);
+    }
   }
 
   signal.throwIfAborted();
@@ -447,7 +496,7 @@ export async function launchInstance(
       gameProfile: { id: account.id, name: account.name },
       launcherName: "ZentrixPad",
       launcherBrand: "ZentrixPad",
-      versionType: "ZentrixPad 1.1.1",
+      versionType: "ZentrixPad 1.1.3",
       minMemory: instance.minMemory,
       maxMemory: instance.maxMemory,
       extraJVMArgs: instance.extraJvmArgs
