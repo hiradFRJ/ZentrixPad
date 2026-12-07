@@ -98,6 +98,7 @@
       transition: transform .2s, box-shadow .2s, filter .2s, border-color .2s;
     }
     .button:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .button[aria-disabled="true"] { opacity: .55; pointer-events: none; cursor: not-allowed; filter: grayscale(.25); }
     .button-primary {
       color: #101326; background: linear-gradient(110deg, #bea7ff, #76ddff);
       box-shadow: 0 12px 34px rgba(119, 111, 235, .24);
@@ -331,15 +332,6 @@
       var language = "en";
       var repo = "hiradFRJ/ZentrixPad";
       var artifactApi = "https://api.github.com/repos/" + repo + "/actions/artifacts?per_page=100";
-      var legacyArtifact = {
-        id: 16053694202,
-        name: "ZentrixPad-Windows-Installer",
-        version: "1.1.1",
-        created_at: "2026-12-07T11:10:28Z",
-        size_in_bytes: 123780416,
-        expired: false,
-        workflow_run: { id: 47807026461 }
-      };
 
       function textFor(en, fa) { return language === "fa" ? fa : en; }
       function make(tag, className, value) {
@@ -350,9 +342,7 @@
       }
       function versionOf(artifact) {
         var match = /^ZentrixPad-v?([0-9]+(?:\.[0-9]+){1,3}(?:[-+][a-z0-9.-]+)?)-Windows-x64$/i.exec(artifact.name || "");
-        if (match) return match[1];
-        if (Number(artifact.id) === legacyArtifact.id) return legacyArtifact.version;
-        return null;
+        return match ? match[1] : null;
       }
       function compareVersions(a, b) {
         var left = a.split(/[.+-]/).map(function (part) { return /^\d+$/.test(part) ? Number(part) : part; });
@@ -440,9 +430,6 @@
           artifact.version = versionOf(artifact);
           return artifact;
         });
-        if (!candidates.some(function (item) { return Number(item.id) === legacyArtifact.id; })) {
-          candidates.push(legacyArtifact);
-        }
         var versions = {};
         candidates.forEach(function (artifact) {
           var existing = versions[artifact.version];
@@ -466,20 +453,26 @@
         releases.forEach(function (artifact, index) { list.appendChild(createReleaseCard(artifact, index)); });
         var latest = releases[0];
         document.getElementById("latest-version").textContent = textFor("Latest version: v" + latest.version, "آخرین نسخه: v" + latest.version);
-        document.getElementById("download-latest").href = artifactUrl(latest);
-        document.getElementById("download-latest").target = "_blank";
-        document.getElementById("download-latest").rel = "noreferrer";
+        var latestButton = document.getElementById("download-latest");
+        latestButton.href = artifactUrl(latest);
+        latestButton.target = "_blank";
+        latestButton.rel = "noreferrer";
+        latestButton.removeAttribute("aria-disabled");
+        latestButton.removeAttribute("title");
         setStatus("Artifact ready", "Artifact آماده دانلود است", "fa-solid fa-circle-check");
       }
       function renderArtifactError() {
         var list = document.getElementById("release-list");
         list.replaceChildren();
         list.appendChild(make("div", "empty-state", textFor("Could not load the artifact list. Please try again later.", "بارگذاری فهرست Artifactها ناموفق بود. لطفاً بعداً دوباره تلاش کن.")));
-        document.getElementById("latest-version").textContent = textFor("Latest version: v1.1.1", "آخرین نسخه: v1.1.1");
-        document.getElementById("download-latest").href = artifactUrl(legacyArtifact);
-        document.getElementById("download-latest").target = "_blank";
-        document.getElementById("download-latest").rel = "noreferrer";
-        setStatus("Using saved artifact link", "استفاده از لینک ذخیره‌شده", "fa-solid fa-triangle-exclamation");
+        document.getElementById("latest-version").textContent = textFor("Latest version: unavailable", "آخرین نسخه: در دسترس نیست");
+        var latestButton = document.getElementById("download-latest");
+        latestButton.href = "#releases";
+        latestButton.removeAttribute("target");
+        latestButton.removeAttribute("rel");
+        latestButton.setAttribute("aria-disabled", "true");
+        latestButton.title = textFor("The artifact list is temporarily unavailable.", "فهرست Artifactها موقتاً در دسترس نیست.");
+        setStatus("Artifact list unavailable", "فهرست Artifactها در دسترس نیست", "fa-solid fa-triangle-exclamation");
       }
       function loadArtifacts() {
         fetch(artifactApi, { headers: { "Accept": "application/vnd.github+json" } })
