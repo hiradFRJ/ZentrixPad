@@ -21,13 +21,29 @@ interface LoaderProfile {
   [key: string]: unknown;
 }
 
-async function requestJson<T>(url: string): Promise<T> {
+async function requestJson<T>(url: string, stage: string): Promise<T> {
   const response = await fetch(url, {
     signal: AbortSignal.timeout(25000),
-    headers: { "User-Agent": "ZentrixPad/1.1.4 (github.com/hiradFRJ/ZentrixPad)" }
+    headers: {
+      "User-Agent": "ZentrixPad/1.1.5 (github.com/hiradFRJ/ZentrixPad)",
+      "Accept": "application/json"
+    }
   });
-  if (!response.ok) throw new Error(`Loader metadata request failed (HTTP ${response.status}).`);
-  return response.json() as Promise<T>;
+  const body = await response.text();
+  const endpoint = new URL(url).pathname;
+
+  if (!response.ok) {
+    const detail = body.trim().replace(/\\s+/g, " ").slice(0, 500);
+    throw new Error(
+      `${stage} failed (HTTP ${response.status}) at ${endpoint}${detail ? `: ${detail}` : "."}`
+    );
+  }
+
+  try {
+    return JSON.parse(body) as T;
+  } catch {
+    throw new Error(`${stage} returned invalid JSON at ${endpoint}.`);
+  }
 }
 
 function mavenPath(coordinate: string): string {
@@ -111,13 +127,20 @@ export async function installModLoader(instanceId: string, loader: ModLoaderType
 
   await ensureBaseMinecraft(instance);
   const metadataRoot = loader === "fabric" ? "https://meta.fabricmc.net/v2" : "https://meta.quiltmc.org/v3";
-  const versions = await requestJson<LoaderVersionEntry[]>(`${metadataRoot}/versions/loader/${encodeURIComponent(instance.version)}`);
+  const versions = await requestJson<LoaderVersionEntry[]>(
+    `${metadataRoot}/versions/loader/${encodeURIComponent(instance.version)}`,
+    `${loader === "fabric" ? "Fabric" : "Quilt"} compatible-loader lookup for Minecraft ${instance.version}`
+  );
+  if (!Array.isArray(versions)) {
+    throw new Error(`${loader === "fabric" ? "Fabric" : "Quilt"} returned an invalid compatible-loader list.`);
+  }
   const selected = versions.find((entry) => entry.loader?.stable) ?? versions[0];
   const loaderVersion = selected?.loader?.version;
   if (!loaderVersion) throw new Error(`No compatible ${loader} loader was found for Minecraft ${instance.version}.`);
 
   const profile = await requestJson<LoaderProfile>(
-    `${metadataRoot}/versions/loader/${encodeURIComponent(instance.version)}/${encodeURIComponent(loaderVersion)}/profile/json`
+    `${metadataRoot}/versions/loader/${encodeURIComponent(instance.version)}/${encodeURIComponent(loaderVersion)}/profile/json`,
+    `${loader === "fabric" ? "Fabric" : "Quilt"} installation-profile lookup for Minecraft ${instance.version} (loader ${loaderVersion})`
   );
   if (!/^[A-Za-z0-9._+\-]{1,160}$/.test(profile.id) || profile.inheritsFrom !== instance.version || !Array.isArray(profile.libraries)) {
     throw new Error("The mod loader returned an invalid installation profile.");
