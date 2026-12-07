@@ -1,6 +1,7 @@
 export type ThemeMode = "dark" | "light";
 export type AppLanguage = "en" | "fa";
 export type ModLoaderType = "fabric" | "quilt";
+export type ModSearchSort = "relevance" | "downloads" | "newest" | "updated";
 export type MinecraftVersionType = "release" | "snapshot" | "old_beta" | "old_alpha";
 
 export interface MinecraftVersionInfo {
@@ -51,6 +52,13 @@ export interface LocalAccount {
   name: string;
   type: "local";
   createdAt: string;
+}
+
+export interface RenameLocalAccountResult {
+  account: LocalAccount;
+  scannedWorlds: number;
+  migratedFiles: number;
+  skippedExistingFiles: number;
 }
 
 export interface BootstrapData {
@@ -119,10 +127,10 @@ export interface ZentrixApi {
   launchInstance(id: string): Promise<void>;
   cancelInstance(id: string): Promise<void>;
   createLocalAccount(name: string): Promise<LocalAccount>;
-  renameLocalAccount(name: string): Promise<LocalAccount>;
+  renameLocalAccount(name: string): Promise<RenameLocalAccountResult>;
   signOut(): Promise<void>;
   installModLoader(instanceId: string, loader: ModLoaderType): Promise<InstanceConfig>;
-  searchMods(instanceId: string, query: string): Promise<ModrinthProject[]>;
+  searchMods(instanceId: string, query: string, sort?: ModSearchSort): Promise<ModrinthProject[]>;
   installMod(instanceId: string, projectId: string): Promise<InstalledMod[]>;
   removeMod(instanceId: string, projectId: string): Promise<InstalledMod[]>;
   getInstalledMods(instanceId: string): Promise<InstalledMod[]>;

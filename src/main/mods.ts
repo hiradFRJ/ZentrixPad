@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { basename, extname, join } from "node:path";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
-import type { InstalledMod, InstanceConfig, ModrinthProject } from "../shared/types";
+import type { InstalledMod, InstanceConfig, ModrinthProject, ModSearchSort } from "../shared/types";
 import { getInstances } from "./store";
 
 const API = "https://api.modrinth.com/v2";
@@ -182,12 +182,13 @@ async function installVersion(
   return installed;
 }
 
-export async function searchMods(instanceId: string, query: string): Promise<ModrinthProject[]> {
+export async function searchMods(instanceId: string, query: string, sort: ModSearchSort = "relevance"): Promise<ModrinthProject[]> {
   const instance = await getInstance(instanceId);
   const params = new URLSearchParams();
   params.set("query", String(query || "").slice(0, 120));
   params.set("limit", "24");
-  params.set("index", "relevance");
+  const allowedSorts: ModSearchSort[] = ["relevance", "downloads", "newest", "updated"];
+  params.set("index", allowedSorts.includes(sort) ? sort : "relevance");
   params.set("facets", JSON.stringify([
     ["project_type:mod"],
     [`versions:${instance.version}`],

@@ -4,6 +4,7 @@ import type {
   CreateInstanceInput,
   InstalledMod,
   ModLoaderType,
+  ModSearchSort,
   ModrinthProject,
   GameExitEvent,
   InstallProgress,
@@ -32,11 +33,11 @@ const api: ZentrixApi = {
   createLocalAccount: (name: string) =>
     ipcRenderer.invoke("account:create-local", name) as Promise<LocalAccount>,
   renameLocalAccount: (name: string) =>
-    ipcRenderer.invoke("account:rename-local", name) as Promise<LocalAccount>,
+    ipcRenderer.invoke("account:rename-local", name) as Promise<import("../shared/types").RenameLocalAccountResult>,
   installModLoader: (instanceId: string, loader: ModLoaderType) =>
     ipcRenderer.invoke("mods:install-loader", instanceId, loader) as Promise<InstanceConfig>,
-  searchMods: (instanceId: string, query: string) =>
-    ipcRenderer.invoke("mods:search", instanceId, query) as Promise<ModrinthProject[]>,
+  searchMods: (instanceId: string, query: string, sort: ModSearchSort = "relevance") =>
+    ipcRenderer.invoke("mods:search", instanceId, query, sort) as Promise<ModrinthProject[]>,
   installMod: (instanceId: string, projectId: string) =>
     ipcRenderer.invoke("mods:install", instanceId, projectId) as Promise<InstalledMod[]>,
   removeMod: (instanceId: string, projectId: string) =>

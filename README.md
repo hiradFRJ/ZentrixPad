@@ -8,7 +8,7 @@ ZentrixPad is an independent Windows desktop launcher built with Electron, React
 
 > ZentrixPad is a community project. It is not affiliated with Mojang Studios, Microsoft, FabricMC, QuiltMC or Modrinth.
 
-## 1.1.0 features
+## 1.1.1 features
 
 | Area | Included |
 |---|---|
@@ -16,7 +16,7 @@ ZentrixPad is an independent Windows desktop launcher built with Electron, React
 | Profiles | Independent Minecraft instances with separate worlds, configs and mods folders |
 | Minecraft versions | Official Mojang version manifest; newest stable release selected automatically |
 | Mod loaders | Automatic stable-version installation for Fabric and Quilt |
-| Mod Installer | Modrinth search filtered by Minecraft version and loader |
+| Mod Installer | Modrinth search filtered by Minecraft version and loader, sortable by relevance, downloads, newest and recently updated |
 | Mod downloads | Downloads primary JARs and verifies SHA-1 before installation |
 | Dependencies | Automatically installs required Modrinth dependencies |
 | Mod management | List, remove and update managed mods |
@@ -32,8 +32,8 @@ To publish with GitHub Pages, open **Settings → Pages**, choose **GitHub Actio
 
 A Windows release is published when a version tag is pushed:
 
-    git tag v1.1.0
-    git push origin v1.1.0
+    git tag v1.1.1
+    git push origin v1.1.1
 
 ## Mod Installer
 
@@ -45,7 +45,7 @@ A Windows release is published when a version tag is pushed:
 
 ### Compatibility
 
-The integrated loader installer supports **Fabric** and **Quilt** in 1.1.0. Forge and NeoForge profiles are not implemented in this release. Do not mix mods built for different loaders. Some Fabric mods also require Fabric API or other dependencies; required Modrinth dependencies are installed when declared by the project.
+The integrated loader installer supports **Fabric** and **Quilt** in 1.1.1. Forge and NeoForge profiles are not implemented in this release. Do not mix mods built for different loaders. Some Fabric mods also require Fabric API or other dependencies; required Modrinth dependencies are installed when declared by the project.
 
 Modrinth metadata is retrieved through its public API. Files are downloaded from HTTPS Modrinth CDN URLs and verified against the supplied SHA-1 hash.
 
@@ -55,7 +55,7 @@ A Local Account is an offline Minecraft player profile name. ZentrixPad validate
 
 Local Accounts are intended for single-player and servers explicitly configured for offline-mode. They do not authenticate with Microsoft or Mojang and cannot access multiplayer servers that require an authenticated Minecraft session.
 
-Changing a local account name changes its offline UUID. Existing worlds may store player inventory, statistics and advancements under the previous UUID. Back up your worlds before changing the profile name.
+Changing a local account name changes its offline UUID. ZentrixPad now copies matching playerdata, statistics and advancements files to the new UUID in each instance world. Original files are intentionally kept as a recoverable backup; existing destination files are never overwritten.
 
 ## Requirements
 

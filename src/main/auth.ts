@@ -1,6 +1,9 @@
+import { constants } from "node:fs";
 import { createHash } from "node:crypto";
-import type { LocalAccount } from "../shared/types";
-import { getPaths, readJson, writeJson } from "./store";
+import { copyFile, readdir, rm } from "node:fs/promises";
+import { relative, resolve, sep, join } from "node:path";
+import type { LocalAccount, RenameLocalAccountResult } from "../shared/types";
+import { getInstances, getPaths, readJson, writeJson } from "./store";
 
 const LOCAL_NAME_PATTERN = /^[A-Za-z0-9_]{3,16}$/;
 
@@ -28,6 +31,9 @@ export function createOfflineUuid(name: string): string {
 }
 
 export async function createLocalAccount(value: string): Promise<LocalAccount> {
+  if (await getLocalAccount()) {
+    throw new Error("A Local Account already exists on this device. Rename or remove the current profile instead.");
+  }
   const name = validateLocalName(value);
   const account: LocalAccount = {
     id: createOfflineUuid(name),
@@ -40,15 +46,81 @@ export async function createLocalAccount(value: string): Promise<LocalAccount> {
   return account;
 }
 
-export async function renameLocalAccount(value: string): Promise<LocalAccount> {
+export async function renameLocalAccount(value: string): Promise<RenameLocalAccountResult> {
   const saved = await getLocalAccount();
   if (!saved) throw new Error("Create a Local Account before changing its name.");
   const name = validateLocalName(value);
+  const nextId = createOfflineUuid(name);
+  if (nextId === saved.id) {
+    return { account: saved, scannedWorlds: 0, migratedFiles: 0, skippedExistingFiles: 0 };
+  }
+
   const account: LocalAccount = {
-    id: createOfflineUuid(name), name, type: "local", createdAt: saved.createdAt
+    id: nextId, name, type: "local", createdAt: saved.createdAt
   };
-  await writeJson(getPaths().accountFile, account);
-  return account;
+  const instances = await getInstances();
+  const instanceRoot = resolve(getPaths().instances);
+  const dataDirectories = ["playerdata", "stats", "advancements"] as const;
+  const copiedDestinations: string[] = [];
+  let scannedWorlds = 0;
+  let migratedFiles = 0;
+  let skippedExistingFiles = 0;
+
+  try {
+    for (const instance of instances) {
+      const gameDirectory = resolve(instance.gameDirectory);
+      const relativeGamePath = relative(instanceRoot, gameDirectory);
+      if (!relativeGamePath || relativeGamePath.startsWith("..") || relativeGamePath.split(sep).includes("..")) {
+        continue;
+      }
+
+      let worlds;
+      try {
+        worlds = await readdir(join(gameDirectory, "saves"), { withFileTypes: true });
+      } catch {
+        continue;
+      }
+
+      for (const world of worlds) {
+        if (!world.isDirectory()) continue;
+        scannedWorlds += 1;
+        for (const folderName of dataDirectories) {
+          const directory = join(gameDirectory, "saves", world.name, folderName);
+          let files;
+          try {
+            files = await readdir(directory, { withFileTypes: true });
+          } catch {
+            continue;
+          }
+
+          const sourceName = folderName === "playerdata" ? `${saved.id}.dat` : `${saved.id}.json`;
+          const targetName = folderName === "playerdata" ? `${nextId}.dat` : `${nextId}.json`;
+          const source = files.find((entry) => entry.isFile() && entry.name === sourceName);
+          if (!source) continue;
+
+          const sourcePath = join(directory, sourceName);
+          const targetPath = join(directory, targetName);
+          try {
+            await copyFile(sourcePath, targetPath, constants.COPYFILE_EXCL);
+            copiedDestinations.push(targetPath);
+            migratedFiles += 1;
+          } catch (error) {
+            if ((error as NodeJS.ErrnoException).code === "EEXIST") {
+              skippedExistingFiles += 1;
+              continue;
+            }
+            throw error;
+          }
+        }
+      }
+    }
+
+    await writeJson(getPaths().accountFile, account);
+    return { account, scannedWorlds, migratedFiles, skippedExistingFiles };
+  } catch (error) {
+    await Promise.all(copiedDestinations.map((path) => rm(path, { force: true }).catch(() => undefined)));
+    throw error;
+  }
 }
 
 export async function getLocalAccount(): Promise<LocalAccount | null> {

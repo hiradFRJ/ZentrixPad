@@ -141,7 +141,7 @@ function registerIpc(): void {
   });
 
   ipcMain.handle("mods:install-loader", async (_event, instanceId: string, loader: ModLoaderType) => installModLoader(instanceId, loader));
-  ipcMain.handle("mods:search", async (_event, instanceId: string, query: string) => searchMods(instanceId, query));
+  ipcMain.handle("mods:search", async (_event, instanceId: string, query: string, sort?: "relevance" | "downloads" | "newest" | "updated") => searchMods(instanceId, query, sort));
   ipcMain.handle("mods:install", async (_event, instanceId: string, projectId: string) => installMod(instanceId, projectId));
   ipcMain.handle("mods:remove", async (_event, instanceId: string, projectId: string) => removeMod(instanceId, projectId));
   ipcMain.handle("mods:list", async (_event, instanceId: string) => getInstalledMods(instanceId));

@@ -17,6 +17,7 @@ import {
   FolderOpen,
   Gamepad2,
   Code2,
+  Copy,
   HardDrive,
   Home,
   Loader2,
@@ -49,6 +50,7 @@ import type {
   ThemeMode,
   AppLanguage,
   ModLoaderType,
+  ModSearchSort,
   ModrinthProject,
   InstalledMod,
   ZentrixApi
@@ -239,6 +241,19 @@ const faTranslations: Record<string, string> = {
   "Mod removed.": "مود حذف شد.",
   "Local Account name changed.": "نام حساب محلی تغییر کرد.",
   "Player names must be 3–16 letters, numbers, or underscores.": "نام بازیکن باید ۳ تا ۱۶ حرف انگلیسی، عدد یا زیرخط باشد.",
+  "Offline player ID": "شناسهٔ آفلاین بازیکن",
+  "Copy ID": "کپی شناسه",
+  "Offline player ID copied.": "شناسهٔ بازیکن کپی شد.",
+  "Could not copy the player ID.": "کپی شناسهٔ بازیکن انجام نشد.",
+  "Local Account name changed. Player data copied:": "نام حساب محلی تغییر کرد. فایل‌های اطلاعات بازیکن کپی‌شده:",
+  "Worlds scanned:": "دنیاهای بررسی‌شده:",
+  "existing player-data files were preserved.": "فایل اطلاعات بازیکن از قبل وجود داشت و بدون تغییر حفظ شد.",
+  "Player name is valid.": "نام بازیکن معتبر است.",
+  "Use 3–16 English letters, numbers or underscores.": "از ۳ تا ۱۶ حرف انگلیسی، عدد یا زیرخط استفاده کن.",
+  "Relevance": "مرتبط‌ترین",
+  "Most downloaded": "پربازدیدترین",
+  "Newest": "جدیدترین",
+  "Recently updated": "تازه‌به‌روزرسانی‌شده",
   "Remove this Local Account from this device?": "این حساب محلی از دستگاه حذف شود؟",
   "Change the offline player identity? Existing worlds may store player data under the previous ID.": "شناسهٔ آفلاین بازیکن تغییر کند؟ ممکن است اطلاعات بازیکن در دنیاهای قبلی با شناسهٔ قبلی ذخیره شده باشد.",
 
@@ -368,6 +383,7 @@ function App() {
   const [accountNameDraft, setAccountNameDraft] = useState("Player");
   const [accountRenameBusy, setAccountRenameBusy] = useState(false);
   const [modQuery, setModQuery] = useState("");
+  const [modSort, setModSort] = useState<ModSearchSort>("relevance");
   const [modResults, setModResults] = useState<ModrinthProject[]>([]);
   const [installedMods, setInstalledMods] = useState<InstalledMod[]>([]);
   const [modsSearchBusy, setModsSearchBusy] = useState(false);
@@ -643,6 +659,7 @@ function App() {
       const nextAccount = await window.zentrix.createLocalAccount(localAccountName);
       setAccount(nextAccount);
       setLocalAccountName(nextAccount.name);
+      setAccountNameDraft(nextAccount.name);
       notify(`Local profile ${nextAccount.name} is ready.`, "success");
     } catch (error) {
       notify(error instanceof Error ? error.message : "Could not create the Local Account.", "error");
@@ -657,15 +674,27 @@ function App() {
     if (!confirmed) return;
     setAccountRenameBusy(true);
     try {
-      const updated = await window.zentrix.renameLocalAccount(accountNameDraft.trim());
-      setAccount(updated);
-      setLocalAccountName(updated.name);
-      setAccountNameDraft(updated.name);
-      notify(t("Local Account name changed."), "success");
+      const result = await window.zentrix.renameLocalAccount(accountNameDraft.trim());
+      setAccount(result.account);
+      setLocalAccountName(result.account.name);
+      setAccountNameDraft(result.account.name);
+      const summary = `${t("Local Account name changed. Player data copied:")} ${result.migratedFiles} · ${t("Worlds scanned:")} ${result.scannedWorlds}`;
+      notify(summary, result.skippedExistingFiles > 0 ? "info" : "success");
+      if (result.skippedExistingFiles > 0) notify(`${result.skippedExistingFiles} ${t("existing player-data files were preserved.")}`, "info");
     } catch (error) {
       notify(error instanceof Error ? error.message : "Could not change the Local Account name.", "error");
     } finally {
       setAccountRenameBusy(false);
+    }
+  }
+
+  async function handleCopyAccountId() {
+    if (!account) return;
+    try {
+      await navigator.clipboard.writeText(account.id.replace(/^(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})$/, "$1-$2-$3-$4-$5"));
+      notify(t("Offline player ID copied."), "success");
+    } catch {
+      notify(t("Could not copy the player ID."), "error");
     }
   }
 
@@ -674,6 +703,8 @@ function App() {
     try {
       await window.zentrix.signOut();
       setAccount(null);
+      setLocalAccountName("Player");
+      setAccountNameDraft("Player");
       notify("You have been signed out.", "success");
     } catch (error) {
       notify(error instanceof Error ? error.message : "Could not sign out.", "error");
@@ -687,7 +718,7 @@ function App() {
       const updated = await window.zentrix.installModLoader(selectedInstance.id, loader);
       setInstances((current) => current.map((item) => item.id === updated.id ? updated : item));
       setInstalledMods(await window.zentrix.getInstalledMods(updated.id));
-      setModResults(await window.zentrix.searchMods(updated.id, modQuery));
+      setModResults(await window.zentrix.searchMods(updated.id, modQuery, modSort));
       notify(`${loader === "fabric" ? "Fabric" : "Quilt"} ${updated.loaderVersion} installed.`, "success");
     } catch (error) {
       notify(error instanceof Error ? error.message : t("Could not install the loader."), "error");
@@ -700,7 +731,7 @@ function App() {
     if (!selectedInstance || !modLoaderReady) return;
     setModsSearchBusy(true);
     try {
-      setModResults(await window.zentrix.searchMods(selectedInstance.id, modQuery.trim()));
+      setModResults(await window.zentrix.searchMods(selectedInstance.id, modQuery.trim(), modSort));
     } catch (error) {
       notify(error instanceof Error ? error.message : t("Could not load mods."), "error");
     } finally {
@@ -833,14 +864,14 @@ function App() {
       if (active) notify(error instanceof Error ? error.message : "Could not load mods.", "error");
     });
     if (selectedInstance.modLoader === "fabric" || selectedInstance.modLoader === "quilt") {
-      void window.zentrix.searchMods(selectedInstance.id, modQuery).then((mods) => {
+      void window.zentrix.searchMods(selectedInstance.id, modQuery, modSort).then((mods) => {
         if (active) setModResults(mods);
       }).catch(() => { if (active) setModResults([]); });
     } else {
       setModResults([]);
     }
     return () => { active = false; };
-  }, [page, selectedId]);
+  }, [page, selectedId, modSort]);
 
   if (booting) {
     return (
@@ -1114,6 +1145,9 @@ function App() {
                       </div>
                       <form className="mod-search-form" onSubmit={(event) => { event.preventDefault(); void handleSearchMods(); }}>
                         <div className="mod-search-input"><Search size={16} /><input value={modQuery} onChange={(event) => setModQuery(event.target.value)} placeholder="Search mods by name…" /></div>
+                        <select className="mod-sort-select" aria-label="Sort mods" value={modSort} onChange={(event) => setModSort(event.target.value as ModSearchSort)}>
+                          <option value="relevance">Relevance</option><option value="downloads">Most downloaded</option><option value="newest">Newest</option><option value="updated">Recently updated</option>
+                        </select>
                         <button className="primary-button" type="submit" disabled={modsSearchBusy}>{modsSearchBusy ? <Loader2 className="spin" size={15} /> : <Search size={15} />} Search</button>
                       </form>
                     </div>
@@ -1219,7 +1253,8 @@ function App() {
                       <div className="local-account-active">
                         <div className="account-avatar account-avatar-large">{account.name.slice(0, 1).toUpperCase()}</div>
                         <div className="local-account-active-main">
-                          <div className="local-account-description"><strong>Active Local Account</strong><span>This profile is stored on this device only.</span></div>
+                          <div className="local-account-description"><strong>Active Local Account <span className="account-mode-pill">OFFLINE PROFILE</span></strong><span>This profile is stored on this device only.</span></div>
+                          <div className="account-id-row"><span><small>Offline player ID</small><code>{account.id.replace(/^(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})$/, "$1-$2-$3-$4-$5")}</code></span><button className="text-button" onClick={() => void handleCopyAccountId()}><Copy size={13} /> Copy ID</button></div>
                           <div className="local-account-controls account-edit-controls">
                             <input className="number-input" type="text" autoComplete="off" maxLength={16} value={accountNameDraft} onChange={(event) => setAccountNameDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void handleRenameLocalAccount(); }} />
                             <button className="secondary-button" disabled={accountRenameBusy || !accountNameValid || accountNameDraft.trim() === account.name} onClick={() => void handleRenameLocalAccount()}>
@@ -1239,11 +1274,12 @@ function App() {
                             Create Local Account
                           </button>
                         </div>
+                        <div className="account-name-footer"><span>{localAccountName.trim().length}/16</span><span>{localAccountNameValid && localAccountName.trim().length > 0 ? "Player name is valid." : "Use 3–16 English letters, numbers or underscores."}</span></div>
                         {localAccountName.length > 0 && !localAccountNameValid && <p className="account-validation">Player names must be 3–16 letters, numbers, or underscores.</p>}
                       </div>
                     )}
                     <div className="field-hint local-account-note">This is an offline profile, not a Microsoft account. It works in single-player and on servers configured for offline-mode; online-mode servers will reject it.</div>
-                    {account && <div className="account-identity-warning"><AlertCircle size={15} /><span>Changing the profile name may make existing worlds treat you as a new player. Back up your worlds before changing the player name.</span></div>}
+                    {account && <div className="account-identity-warning"><ShieldCheck size={15} /><span>When you rename this profile, ZentrixPad copies player data (inventory, statistics and advancements) to the new ID and keeps the original files as a backup.</span></div>}
                   </div>
 
                   <div className="settings-footer"><span><ShieldCheck size={14} /> Your profile is stored locally on this device.</span><button className="primary-button" onClick={() => void handleSettingsSave()} disabled={settingsSaving}>{settingsSaving ? <Loader2 size={16} className="spin" /> : <Check size={16} />} Save settings</button></div>
