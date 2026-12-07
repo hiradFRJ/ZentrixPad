@@ -16,8 +16,8 @@
   },
   "dependencies": {
     "@azure/msal-node": "3.8.10",
-    "@xmcl/core": "2.16.3",
-    "@xmcl/installer": "6.4.0",
+    "@xmcl/core": "2.15.1",
+    "@xmcl/installer": "6.1.2",
     "@xmcl/user": "4.4.2",
     "lucide-react": "1.88.0",
     "react": "19.3.1",
@@ -49,7 +49,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "artifactName": "ZentrixPad-${version}-Setup-${arch}.${ext}"

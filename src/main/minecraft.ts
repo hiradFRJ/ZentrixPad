@@ -1,15 +1,5 @@
 import { MinecraftFolder, Version, launch } from "@xmcl/core";
-import {
-  createDefaultNodeInstallRuntime,
-  executeInstallManifest,
-  resolveAssetInstallFiles,
-  resolveAssetMetadataInstallManifest,
-  resolveAssetObjectInstallFiles,
-  resolveLibraryInstallFiles,
-  resolveMinecraftJarInstallFile,
-  resolveMinecraftVersionJsonInstallFile,
-  type InstallManifest
-} from "@xmcl/installer";
+import { installTask, type MinecraftVersion } from "@xmcl/installer";
 import { execFile, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
@@ -233,52 +223,63 @@ async function installMinecraft(
   const metadata = manifest.versions.find((entry) => entry.id === instance.version);
   if (!metadata) throw new Error("The selected Minecraft version is no longer available.");
 
-  const runtimePath = getPaths().runtime;
-  const minecraft = MinecraftFolder.from(runtimePath);
-  const runtime = createDefaultNodeInstallRuntime({
-    signal,
-    maxConcurrency: 8
-  });
+  const minecraft = MinecraftFolder.from(getPaths().runtime);
+  const installerMetadata: MinecraftVersion = {
+    id: metadata.id,
+    type: metadata.type,
+    time: metadata.releaseTime,
+    releaseTime: metadata.releaseTime,
+    url: metadata.url
+  };
 
-  report(onProgress, instance.id, "metadata", "Preparing official version files…", 4);
-  const versionJson = resolveMinecraftVersionJsonInstallFile(metadata, minecraft);
-  await executeInstallManifest({
-    schemaVersion: 1,
-    tasks: [{ id: "version-json", type: "files", files: [versionJson] }]
-  }, runtime);
-  signal.throwIfAborted();
+  report(onProgress, instance.id, "installing", "Preparing official Minecraft files…", 5);
 
-  const resolvedVersion = await Version.parse(minecraft, instance.version);
-  const clientJar = resolveMinecraftJarInstallFile(resolvedVersion);
-  if (!clientJar) {
-    throw new Error("Mojang did not provide a Minecraft Java client download for this version.");
+  // The pinned XMCL 6.1.2 task API exposes cancellation and download progress.
+  const task = installTask(installerMetadata, minecraft);
+  const abortTask = () => {
+    void task.cancel(5000).catch(() => undefined);
+  };
+  signal.addEventListener("abort", abortTask, { once: true });
+
+  try {
+    await task.startAndWait({
+      onStart: (childTask) => {
+        report(
+          onProgress,
+          instance.id,
+          "installing",
+          `Downloading ${childTask.name || "Minecraft files"}…`,
+          12
+        );
+      },
+      onUpdate: () => {
+        const ratio = task.total > 0 ? task.progress / task.total : 0;
+        const percent = 12 + Math.round(Math.max(0, Math.min(1, ratio)) * 76);
+        report(
+          onProgress,
+          instance.id,
+          "installing",
+          "Downloading and verifying Minecraft libraries and assets…",
+          percent
+        );
+      },
+      onFailed: (_childTask, error) => {
+        report(
+          onProgress,
+          instance.id,
+          "error",
+          error instanceof Error ? error.message : "A Minecraft download failed.",
+          0
+        );
+      },
+      onCancelled: () => {
+        report(onProgress, instance.id, "cancelled", "Installation cancelled.", 0);
+      }
+    });
+  } finally {
+    signal.removeEventListener("abort", abortTask);
   }
 
-  report(onProgress, instance.id, "libraries", "Downloading Minecraft client and libraries…", 16);
-  const libraryFiles = resolveLibraryInstallFiles(
-    resolvedVersion.libraries,
-    minecraft
-  );
-  const assetMetadata = resolveAssetMetadataInstallManifest(resolvedVersion, minecraft);
-  const mainTasks: InstallManifest["tasks"] = [
-    { id: "client-jar", type: "files", files: [clientJar] },
-    { id: "libraries", type: "files", files: libraryFiles },
-    ...assetMetadata.tasks
-  ];
-
-  await executeInstallManifest({
-    schemaVersion: 1,
-    tasks: mainTasks
-  }, runtime);
-  signal.throwIfAborted();
-
-  report(onProgress, instance.id, "assets", "Downloading game assets…", 68);
-  const assetObjects = await resolveAssetObjectInstallFiles(resolvedVersion, minecraft);
-  const assetFiles = resolveAssetInstallFiles(assetObjects, minecraft);
-  await executeInstallManifest({
-    schemaVersion: 1,
-    tasks: [{ id: "asset-objects", type: "files", files: assetFiles }]
-  }, runtime);
   signal.throwIfAborted();
 
   const instances = await getInstances();
