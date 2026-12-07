@@ -5,7 +5,7 @@ import type { InstalledMod, InstanceConfig, ModrinthProject, ModSearchSort } fro
 import { getInstances } from "./store";
 
 const API = "https://api.modrinth.com/v2";
-const USER_AGENT = "ZentrixPad/1.1.0 (github.com/hiradFRJ/ZentrixPad)";
+const USER_AGENT = "ZentrixPad/1.1.1 (github.com/hiradFRJ/ZentrixPad)";
 const MAX_MOD_BYTES = 250 * 1024 * 1024;
 
 interface ModrinthFile {

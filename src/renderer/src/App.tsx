@@ -691,7 +691,7 @@ function App() {
   async function handleCopyAccountId() {
     if (!account) return;
     try {
-      await navigator.clipboard.writeText(account.id.replace(/^(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})$/, "$1-$2-$3-$4-$5"));
+      await navigator.clipboard.writeText(account.id.replace(/^(\w{8})(\w{4})(\w{4})(\w{4})(\w{12})$/, "$1-$2-$3-$4-$5"));
       notify(t("Offline player ID copied."), "success");
     } catch {
       notify(t("Could not copy the player ID."), "error");
@@ -1254,7 +1254,7 @@ function App() {
                         <div className="account-avatar account-avatar-large">{account.name.slice(0, 1).toUpperCase()}</div>
                         <div className="local-account-active-main">
                           <div className="local-account-description"><strong>Active Local Account <span className="account-mode-pill">OFFLINE PROFILE</span></strong><span>This profile is stored on this device only.</span></div>
-                          <div className="account-id-row"><span><small>Offline player ID</small><code>{account.id.replace(/^(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})$/, "$1-$2-$3-$4-$5")}</code></span><button className="text-button" onClick={() => void handleCopyAccountId()}><Copy size={13} /> Copy ID</button></div>
+                          <div className="account-id-row"><span><small>Offline player ID</small><code>{account.id.replace(/^(\w{8})(\w{4})(\w{4})(\w{4})(\w{12})$/, "$1-$2-$3-$4-$5")}</code></span><button className="text-button" onClick={() => void handleCopyAccountId()}><Copy size={13} /> Copy ID</button></div>
                           <div className="local-account-controls account-edit-controls">
                             <input className="number-input" type="text" autoComplete="off" maxLength={16} value={accountNameDraft} onChange={(event) => setAccountNameDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void handleRenameLocalAccount(); }} />
                             <button className="secondary-button" disabled={accountRenameBusy || !accountNameValid || accountNameDraft.trim() === account.name} onClick={() => void handleRenameLocalAccount()}>

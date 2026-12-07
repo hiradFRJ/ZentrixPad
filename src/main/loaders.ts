@@ -24,7 +24,7 @@ interface LoaderProfile {
 async function requestJson<T>(url: string): Promise<T> {
   const response = await fetch(url, {
     signal: AbortSignal.timeout(25000),
-    headers: { "User-Agent": "ZentrixPad/1.1.0 (github.com/hiradFRJ/ZentrixPad)" }
+    headers: { "User-Agent": "ZentrixPad/1.1.1 (github.com/hiradFRJ/ZentrixPad)" }
   });
   if (!response.ok) throw new Error(`Loader metadata request failed (HTTP ${response.status}).`);
   return response.json() as Promise<T>;
@@ -66,7 +66,7 @@ async function ensureBaseMinecraft(instance: InstanceConfig): Promise<void> {
   if (current.installed) return;
   const response = await fetch("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json", {
     signal: AbortSignal.timeout(20000),
-    headers: { "User-Agent": "ZentrixPad/1.1.0" }
+    headers: { "User-Agent": "ZentrixPad/1.1.1" }
   });
   if (!response.ok) throw new Error("Could not retrieve the Minecraft version list.");
   const manifest = await response.json() as { versions: Array<{ id: string; type: string; releaseTime: string; time: string; url: string }> };

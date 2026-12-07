@@ -7,6 +7,10 @@ import { getInstances, getPaths, readJson, writeJson } from "./store";
 
 const LOCAL_NAME_PATTERN = /^[A-Za-z0-9_]{3,16}$/;
 
+function formatUuidForWorldFile(value: string): string {
+  return value.replace(/^(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})$/, "$1-$2-$3-$4-$5");
+}
+
 function validateLocalName(value: string): string {
   const name = String(value ?? "").trim();
   if (!LOCAL_NAME_PATTERN.test(name)) {
@@ -93,13 +97,18 @@ export async function renameLocalAccount(value: string): Promise<RenameLocalAcco
             continue;
           }
 
-          const sourceName = folderName === "playerdata" ? `${saved.id}.dat` : `${saved.id}.json`;
-          const targetName = folderName === "playerdata" ? `${nextId}.dat` : `${nextId}.json`;
-          const source = files.find((entry) => entry.isFile() && entry.name === sourceName);
+          const extension = folderName === "playerdata" ? ".dat" : ".json";
+          const previousFileIds = [saved.id, formatUuidForWorldFile(saved.id)];
+          const nextFileIds = [formatUuidForWorldFile(nextId), nextId];
+          const source = files.find((entry) => entry.isFile() && previousFileIds.some((id) => entry.name === `${id}${extension}`));
           if (!source) continue;
+          if (files.some((entry) => entry.isFile() && nextFileIds.some((id) => entry.name === `${id}${extension}`))) {
+            skippedExistingFiles += 1;
+            continue;
+          }
 
-          const sourcePath = join(directory, sourceName);
-          const targetPath = join(directory, targetName);
+          const sourcePath = join(directory, source.name);
+          const targetPath = join(directory, `${formatUuidForWorldFile(nextId)}${extension}`);
           try {
             await copyFile(sourcePath, targetPath, constants.COPYFILE_EXCL);
             copiedDestinations.push(targetPath);
