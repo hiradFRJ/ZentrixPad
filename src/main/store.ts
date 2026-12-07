@@ -18,6 +18,8 @@ export interface LauncherPaths {
 
 export const DEFAULT_SETTINGS: LauncherSettings = {
   theme: "dark",
+  language: "en",
+  zoom: 100,
   minMemory: 1024,
   maxMemory: 4096,
   javaPath: "",
@@ -82,6 +84,8 @@ export async function saveSettings(
 ): Promise<LauncherSettings> {
   const next: LauncherSettings = {
     theme: settings.theme === "light" ? "light" : "dark",
+    language: settings.language === "fa" ? "fa" : "en",
+    zoom: Math.max(80, Math.min(125, Math.round(Number(settings.zoom) / 5) * 5 || 100)),
     minMemory: Math.max(512, Math.min(16384, Math.floor(settings.minMemory || 1024))),
     maxMemory: Math.max(
       Math.max(1024, Math.floor(settings.minMemory || 1024) + 512),

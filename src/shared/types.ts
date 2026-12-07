@@ -1,4 +1,5 @@
 export type ThemeMode = "dark" | "light";
+export type AppLanguage = "en" | "fa";
 export type MinecraftVersionType = "release" | "snapshot" | "old_beta" | "old_alpha";
 
 export interface MinecraftVersionInfo {
@@ -33,6 +34,8 @@ export interface InstanceConfig {
 
 export interface LauncherSettings {
   theme: ThemeMode;
+  language: AppLanguage;
+  zoom: number;
   minMemory: number;
   maxMemory: number;
   javaPath: string;

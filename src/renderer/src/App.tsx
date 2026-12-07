@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   AlertCircle,
   ArrowDownToLine,
+  BookOpen,
   ArrowRight,
   Boxes,
   Check,
@@ -45,6 +46,7 @@ import type {
   LauncherSettings,
   MinecraftVersionInfo,
   ThemeMode,
+  AppLanguage,
   ZentrixApi
 } from "../../shared/types";
 
@@ -57,8 +59,210 @@ declare global {
 type Page = "home" | "instances" | "settings";
 type Toast = { type: "success" | "error" | "info"; message: string };
 
+const faTranslations: Record<string, string> = {
+  "Preparing your workspace": "در حال آماده‌سازی محیط کار",
+  "Good morning": "صبح بخیر",
+  "Good afternoon": "ظهر بخیر",
+  "Good evening": "عصر بخیر",
+  "Never played": "هنوز بازی نشده",
+  "MINECRAFT JAVA LAUNCHER": "لانچر ماینکرفت جاوا",
+  "WORKSPACE": "فضای کار",
+  "Overview": "نمای کلی",
+  "Instances": "نسخه‌های بازی",
+  "Settings": "تنظیمات",
+  "YOUR INSTANCES": "نسخه‌های شما",
+  "Create instance": "ساخت نسخه",
+  "Your worlds start here.": "ماجراجویی شما از اینجا شروع می‌شود.",
+  "Play with confidence": "با خیال راحت بازی کن",
+  "Official game files. Isolated worlds.": "فایل‌های رسمی بازی؛ محیط‌های جداگانه.",
+  "Project on GitHub": "پروژه در گیت‌هاب",
+  "Toggle theme": "تغییر پوسته",
+  "OVERVIEW": "نمای کلی",
+  "INSTANCES": "نسخه‌ها",
+  "SETTINGS": "تنظیمات",
+  "YOUR ADVENTURE STARTS HERE": "ماجراجویی تو از اینجا شروع می‌شود",
+  "New instance": "نسخهٔ جدید",
+  "One launcher.": "یک لانچر.",
+  "Every adventure.": "برای هر ماجراجویی.",
+  "Keep versions, settings and game files organized in one beautifully simple place.": "نسخه‌ها، تنظیمات و فایل‌های بازی را در یک محیط ساده و منظم مدیریت کن.",
+  "Create your first instance": "اولین نسخهٔ بازی را بساز",
+  "Vanilla": "ماینکرفت خام",
+  "Isolated": "جداگانه",
+  "Game profiles created": "پروفایل‌های ساخته‌شده",
+  "READY TO PLAY": "آمادهٔ بازی",
+  "Installed game versions": "نسخه‌های نصب‌شده",
+  "LATEST RELEASE": "آخرین انتشار",
+  "Official Mojang metadata": "اطلاعات رسمی موجانگ",
+  "Recent instances": "نسخه‌های اخیر",
+  "Jump back into a world you already know.": "به دنیایی که قبلاً ساخته‌ای برگرد.",
+  "All instances": "همهٔ نسخه‌ها",
+  "YOUR GAME LIBRARY": "کتابخانهٔ بازی‌های تو",
+  "Every profile gets its own saves, settings and game configuration.": "هر نسخه، فایل‌های ذخیره و تنظیمات مخصوص خودش را دارد.",
+  "ALL INSTANCES": "همهٔ نسخه‌ها",
+  "TOTAL": "مجموع",
+  "READY": "آماده",
+  "NOT INSTALLED": "نصب‌نشده",
+  "SELECTED INSTANCE": "نسخهٔ انتخاب‌شده",
+  "Save instance name": "ذخیرهٔ نام نسخه",
+  "Delete instance": "حذف نسخه",
+  "Installed and ready to play": "نصب شده و آمادهٔ اجرا",
+  "Game files will be installed on first launch": "فایل‌های بازی هنگام اولین اجرا نصب می‌شوند",
+  "CREATED": "زمان ساخت",
+  "LAST PLAYED": "آخرین بازی",
+  "Instance settings": "تنظیمات نسخه",
+  "Java executable": "فایل اجرایی جاوا",
+  "Use global Java / system PATH": "استفاده از جاوای عمومی / مسیر سیستم",
+  "Browse": "انتخاب",
+  "Minimum memory": "حداقل حافظه",
+  "Maximum memory": "حداکثر حافظه",
+  "Memory is reserved for Minecraft when it starts.": "این مقدار حافظه هنگام اجرای ماینکرفت در اختیار بازی قرار می‌گیرد.",
+  "Additional JVM arguments": "آرگومان‌های اضافی JVM",
+  "One JVM argument per line. This instance overrides the global default.": "هر آرگومان را در یک خط بنویس. این تنظیمات بر مقدار عمومی اولویت دارد.",
+  "Play now": "بازی کن",
+  "Install & play": "نصب و اجرا",
+  "Open folder": "باز کردن پوشه",
+  "Select an instance": "یک نسخه را انتخاب کن",
+  "Choose an instance to see its settings and actions.": "برای دیدن تنظیمات و عملیات، یک نسخه را انتخاب کن.",
+  "MAKE IT YOURS": "شخصی‌سازی لانچر",
+  "Tune ZentrixPad to your computer and the way you play.": "ZentrixPad را مطابق سیستم و سلیقهٔ خودت تنظیم کن.",
+  "Appearance": "ظاهر برنامه",
+  "Choose the look that feels right.": "پوستهٔ موردعلاقه‌ات را انتخاب کن.",
+  "Dark mode": "حالت تاریک",
+  "Light mode": "حالت روشن",
+  "Java & memory": "جاوا و حافظه",
+  "Global defaults for newly created instances.": "تنظیمات پیش‌فرض برای نسخه‌های جدید.",
+  "Java executable path": "مسیر فایل اجرایی جاوا",
+  "Automatically detect Java from PATH": "شناسایی خودکار جاوا از PATH",
+  "Minimum RAM (MB)": "حداقل RAM (مگابایت)",
+  "Maximum RAM (MB)": "حداکثر RAM (مگابایت)",
+  "The maximum must be at least 256 MB above the minimum. Changes apply as defaults to new instances.": "حداکثر حافظه باید دست‌کم ۲۵۶ مگابایت بیشتر از حداقل باشد. این تغییرات پیش‌فرض نسخه‌های جدید هستند.",
+  "Advanced JVM arguments": "تنظیمات پیشرفتهٔ JVM",
+  "Optional flags, one argument per line.": "گزینه‌های اختیاری؛ هر آرگومان در یک خط.",
+  "Only use JVM options you understand. Invalid arguments can prevent the game from starting.": "فقط گزینه‌هایی را وارد کن که می‌شناسی. آرگومان اشتباه ممکن است مانع اجرای بازی شود.",
+  "Local Account": "حساب محلی",
+  "Create an offline player profile. No Microsoft login, email, or password.": "یک پروفایل آفلاین بساز؛ بدون ورود مایکروسافت، ایمیل یا رمز عبور.",
+  "Local profile · Offline UUID active": "پروفایل محلی · شناسهٔ آفلاین فعال",
+  "Remove profile": "حذف پروفایل",
+  "Choose your player name": "نام بازیکن را انتخاب کن",
+  "Use 3–16 letters, numbers, or underscores.": "از ۳ تا ۱۶ حرف انگلیسی، عدد یا زیرخط استفاده کن.",
+  "Create Local Account": "ساخت حساب محلی",
+  "Local profiles work in single-player and on servers configured for offline-mode. Servers requiring Microsoft authentication will not accept this profile.": "پروفایل محلی در بازی تک‌نفره و سرورهای دارای offline-mode کار می‌کند. سرورهایی که ورود رسمی مایکروسافت می‌خواهند این پروفایل را نمی‌پذیرند.",
+  "Your settings and profile are stored on this device.": "تنظیمات و پروفایل تو روی همین دستگاه ذخیره می‌شوند.",
+  "Save settings": "ذخیرهٔ تنظیمات",
+  "Independent community project · Not affiliated with Mojang or Microsoft": "پروژه‌ای مستقل و اجتماعی · بدون وابستگی به موجانگ یا مایکروسافت",
+  "Help & feedback": "راهنما و بازخورد",
+  "NEW GAME PROFILE": "پروفایل جدید بازی",
+  "Create an instance": "ساخت نسخهٔ بازی",
+  "Give this world a name and choose the Minecraft version to install.": "برای این نسخه نام بگذار و نسخهٔ ماینکرفت موردنظرت را انتخاب کن.",
+  "Instance name": "نام نسخه",
+  "Minecraft version": "نسخهٔ ماینکرفت",
+  "Releases": "نسخه‌های پایدار",
+  "Snapshots": "نسخه‌های آزمایشی",
+  "All": "همه",
+  "Search versions…": "جست‌وجوی نسخه‌ها…",
+  "No matching versions found.": "نسخه‌ای پیدا نشد.",
+  "Cancel": "لغو",
+  "Version metadata is provided by Mojang's official manifest.": "اطلاعات نسخه‌ها از فهرست رسمی موجانگ دریافت می‌شود.",
+  "Stop game": "توقف بازی",
+  "MINECRAFT JAVA": "ماینکرفت جاوا",
+  "Manage": "مدیریت",
+  "Play": "بازی",
+  "Install": "نصب",
+  "Nothing here. Yet.": "هنوز چیزی اینجا نیست.",
+  "Create your first instance and ZentrixPad will keep its files and settings neatly organized.": "اولین نسخه را بساز تا ZentrixPad فایل‌ها و تنظیماتش را مرتب نگه دارد.",
+  "STEP": "مرحله",
+  "OF": "از",
+  "QUICK START GUIDE": "راهنمای شروع سریع",
+  "Welcome to ZentrixPad": "به ZentrixPad خوش آمدی",
+  "Your launcher home shows your game profiles, installation status and the fastest way to start playing.": "صفحهٔ اصلی، نسخه‌های بازی، وضعیت نصب و راه سریع شروع بازی را نشان می‌دهد.",
+  "Create your first game instance": "اولین نسخهٔ بازی را بساز",
+  "An instance is a separate Minecraft setup. You can keep different game versions and saves safely separated.": "هر نسخه یک محیط مستقل ماینکرفت است. می‌توانی نسخه‌ها و فایل‌های ذخیرهٔ متفاوت را جدا نگه داری.",
+  "Manage your instances": "نسخه‌های بازی را مدیریت کن",
+  "Choose a version to rename it, adjust memory, select Java or open its game folder.": "یک نسخه را انتخاب کن تا نامش را عوض کنی، حافظه و جاوا را تنظیم کنی یا پوشه‌اش را باز کنی.",
+  "Before launching, open Settings and choose a player name. This is an offline profile, not a Microsoft account.": "قبل از اجرا، وارد تنظیمات شو و نام بازیکن را انتخاب کن. این یک پروفایل آفلاین است، نه حساب مایکروسافت.",
+  "Personalize your launcher": "لانچر را شخصی‌سازی کن",
+  "Switch between Persian and English, choose Light or Dark mode, and set a comfortable interface zoom.": "بین فارسی و انگلیسی جابه‌جا شو، پوستهٔ روشن یا تاریک را انتخاب کن و Zoom دلخواهت را تنظیم کن.",
+  "Skip guide": "رد کردن راهنما",
+  "Back": "قبلی",
+  "Next step": "مرحلهٔ بعد",
+  "Finish guide": "پایان راهنما",
+  "Quick guide": "راهنمای سریع",
+  "Language & zoom": "زبان و بزرگ‌نمایی",
+  "Choose your interface language and comfortable size.": "زبان و اندازهٔ مناسب محیط برنامه را انتخاب کن.",
+  "English": "English",
+  "Persian": "فارسی",
+  "Interface zoom": "بزرگ‌نمایی محیط",
+  "Reset": "بازنشانی",
+  "Switch language": "تغییر زبان",
+  "Set up profile": "ساخت پروفایل",
+  "Create a player profile before your first launch.": "قبل از اولین اجرا، یک پروفایل بازیکن بساز.",
+  "Set up account": "تنظیم حساب",
+  "Minecraft closed normally.": "ماینکرفت به‌درستی بسته شد.",
+  "Minecraft has closed. Check the game log if it did not exit as expected.": "ماینکرفت بسته شد. اگر بازی درست خارج نشد، گزارش خطا را بررسی کن.",
+  "Your new instance is ready to install.": "نسخهٔ جدیدت آمادهٔ نصب است.",
+  "Create a Local Account in Settings before launching Minecraft.": "قبل از اجرای ماینکرفت، در تنظیمات یک حساب محلی بساز.",
+  "Could not reach Mojang right now. Your saved instances are still available.": "در حال حاضر اتصال به موجانگ ممکن نیست؛ نسخه‌های ذخیره‌شده همچنان در دسترس‌اند.",
+  "Preparing your game": "در حال آماده‌سازی بازی",
+  "Theme could not be saved.": "ذخیرهٔ پوسته انجام نشد.",
+  "Minecraft could not be launched.": "اجرای ماینکرفت ممکن نشد.",
+  "Could not create the instance.": "ساخت نسخه انجام نشد.",
+  "Could not create the Local Account.": "ساخت حساب محلی انجام نشد.",
+  "Could not save settings.": "ذخیرهٔ تنظیمات انجام نشد.",
+  "Language": "زبان",
+  "Version": "نسخه",
+  "Minecraft": "ماینکرفت",
+  "INSTALLED": "نصب‌شده",
+  "NEW": "جدید",
+  "View all": "نمایش همهٔ",
+  "instances": "نسخه",
+  "Local profile": "پروفایل محلی",
+  "is ready.": "آماده است.",
+  "Launching": "در حال اجرای",
+  "Delete": "حذف",
+  "and its local game data? This cannot be undone.": "و اطلاعات بازی آن؟ این کار قابل بازگشت نیست."
+};
+const enTranslations = Object.fromEntries(Object.entries(faTranslations).map(([key, value]) => [value, key]));
+const originalText = new WeakMap<Text, string>();
+
+function localizeDom(root: HTMLElement, language: AppLanguage): void {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node: Text | null;
+  while ((node = walker.nextNode() as Text | null)) {
+    const current = node.nodeValue ?? "";
+    const trimmed = current.trim();
+    if (!trimmed) continue;
+    let original = originalText.get(node);
+    if (original === undefined) {
+      original = trimmed;
+      originalText.set(node, original);
+    } else if (trimmed !== original && trimmed !== faTranslations[original] && trimmed !== enTranslations[original]) {
+      original = trimmed;
+      originalText.set(node, original);
+    }
+    const translated = language === "fa" ? (faTranslations[original] ?? (original.startsWith("Minecraft ") ? "ماینکرفت " + original.slice(10) : original)) : original;
+    if (translated !== trimmed) {
+      const leading = current.match(/^\\s*/)?.[0] ?? "";
+      const trailing = current.match(/\\s*$/)?.[0] ?? "";
+      node.nodeValue = leading + translated + trailing;
+    }
+  }
+  const attributes = ["placeholder", "title", "aria-label"];
+  root.querySelectorAll<HTMLElement>("*").forEach((element) => {
+    for (const attribute of attributes) {
+      const value = element.getAttribute(attribute);
+      if (!value) continue;
+      const translated = language === "fa" ? (faTranslations[value] ?? value) : (enTranslations[value] ?? value);
+      if (translated !== value) element.setAttribute(attribute, translated);
+    }
+  });
+}
+
+const tutorialPages: Page[] = ["home", "home", "instances", "settings", "settings"];
+
 const initialSettings: LauncherSettings = {
   theme: "dark",
+  language: "en",
+  zoom: 100,
   minMemory: 1024,
   maxMemory: 4096,
   javaPath: "",
@@ -66,10 +270,10 @@ const initialSettings: LauncherSettings = {
 };
 
 function formatDate(value?: string): string {
-  if (!value) return "Never played";
+  if (!value) return document.documentElement.lang === "fa" ? "هنوز بازی نشده" : "Never played";
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Never played";
-  return new Intl.DateTimeFormat(undefined, {
+  if (Number.isNaN(date.getTime())) return document.documentElement.lang === "fa" ? "هنوز بازی نشده" : "Never played";
+  return new Intl.DateTimeFormat(document.documentElement.lang === "fa" ? "fa-IR" : undefined, {
     month: "short",
     day: "numeric",
     year: "numeric"
@@ -78,9 +282,10 @@ function formatDate(value?: string): string {
 
 function greeting(): string {
   const hour = new Date().getHours();
-  if (hour < 12) return "Good morning";
-  if (hour < 18) return "Good afternoon";
-  return "Good evening";
+  const fa = document.documentElement.lang === "fa";
+  if (hour < 12) return fa ? "صبح بخیر" : "Good morning";
+  if (hour < 18) return fa ? "ظهر بخیر" : "Good afternoon";
+  return fa ? "عصر بخیر" : "Good evening";
 }
 
 function App() {
@@ -107,6 +312,8 @@ function App() {
   const [settingsSaving, setSettingsSaving] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
   const [booting, setBooting] = useState(true);
+  const [tutorialOpen, setTutorialOpen] = useState(false);
+  const [tutorialStep, setTutorialStep] = useState(0);
 
   const selectedInstance = instances.find((item) => item.id === selectedId) ?? null;
   const installedCount = instances.filter((item) => item.installed).length;
@@ -134,9 +341,25 @@ function App() {
     window.setTimeout(() => setToast(null), 4200);
   }
 
-  function applyTheme(theme: ThemeMode) {
-    document.documentElement.dataset.theme = theme;
+  function applyPreferences(theme: ThemeMode, language: AppLanguage, zoom: number) {
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    root.lang = language;
+    root.dir = language === "fa" ? "rtl" : "ltr";
+    root.style.zoom = `${Math.max(80, Math.min(125, zoom)) / 100}`;
   }
+
+  useEffect(() => {
+    if (booting) return;
+    applyPreferences(settings.theme, settings.language, settings.zoom);
+    const target = document.getElementById("root");
+    if (!target) return;
+    const updateText = () => localizeDom(target, settings.language);
+    updateText();
+    const observer = new MutationObserver(updateText);
+    observer.observe(target, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "title", "aria-label"] });
+    return () => observer.disconnect();
+  }, [booting, settings.theme, settings.language, settings.zoom]);
 
   async function refreshInstances() {
     const data = await window.zentrix.getBootstrap();
@@ -165,8 +388,8 @@ function App() {
       setInstallProgress(null);
       notify(
         event.code === 0
-          ? "Minecraft closed normally."
-          : "Minecraft has closed. Check the game log if it did not exit as expected.",
+          ? (document.documentElement.lang === "fa" ? "ماینکرفت به‌درستی بسته شد." : "Minecraft closed normally.")
+          : (document.documentElement.lang === "fa" ? "ماینکرفت بسته شد. گزارش خطا را بررسی کن." : "Minecraft has closed. Check the game log if it did not exit as expected."),
         event.code === 0 ? "success" : "info"
       );
     });
@@ -182,7 +405,7 @@ function App() {
         setLocalAccountName(data.account?.name ?? "Player");
         setLatestRelease(data.latestRelease);
         setSelectedId(data.instances[0]?.id ?? null);
-        applyTheme(data.settings.theme);
+        applyPreferences(data.settings.theme, data.settings.language, data.settings.zoom);
 
         setBooting(false);
         void window.zentrix.getVersions().then((catalog) => {
@@ -191,7 +414,7 @@ function App() {
           setLatestRelease(catalog.latest.release);
           setCreateVersion(catalog.latest.release);
         }).catch(() => {
-          if (active) notify("Could not reach Mojang right now. Your saved instances are still available.", "info");
+          if (active) notify(document.documentElement.lang === "fa" ? "در حال حاضر اتصال به موجانگ ممکن نیست؛ نسخه‌های ذخیره‌شده همچنان در دسترس‌اند." : "Could not reach Mojang right now. Your saved instances are still available.", "info");
         });
       } catch (error) {
         notify(error instanceof Error ? error.message : "ZentrixPad could not initialize.", "error");
@@ -238,7 +461,7 @@ function App() {
       setSelectedId(instance.id);
       setCreateOpen(false);
       setPage("instances");
-      notify("Your new instance is ready to install.", "success");
+      notify(document.documentElement.lang === "fa" ? "نسخهٔ جدیدت آمادهٔ نصب است." : "Your new instance is ready to install.", "success");
     } catch (error) {
       notify(error instanceof Error ? error.message : "Could not create the instance.", "error");
     }
@@ -246,7 +469,7 @@ function App() {
 
   async function handleLaunch(instance: InstanceConfig) {
     if (!account) {
-      notify("Create a Local Account in Settings before launching Minecraft.", "info");
+      notify(document.documentElement.lang === "fa" ? "قبل از اجرای ماینکرفت، در تنظیمات یک حساب محلی بساز." : "Create a Local Account in Settings before launching Minecraft.", "info");
       setPage("settings");
       return;
     }
@@ -358,7 +581,7 @@ function App() {
     try {
       const saved = await window.zentrix.saveSettings(settings);
       setSettings(saved);
-      applyTheme(saved.theme);
+      applyPreferences(saved.theme, saved.language, saved.zoom);
       notify("Settings saved successfully.", "success");
     } catch (error) {
       notify(error instanceof Error ? error.message : "Could not save settings.", "error");
@@ -403,12 +626,32 @@ function App() {
 
   function toggleTheme() {
     const theme = settings.theme === "dark" ? "light" : "dark";
-    setSettings((current) => ({ ...current, theme }));
-    applyTheme(theme);
-    void window.zentrix.saveSettings({ ...settings, theme }).catch(() => {
+    const next = { ...settings, theme };
+    setSettings(next);
+    applyPreferences(next.theme, next.language, next.zoom);
+    void window.zentrix.saveSettings(next).then(setSettings).catch(() => {
       notify("Theme could not be saved.", "error");
     });
   }
+
+  function openTutorial() {
+    setTutorialStep(0);
+    setPage("home");
+    setTutorialOpen(true);
+  }
+
+  function finishTutorial() {
+    localStorage.setItem("zentrixpad.tutorial.completed", "1");
+    setTutorialOpen(false);
+  }
+
+  useEffect(() => {
+    if (!booting && localStorage.getItem("zentrixpad.tutorial.completed") !== "1") setTutorialOpen(true);
+  }, [booting]);
+
+  useEffect(() => {
+    if (tutorialOpen) setPage(tutorialPages[tutorialStep] ?? "home");
+  }, [tutorialOpen, tutorialStep]);
 
   if (booting) {
     return (
@@ -432,7 +675,7 @@ function App() {
         <div className="brand-lockup">
           <div className="brand-mark"><Sparkles size={18} strokeWidth={2.2} /></div>
           <span className="brand-name">Zentrix<span>Pad</span></span>
-          <span className="brand-version">1.0.1</span>
+          <span className="brand-version">1.0.2</span>
         </div>
         <div className="titlebar-center"><span className="titlebar-dot" /> MINECRAFT JAVA LAUNCHER</div>
         <div className="window-actions">
@@ -478,6 +721,7 @@ function App() {
           </div>
 
           <div className="sidebar-bottom">
+            <button className="sidebar-guide" onClick={openTutorial}><BookOpen size={15} /> <span>Quick guide</span></button>
             <div className="sidebar-tip">
               <div className="tip-icon"><ShieldCheck size={17} /></div>
               <div><strong>Play with confidence</strong><span>Official game files. Isolated worlds.</span></div>
@@ -493,6 +737,7 @@ function App() {
             <div className="page-topline">
               <div className="breadcrumb"><span>ZENTRIXPAD</span><ChevronRight size={13} /><strong>{page === "home" ? "OVERVIEW" : page === "instances" ? "INSTANCES" : "SETTINGS"}</strong></div>
               <div className="topline-actions">
+                <button className="language-switch" title="Switch language" onClick={() => { const language: AppLanguage = settings.language === "fa" ? "en" : "fa"; const next = { ...settings, language }; setSettings(next); applyPreferences(next.theme, next.language, next.zoom); void window.zentrix.saveSettings(next).then(setSettings).catch(() => notify("Could not save settings.", "error")); }}>{settings.language === "fa" ? "EN" : "فا"}</button>
                 <button className="icon-button" title="Toggle theme" onClick={toggleTheme}>{settings.theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}</button>
                 <div className="topline-divider" />
                 <div className="version-pill"><span /> Minecraft {latestRelease}</div>
@@ -514,7 +759,7 @@ function App() {
                   <div className="hero-glow hero-glow-one" />
                   <div className="hero-glow hero-glow-two" />
                   <div className="hero-content">
-                    <div className="hero-tag"><Sparkles size={13} /> ZENTRIXPAD 1.0.1</div>
+                    <div className="hero-tag"><Sparkles size={13} /> ZENTRIXPAD 1.0.2</div>
                     <h2>One launcher.<br /><span>Every adventure.</span></h2>
                     <p>Keep versions, settings and game files organized in one beautifully simple place.</p>
                     <button className="hero-button" onClick={openCreateDialog}>Create your first instance <ArrowRight size={16} /></button>
@@ -538,6 +783,8 @@ function App() {
                   void window.zentrix.cancelInstance(activeProgress.instanceId)
                     .catch((error) => notify(error instanceof Error ? error.message : "Could not cancel this operation.", "error"));
                 }} />}
+
+                {!account && <div className="setup-callout"><div className="setup-callout-icon"><UserRound size={18} /></div><div><strong>Set up profile</strong><span>Create a player profile before your first launch.</span></div><button className="secondary-button" onClick={() => setPage("settings")}>Set up account <ChevronRight size={14} /></button></div>}
 
                 <div className="section-heading">
                   <div><h3>Recent instances</h3><p>Jump back into a world you already know.</p></div>
@@ -633,9 +880,21 @@ function App() {
                   <div className="settings-card">
                     <div className="settings-card-heading"><div className="settings-card-icon"><Sun size={18} /></div><div><h3>Appearance</h3><p>Choose the look that feels right.</p></div></div>
                     <div className="theme-choices">
-                      <button className={settings.theme === "dark" ? "theme-choice chosen" : "theme-choice"} onClick={() => { setSettings((current) => ({ ...current, theme: "dark" })); applyTheme("dark"); }}><div className="theme-preview dark-preview"><div /><div /><div /></div><span>Dark mode</span>{settings.theme === "dark" && <Check size={15} />}</button>
-                      <button className={settings.theme === "light" ? "theme-choice chosen" : "theme-choice"} onClick={() => { setSettings((current) => ({ ...current, theme: "light" })); applyTheme("light"); }}><div className="theme-preview light-preview"><div /><div /><div /></div><span>Light mode</span>{settings.theme === "light" && <Check size={15} />}</button>
+                      <button className={settings.theme === "dark" ? "theme-choice chosen" : "theme-choice"} onClick={() => { setSettings((current) => ({ ...current, theme: "dark" })); applyPreferences("dark", settings.language, settings.zoom); }}><div className="theme-preview dark-preview"><div /><div /><div /></div><span>Dark mode</span>{settings.theme === "dark" && <Check size={15} />}</button>
+                      <button className={settings.theme === "light" ? "theme-choice chosen" : "theme-choice"} onClick={() => { setSettings((current) => ({ ...current, theme: "light" })); applyPreferences("light", settings.language, settings.zoom); }}><div className="theme-preview light-preview"><div /><div /><div /></div><span>Light mode</span>{settings.theme === "light" && <Check size={15} />}</button>
                     </div>
+                  </div>
+
+                  <div className="settings-card">
+                    <div className="settings-card-heading"><div className="settings-card-icon purple"><SlidersHorizontal size={18} /></div><div><h3>Language & zoom</h3><p>Choose your interface language and comfortable size.</p></div></div>
+                    <label className="field-label">Language</label>
+                    <div className="theme-choices language-choices">
+                      <button className={settings.language === "en" ? "theme-choice chosen" : "theme-choice"} onClick={() => { const next = { ...settings, language: "en" as AppLanguage }; setSettings(next); applyPreferences(next.theme, next.language, next.zoom); }}><span className="language-badge">EN</span><span>English</span>{settings.language === "en" && <Check size={15} />}</button>
+                      <button className={settings.language === "fa" ? "theme-choice chosen" : "theme-choice"} onClick={() => { const next = { ...settings, language: "fa" as AppLanguage }; setSettings(next); applyPreferences(next.theme, next.language, next.zoom); }}><span className="language-badge">فا</span><span>فارسی</span>{settings.language === "fa" && <Check size={15} />}</button>
+                    </div>
+                    <div className="memory-row zoom-row"><label className="field-label">Interface zoom</label><strong>{settings.zoom}%</strong></div>
+                    <input className="range-input zoom-range" type="range" min="80" max="125" step="5" value={settings.zoom} onChange={(event) => { const zoom = Number(event.target.value); const next = { ...settings, zoom }; setSettings(next); applyPreferences(next.theme, next.language, next.zoom); }} />
+                    <div className="zoom-scale"><span>80%</span><button className="text-button" onClick={() => { const next = { ...settings, zoom: 100 }; setSettings(next); applyPreferences(next.theme, next.language, next.zoom); }}>Reset</button><span>125%</span></div>
                   </div>
 
                   <div className="settings-card">
@@ -692,7 +951,7 @@ function App() {
               </section>
             )}
 
-            <footer className="app-footer"><span>ZENTRIXPAD <b>1.0.1</b></span><span>Independent community project · Not affiliated with Mojang or Microsoft</span><button onClick={() => void window.zentrix.openExternal("https://github.com/hiradFRJ/ZentrixPad")}>Help & feedback <ExternalLink size={12} /></button></footer>
+            <footer className="app-footer"><span>ZENTRIXPAD <b>1.0.2</b></span><span>Independent community project · Not affiliated with Mojang or Microsoft</span><button onClick={() => void window.zentrix.openExternal("https://github.com/hiradFRJ/ZentrixPad")}>Help & feedback <ExternalLink size={12} /></button></footer>
           </div>
         </main>
       </div>
@@ -722,6 +981,27 @@ function App() {
             <div className="modal-actions"><button className="secondary-button" onClick={() => setCreateOpen(false)}>Cancel</button><button className="primary-button" disabled={!createName.trim() || !createVersion} onClick={() => void handleCreateInstance()}>Create instance <ArrowRight size={15} /></button></div>
             <div className="modal-footnote"><ShieldCheck size={13} /> Version metadata is provided by Mojang's official manifest.</div>
           </div>
+        </div>
+      )}
+
+      {tutorialOpen && (
+        <div className="tutorial-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) finishTutorial(); }}>
+          <section className="tutorial-modal" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+            <div className="tutorial-modal-top"><div className="tutorial-brand"><BookOpen size={16} /><span>QUICK START GUIDE</span></div><button className="icon-button" aria-label="Close guide" onClick={finishTutorial}><X size={17} /></button></div>
+            <div className="tutorial-progress"><div style={{ width: `${((tutorialStep + 1) / 5) * 100}%` }} /></div>
+            <div className="tutorial-step-label">STEP {tutorialStep + 1} OF 5</div>
+            <div className="tutorial-illustration"><BookOpen size={30} /><span>0{tutorialStep + 1}</span></div>
+            <h2 id="tutorial-title">{["Welcome to ZentrixPad", "Create your first game instance", "Manage your instances", "Create a Local Account", "Personalize your launcher"][tutorialStep]}</h2>
+            <p>{[
+              "Your launcher home shows your game profiles, installation status and the fastest way to start playing.",
+              "An instance is a separate Minecraft setup. You can keep different game versions and saves safely separated.",
+              "Choose a version to rename it, adjust memory, select Java or open its game folder.",
+              "Before launching, open Settings and choose a player name. This is an offline profile, not a Microsoft account.",
+              "Switch between Persian and English, choose Light or Dark mode, and set a comfortable interface zoom."
+            ][tutorialStep]}</p>
+            <div className="tutorial-dots">{[0,1,2,3,4].map((step) => <span key={step} className={tutorialStep === step ? "active" : ""} />)}</div>
+            <div className="tutorial-actions"><button className="text-button" onClick={tutorialStep === 0 ? finishTutorial : () => setTutorialStep((current) => Math.max(0, current - 1))}>{tutorialStep === 0 ? "Skip guide" : "Back"}</button><button className="primary-button" onClick={() => tutorialStep === 4 ? finishTutorial() : setTutorialStep((current) => Math.min(4, current + 1))}>{tutorialStep === 4 ? "Finish guide" : "Next step"} <ArrowRight size={15} /></button></div>
+          </section>
         </div>
       )}
 
