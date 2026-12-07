@@ -11,8 +11,9 @@
     "dev": "electron-vite dev",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && electron-vite build",
-    "dist:win": "npm run build && electron-builder --win nsis --x64 --publish never",
-    "dist:dir": "npm run build && electron-builder --dir --publish never"
+    "dist:win": "npm run build:icon && npm run build && electron-builder --win nsis --x64 --publish never",
+    "dist:dir": "npm run build:icon && npm run build && electron-builder --dir --publish never",
+    "build:icon": "node scripts/build-icon.mjs"
   },
   "dependencies": {
     "@xmcl/core": "2.15.1",

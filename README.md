@@ -22,7 +22,7 @@ ZentrixPad is an independent Windows desktop launcher built with Electron, React
 | Mod management | List, remove and update managed mods |
 | Auto version matching | Selects the newest compatible mod release and loader version |
 | Local Account | Offline profiles with rename support and clear offline-mode limitations |
-| Installer | Windows x64 NSIS installer with custom ZentrixPad icon |
+| Installer | Windows x64 NSIS installer with a generated 256×256 ZentrixPad icon |
 
 ## Download
 
@@ -74,9 +74,10 @@ Quality and packaging commands:
 
     npm run typecheck
     npm run build
+    npm run build:icon
     npm run dist:win
 
-The installer is written to release/.
+The installer is written to release/. The Windows `.ico` is generated from the launcher mark by `scripts/build-icon.mjs` before packaging.
 
 ## Architecture
 
