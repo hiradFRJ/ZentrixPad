@@ -8,7 +8,7 @@ import { getInstances, getPaths, readJson, writeJson } from "./store";
 const LOCAL_NAME_PATTERN = /^[A-Za-z0-9_]{3,16}$/;
 
 function formatUuidForWorldFile(value: string): string {
-  return value.replace(/^(\\w{8})(\\w{4})(\\w{4})(\\w{4})(\\w{12})$/, "$1-$2-$3-$4-$5");
+  return value.replace(/^(\w{8})(\w{4})(\w{4})(\w{4})(\w{12})$/, "$1-$2-$3-$4-$5");
 }
 
 function validateLocalName(value: string): string {
