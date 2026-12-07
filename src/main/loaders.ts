@@ -24,22 +24,36 @@ interface LoaderProfile {
 async function requestJson<T>(url: string): Promise<T> {
   const response = await fetch(url, {
     signal: AbortSignal.timeout(25000),
-    headers: { "User-Agent": "ZentrixPad/1.1.2 (github.com/hiradFRJ/ZentrixPad)" }
+    headers: { "User-Agent": "ZentrixPad/1.1.4 (github.com/hiradFRJ/ZentrixPad)" }
   });
   if (!response.ok) throw new Error(`Loader metadata request failed (HTTP ${response.status}).`);
   return response.json() as Promise<T>;
 }
 
 function mavenPath(coordinate: string): string {
-  const clean = coordinate.replace(/@jar$/i, "");
-  const parts = clean.split(":");
-  if (parts.length < 3 || parts.length > 4) throw new Error("Invalid loader library coordinate.");
-  const [group, artifact, version, classifier] = parts;
-  if (![group, artifact, version, classifier ?? ""].every((part) => /^[A-Za-z0-9_.+\-]+$/.test(part))) {
-    throw new Error("Unsafe loader library coordinate.");
+  // Maven coordinates may include an optional classifier and artifact extension:
+  // group:artifact:version[:classifier][@extension].
+  const value = coordinate.trim();
+  const match = value.match(/^([^:@]+):([^:@]+):([^:@]+)(?::([^:@]+))?(?:@([A-Za-z0-9.]+))?$/);
+  if (!match) {
+    throw new Error(`Invalid loader library coordinate: ${value.slice(0, 180)}`);
   }
-  const file = `${artifact}-${version}${classifier ? `-${classifier}` : ""}.jar`;
-  return `${group.replace(/\./g, "/")}/${artifact}/${version}/${file}`;
+
+  const [, group, artifact, version, classifier, extension = "jar"] = match;
+  const validGroup = group.split(".").every((part) => /^[A-Za-z0-9_-]+$/.test(part));
+  const validToken = /^[A-Za-z0-9_.+~-]+$/;
+  if (
+    !validGroup ||
+    !validToken.test(artifact) ||
+    !validToken.test(version) ||
+    (classifier !== undefined && !validToken.test(classifier)) ||
+    !/^[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*$/.test(extension)
+  ) {
+    throw new Error(`Unsafe loader library coordinate: ${value.slice(0, 180)}`);
+  }
+
+  const fileName = `${artifact}-${version}${classifier ? `-${classifier}` : ""}.${extension}`;
+  return `${group.split(".").join("/")}/${artifact}/${version}/${fileName}`;
 }
 
 async function downloadLibrary(library: LoaderLibrary): Promise<void> {
@@ -66,7 +80,7 @@ async function ensureBaseMinecraft(instance: InstanceConfig): Promise<void> {
   if (current.installed) return;
   const response = await fetch("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json", {
     signal: AbortSignal.timeout(20000),
-    headers: { "User-Agent": "ZentrixPad/1.1.2" }
+    headers: { "User-Agent": "ZentrixPad/1.1.4" }
   });
   if (!response.ok) throw new Error("Could not retrieve the Minecraft version list.");
   const manifest = await response.json() as { versions: Array<{ id: string; type: string; releaseTime: string; time: string; url: string }> };
