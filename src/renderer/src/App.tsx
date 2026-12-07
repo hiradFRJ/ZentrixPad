@@ -258,7 +258,6 @@ const faTranslations: Record<string, string> = {
   "View on Modrinth": "مشاهده در Modrinth",
   "Active Local Account": "حساب محلی فعال",
   "This profile is stored on this device only.": "این پروفایل فقط روی همین دستگاه ذخیره می‌شود.",
-  "Remove profile": "حذف پروفایل",
   "This is an offline profile, not a Microsoft account. It works in single-player and on servers configured for offline-mode; online-mode servers will reject it.": "این یک پروفایل آفلاین است، نه حساب مایکروسافت. در بازی تک‌نفره و سرورهای offline-mode کار می‌کند؛ سرورهای online-mode آن را نمی‌پذیرند.",
   "Changing the profile name may make existing worlds treat you as a new player. Back up your worlds before changing the player name.": "با تغییر نام، ممکن است دنیاهای قبلی تو را بازیکن تازه‌ای بشناسند. پیش از تغییر نام از دنیاهایت نسخهٔ پشتیبان بگیر.",
   "Could not change the Local Account name.": "تغییر نام حساب محلی انجام نشد.",
