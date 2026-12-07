@@ -2,6 +2,9 @@ import { contextBridge, ipcRenderer } from "electron";
 import type {
   BootstrapData,
   CreateInstanceInput,
+  InstalledMod,
+  ModLoaderType,
+  ModrinthProject,
   GameExitEvent,
   InstallProgress,
   InstanceConfig,
@@ -28,6 +31,20 @@ const api: ZentrixApi = {
     ipcRenderer.invoke("instance:cancel", id) as Promise<void>,
   createLocalAccount: (name: string) =>
     ipcRenderer.invoke("account:create-local", name) as Promise<LocalAccount>,
+  renameLocalAccount: (name: string) =>
+    ipcRenderer.invoke("account:rename-local", name) as Promise<LocalAccount>,
+  installModLoader: (instanceId: string, loader: ModLoaderType) =>
+    ipcRenderer.invoke("mods:install-loader", instanceId, loader) as Promise<InstanceConfig>,
+  searchMods: (instanceId: string, query: string) =>
+    ipcRenderer.invoke("mods:search", instanceId, query) as Promise<ModrinthProject[]>,
+  installMod: (instanceId: string, projectId: string) =>
+    ipcRenderer.invoke("mods:install", instanceId, projectId) as Promise<InstalledMod[]>,
+  removeMod: (instanceId: string, projectId: string) =>
+    ipcRenderer.invoke("mods:remove", instanceId, projectId) as Promise<InstalledMod[]>,
+  getInstalledMods: (instanceId: string) =>
+    ipcRenderer.invoke("mods:list", instanceId) as Promise<InstalledMod[]>,
+  updateAllMods: (instanceId: string) =>
+    ipcRenderer.invoke("mods:update-all", instanceId) as Promise<InstalledMod[]>,
   signOut: () => ipcRenderer.invoke("account:clear") as Promise<void>,
   saveSettings: (settings: LauncherSettings) =>
     ipcRenderer.invoke("settings:save", settings) as Promise<LauncherSettings>,

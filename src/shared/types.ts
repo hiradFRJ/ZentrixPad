@@ -1,5 +1,6 @@
 export type ThemeMode = "dark" | "light";
 export type AppLanguage = "en" | "fa";
+export type ModLoaderType = "fabric" | "quilt";
 export type MinecraftVersionType = "release" | "snapshot" | "old_beta" | "old_alpha";
 
 export interface MinecraftVersionInfo {
@@ -30,6 +31,9 @@ export interface InstanceConfig {
   maxMemory: number;
   javaPath: string;
   extraJvmArgs: string;
+  modLoader?: "vanilla" | ModLoaderType;
+  loaderVersion?: string;
+  runtimeVersionId?: string;
 }
 
 export interface LauncherSettings {
@@ -62,6 +66,29 @@ export interface CreateInstanceInput {
   version: string;
 }
 
+export interface ModrinthProject {
+  project_id: string;
+  project_type: string;
+  title: string;
+  description: string;
+  author: string;
+  icon_url: string | null;
+  downloads: number;
+  categories: string[];
+  slug: string;
+  latest_version: string;
+}
+
+export interface InstalledMod {
+  projectId: string;
+  versionId: string;
+  versionNumber: string;
+  title: string;
+  filename: string;
+  sha1: string;
+  installedAt: string;
+}
+
 export interface UpdateInstanceInput {
   id: string;
   patch: Partial<Pick<
@@ -92,7 +119,14 @@ export interface ZentrixApi {
   launchInstance(id: string): Promise<void>;
   cancelInstance(id: string): Promise<void>;
   createLocalAccount(name: string): Promise<LocalAccount>;
+  renameLocalAccount(name: string): Promise<LocalAccount>;
   signOut(): Promise<void>;
+  installModLoader(instanceId: string, loader: ModLoaderType): Promise<InstanceConfig>;
+  searchMods(instanceId: string, query: string): Promise<ModrinthProject[]>;
+  installMod(instanceId: string, projectId: string): Promise<InstalledMod[]>;
+  removeMod(instanceId: string, projectId: string): Promise<InstalledMod[]>;
+  getInstalledMods(instanceId: string): Promise<InstalledMod[]>;
+  updateAllMods(instanceId: string): Promise<InstalledMod[]>;
   saveSettings(settings: LauncherSettings): Promise<LauncherSettings>;
   chooseJava(): Promise<string | null>;
   openInstanceFolder(id: string): Promise<void>;

@@ -3,11 +3,13 @@ import { join } from "node:path";
 import type {
   CreateInstanceInput,
   LauncherSettings,
+  ModLoaderType,
   UpdateInstanceInput
 } from "../shared/types";
 import {
   createLocalAccount,
   getLocalAccount,
+  renameLocalAccount,
   signOut
 } from "./auth";
 import {
@@ -20,6 +22,14 @@ import {
   openInstanceDirectory,
   updateInstance
 } from "./minecraft";
+import {
+  getInstalledMods,
+  installMod,
+  installModLoader,
+  removeMod,
+  searchMods,
+  updateAllMods
+} from "./mods";
 import {
   getInstances,
   getSettings,
@@ -122,9 +132,20 @@ function registerIpc(): void {
     return createLocalAccount(name);
   });
 
+  ipcMain.handle("account:rename-local", async (_event, name: string) => {
+    return renameLocalAccount(name);
+  });
+
   ipcMain.handle("account:clear", async () => {
     await signOut();
   });
+
+  ipcMain.handle("mods:install-loader", async (_event, instanceId: string, loader: ModLoaderType) => installModLoader(instanceId, loader));
+  ipcMain.handle("mods:search", async (_event, instanceId: string, query: string) => searchMods(instanceId, query));
+  ipcMain.handle("mods:install", async (_event, instanceId: string, projectId: string) => installMod(instanceId, projectId));
+  ipcMain.handle("mods:remove", async (_event, instanceId: string, projectId: string) => removeMod(instanceId, projectId));
+  ipcMain.handle("mods:list", async (_event, instanceId: string) => getInstalledMods(instanceId));
+  ipcMain.handle("mods:update-all", async (_event, instanceId: string) => updateAllMods(instanceId));
 
   ipcMain.handle("settings:save", async (_event, settings: LauncherSettings) => {
     return saveSettings(settings);

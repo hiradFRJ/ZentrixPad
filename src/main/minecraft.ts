@@ -43,7 +43,7 @@ async function fetchManifest(signal?: AbortSignal): Promise<MojangVersionManifes
 
   const response = await fetch(MANIFEST_URL, {
     signal: requestSignal,
-    headers: { "User-Agent": "ZentrixPad/1.0.1" }
+    headers: { "User-Agent": "ZentrixPad/1.1.0" }
   });
   if (!response.ok) {
     throw new Error(`Could not load Mojang's version list (HTTP ${response.status}).`);
@@ -378,7 +378,7 @@ export async function launchInstance(
     report(onProgress, id, "launching", "Preparing Java and game settings…", 94);
     const resolved = await Version.parse(
       MinecraftFolder.from(getPaths().runtime),
-      instance.version
+      instance.runtimeVersionId || instance.version
     );
     controller.signal.throwIfAborted();
     const javaPath = await findJavaPath(instance.javaPath || (await getSettings()).javaPath);
@@ -394,7 +394,7 @@ export async function launchInstance(
       gameProfile: { id: account.id, name: account.name },
       launcherName: "ZentrixPad",
       launcherBrand: "ZentrixPad",
-      versionType: "ZentrixPad 1.0.1",
+      versionType: "ZentrixPad 1.1.0",
       minMemory: instance.minMemory,
       maxMemory: instance.maxMemory,
       extraJVMArgs: instance.extraJvmArgs

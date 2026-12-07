@@ -40,6 +40,17 @@ export async function createLocalAccount(value: string): Promise<LocalAccount> {
   return account;
 }
 
+export async function renameLocalAccount(value: string): Promise<LocalAccount> {
+  const saved = await getLocalAccount();
+  if (!saved) throw new Error("Create a Local Account before changing its name.");
+  const name = validateLocalName(value);
+  const account: LocalAccount = {
+    id: createOfflineUuid(name), name, type: "local", createdAt: saved.createdAt
+  };
+  await writeJson(getPaths().accountFile, account);
+  return account;
+}
+
 export async function getLocalAccount(): Promise<LocalAccount | null> {
   const saved = await readJson<Record<string, unknown> | null>(
     getPaths().accountFile,
