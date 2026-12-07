@@ -625,7 +625,7 @@ function App() {
   }
 
   function toggleTheme() {
-    const theme = settings.theme === "dark" ? "light" : "dark";
+    const theme: ThemeMode = settings.theme === "dark" ? "light" : "dark";
     const next = { ...settings, theme };
     setSettings(next);
     applyPreferences(next.theme, next.language, next.zoom);
