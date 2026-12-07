@@ -3,7 +3,7 @@ import { installTask, type MinecraftVersion } from "@xmcl/installer";
 import { execFile, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdir, rm } from "node:fs/promises";
+import { appendFile, mkdir, rm } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { promisify } from "node:util";
 import type {
@@ -35,6 +35,59 @@ interface MojangVersionManifest {
 
 const running = new Map<string, ChildProcess>();
 const activeOperations = new Map<string, AbortController>();
+
+function formatErrorTree(error: unknown, depth = 0, seen = new Set<object>()): string {
+  const indent = "  ".repeat(depth);
+  if (error === null || error === undefined) return `${indent}Unknown error.`;
+  if (typeof error !== "object") return `${indent}${String(error)}`;
+  if (seen.has(error)) return `${indent}[Circular error reference]`;
+  seen.add(error);
+
+  if (error instanceof AggregateError) {
+    const nested = Array.from(error.errors);
+    const heading = error.message
+      ? `${error.name}: ${error.message}`
+      : `${error.name}: ${nested.length} parallel operation(s) failed.`;
+    const children = nested.slice(0, 12).map((item, index) =>
+      `${indent}  ${index + 1}. ${formatErrorTree(item, depth + 1, seen)}`
+    );
+    if (nested.length > 12) children.push(`${indent}  … ${nested.length - 12} more error(s)`);
+    return [`${indent}${heading}`, ...children].join("\n");
+  }
+
+  if (error instanceof Error) {
+    const heading = `${error.name}: ${error.message || "No error message was provided."}`;
+    const cause = (error as Error & { cause?: unknown }).cause;
+    return cause === undefined
+      ? `${indent}${heading}`
+      : `${indent}${heading}\n${indent}Caused by:\n${formatErrorTree(cause, depth + 1, seen)}`;
+  }
+
+  try {
+    return `${indent}${JSON.stringify(error)}`;
+  } catch {
+    return `${indent}${String(error)}`;
+  }
+}
+
+export function formatLaunchError(error: unknown): string {
+  return formatErrorTree(error).slice(0, 6000);
+}
+
+async function saveLaunchErrorLog(instanceId: string, error: unknown): Promise<void> {
+  const paths = getPaths();
+  await mkdir(paths.logs, { recursive: true });
+  const stack = error instanceof Error ? error.stack : String(error);
+  const entry = [
+    "",
+    `[${new Date().toISOString()}] Launch failed for instance ${instanceId}`,
+    formatLaunchError(error),
+    stack || "",
+    "-".repeat(72),
+    ""
+  ].join("\n");
+  await appendFile(join(paths.logs, "launcher.log"), entry, "utf8");
+}
 
 async function fetchManifest(signal?: AbortSignal): Promise<MojangVersionManifest> {
   const requestSignal = signal
@@ -423,16 +476,16 @@ export async function launchInstance(
     report(onProgress, id, "started", "Minecraft has started. Have fun!", 100);
   } catch (error) {
     const cancelled = controller.signal.aborted;
-    report(
-      onProgress,
-      id,
-      cancelled ? "cancelled" : "error",
-      cancelled
-        ? "The operation was cancelled."
-        : error instanceof Error ? error.message : "Minecraft could not be launched.",
-      0
-    );
-    throw error;
+    const details = cancelled ? "The operation was cancelled." : formatLaunchError(error);
+    if (!cancelled) {
+      try {
+        await saveLaunchErrorLog(id, error);
+      } catch {
+        // Preserve the original launch failure if writing the diagnostic log is unavailable.
+      }
+    }
+    report(onProgress, id, cancelled ? "cancelled" : "error", details, 0);
+    throw new Error(details);
   } finally {
     activeOperations.delete(id);
   }
