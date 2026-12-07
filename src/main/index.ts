@@ -25,11 +25,11 @@ import {
 import {
   getInstalledMods,
   installMod,
-  installModLoader,
   removeMod,
   searchMods,
   updateAllMods
 } from "./mods";
+import { installModLoader } from "./loaders";
 import {
   getInstances,
   getSettings,

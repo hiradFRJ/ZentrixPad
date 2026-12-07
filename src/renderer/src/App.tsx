@@ -151,7 +151,6 @@ const faTranslations: Record<string, string> = {
   "Use 3–16 letters, numbers, or underscores.": "از ۳ تا ۱۶ حرف انگلیسی، عدد یا زیرخط استفاده کن.",
   "Create Local Account": "ساخت حساب محلی",
   "Local profiles work in single-player and on servers configured for offline-mode. Servers requiring Microsoft authentication will not accept this profile.": "پروفایل محلی در بازی تک‌نفره و سرورهای دارای offline-mode کار می‌کند. سرورهایی که ورود رسمی مایکروسافت می‌خواهند این پروفایل را نمی‌پذیرند.",
-  "Your settings and profile are stored on this device.": "تنظیمات و پروفایل تو روی همین دستگاه ذخیره می‌شوند.",
   "Save settings": "ذخیرهٔ تنظیمات",
   "Independent community project · Not affiliated with Mojang or Microsoft": "پروژه‌ای مستقل و اجتماعی · بدون وابستگی به موجانگ یا مایکروسافت",
   "Help & feedback": "راهنما و بازخورد",
