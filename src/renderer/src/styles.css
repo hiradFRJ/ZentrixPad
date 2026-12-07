@@ -482,3 +482,109 @@ button:disabled { opacity: .48; cursor: not-allowed !important; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 @media (max-width: 850px) { .sidebar-guide span { display: none; } .sidebar-guide { justify-content: center; padding: 10px 0; } }
 @media (max-width: 640px) { .setup-callout { align-items: flex-start; flex-wrap: wrap; } .tutorial-modal { padding: 18px; } }
+
+@font-face {
+  font-family: "Anjoman";
+  src: url("https://neurix-ai.ir/fonts/anjoman.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root[lang="fa"], :root[lang="fa"] body, :root[lang="fa"] button,
+:root[lang="fa"] input, :root[lang="fa"] textarea, :root[lang="fa"] select {
+  font-family: "Anjoman", Tahoma, "Segoe UI", sans-serif;
+}
+
+/* Modrinth Mod Installer */
+.mods-instance-select { width: min(320px,100%); display: flex; flex-direction: column; gap: 5px; }
+.mods-instance-select select { width: 100%; }
+.loader-setup-card { max-width: 760px; margin: 20px auto 0; padding: 28px; border: 1px solid var(--line); border-radius: 17px; background: var(--panel); box-shadow: var(--shadow); }
+.loader-setup-symbol { width: 58px; height: 58px; display: grid; place-items: center; margin-bottom: 22px; color: var(--accent-strong); background: var(--accent-soft); border: 1px solid var(--line); border-radius: 16px; }
+.loader-setup-card h2 { margin: 13px 0 8px; font-size: 23px; letter-spacing: -.5px; }
+.loader-setup-card > p { max-width: 620px; color: var(--text-soft); font-size: 11px; line-height: 1.8; }
+.loader-choice-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 22px 0 12px; }
+.loader-choice { min-width: 0; display: flex; align-items: center; gap: 12px; padding: 15px; color: var(--text); background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 12px; text-align: left; cursor: pointer; transition: .2s ease; }
+.loader-choice:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); background: var(--accent-soft); }
+.loader-choice > span:nth-child(2) { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.loader-choice strong { font-size: 12px; }
+.loader-choice small { color: var(--muted); font-size: 9px; line-height: 1.5; }
+.loader-choice > svg { color: var(--accent-strong); }
+.loader-choice-icon { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border-radius: 11px; font: 800 17px "Space Grotesk",sans-serif; }
+.fabric-mark { color: #fff; background: linear-gradient(145deg,#67b7a4,#348c79); }
+.quilt-mark { color: #fff; background: linear-gradient(145deg,#9876ef,#6d4ac9); }
+.mods-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 15px 0 12px; padding: 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; }
+.mods-profile-status { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.loader-status-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px rgba(100,213,163,.45); }
+.mods-profile-status > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.mods-profile-status strong { font-size: 11px; }
+.mods-profile-status small { color: var(--muted); font-size: 9px; }
+.auto-version-pill { padding: 5px 8px; color: var(--green); background: rgba(100,213,163,.09); border: 1px solid rgba(100,213,163,.18); border-radius: 7px; font-size: 8px; font-weight: 800; letter-spacing: .5px; white-space: nowrap; }
+.mod-search-form { min-width: min(420px,100%); display: flex; align-items: center; gap: 8px; flex: 1; max-width: 510px; }
+.mod-search-input { height: 39px; min-width: 0; flex: 1; display: flex; align-items: center; gap: 8px; padding: 0 11px; color: var(--muted); background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 9px; }
+.mod-search-input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.mod-search-input input { min-width: 0; width: 100%; color: var(--text); background: transparent; border: 0; outline: 0; font-size: 10px; }
+.mods-info-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 11px 14px; margin: 12px 0 15px; background: var(--accent-soft); border: 1px solid rgba(146,116,255,.16); border-radius: 10px; }
+.mods-info-row > span { display: flex; align-items: center; gap: 6px; color: var(--accent-strong); font-size: 9px; font-weight: 800; white-space: nowrap; }
+.mods-info-row p { min-width: 180px; flex: 1; margin: 0; color: var(--text-soft); font-size: 9px; line-height: 1.6; }
+.mods-workspace { display: grid; grid-template-columns: minmax(270px,.72fr) minmax(0,1.28fr); gap: 14px; align-items: start; }
+.installed-mods-panel, .mod-browser-panel { min-width: 0; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; }
+.mods-panel-heading { min-height: 55px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 15px; border-bottom: 1px solid var(--line); }
+.mods-panel-heading h3 { margin: 0 0 4px; font-size: 12px; }
+.mods-panel-heading span:not(.modrinth-badge) { color: var(--muted); font-size: 9px; }
+.mods-panel-heading > svg { color: var(--accent-strong); }
+.modrinth-badge { padding: 6px 9px; color: #1b7b55; background: rgba(39,174,113,.12); border: 1px solid rgba(39,174,113,.18); border-radius: 7px; font-size: 9px; font-weight: 800; }
+.installed-mod-row { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.installed-mod-row:last-child { border-bottom: 0; }
+.installed-mod-icon { width: 31px; height: 31px; flex: 0 0 31px; display: grid; place-items: center; color: var(--accent-strong); background: var(--accent-soft); border-radius: 8px; }
+.installed-mod-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.installed-mod-copy strong { overflow: hidden; color: var(--text); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.installed-mod-copy small { color: var(--muted); font-size: 8px; }
+.remove-mod-button { width: 28px; height: 28px; display: grid; place-items: center; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 7px; cursor: pointer; }
+.remove-mod-button:hover:not(:disabled) { color: var(--red); background: rgba(255,119,127,.08); border-color: rgba(255,119,127,.2); }
+.mods-empty { min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px; color: var(--muted); text-align: center; }
+.mods-empty > svg { color: var(--accent-strong); }
+.mods-empty strong { color: var(--text); font-size: 11px; }
+.mods-empty span { max-width: 250px; font-size: 9px; line-height: 1.6; }
+.mod-results-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; padding: 12px; }
+.mod-card { min-width: 0; display: flex; align-items: flex-start; gap: 10px; padding: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; transition: .18s ease; }
+.mod-card:hover { border-color: var(--line-strong); transform: translateY(-1px); box-shadow: var(--shadow); }
+.mod-card-icon { width: 43px; height: 43px; flex: 0 0 43px; object-fit: cover; background: var(--panel); border-radius: 10px; }
+.mod-card-icon-fallback { display: grid; place-items: center; color: var(--accent-strong); }
+.mod-card-main { min-width: 0; flex: 1; }
+.mod-card-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.mod-card-title h4 { min-width: 0; overflow: hidden; margin: 1px 0 5px; color: var(--text); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.mod-card-title span { flex: 0 0 auto; color: var(--muted); font-size: 8px; }
+.mod-card-main > p { display: -webkit-box; min-height: 33px; overflow: hidden; margin: 0 0 8px; color: var(--text-soft); font-size: 9px; line-height: 1.55; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mod-card-meta { display: flex; flex-wrap: wrap; gap: 7px; color: var(--muted); font-size: 8px; }
+.mod-card-meta span + span { padding-left: 7px; border-left: 1px solid var(--line-strong); }
+.mod-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; }
+.mod-card-actions .text-button { min-height: 26px; font-size: 8px; }
+.mod-card-actions .play-button, .mod-card-actions .secondary-button { min-height: 28px; padding: 0 9px; font-size: 8px; }
+:root[dir="rtl"] .mods-profile-status, :root[dir="rtl"] .mods-info-row, :root[dir="rtl"] .mod-card, :root[dir="rtl"] .installed-mod-row { direction: rtl; }
+:root[dir="rtl"] .mod-card-meta span + span { padding-left: 0; padding-right: 7px; border-left: 0; border-right: 1px solid var(--line-strong); }
+:root[dir="rtl"] .mod-card-title, :root[dir="rtl"] .mod-search-form { direction: rtl; }
+[data-theme="light"] .loader-choice, [data-theme="light"] .mod-card { background: #f8f9fd; }
+[data-theme="light"] .mods-toolbar, [data-theme="light"] .loader-setup-card, [data-theme="light"] .installed-mods-panel, [data-theme="light"] .mod-browser-panel { box-shadow: 0 5px 22px rgba(35,47,76,.035); }
+.local-account-active { display: flex; align-items: flex-start; gap: 13px; }
+.local-account-active-main { min-width: 0; flex: 1; }
+.account-avatar-large { width: 48px; height: 48px; flex: 0 0 48px; font-size: 17px; font-weight: 800; }
+.account-edit-controls { width: 100%; margin-top: 12px; }
+.account-edit-controls input { max-width: 220px; }
+.danger-outline { color: var(--red); }
+.danger-outline:hover:not(:disabled) { border-color: rgba(255,119,127,.35); background: rgba(255,119,127,.07); }
+.account-validation { width: 100%; margin: 9px 0 0; color: var(--red); font-size: 9px; }
+.account-identity-warning { display: flex; align-items: flex-start; gap: 8px; margin-top: 13px; padding: 10px 11px; color: #a8752b; background: rgba(233,169,74,.09); border: 1px solid rgba(233,169,74,.20); border-radius: 8px; font-size: 9px; line-height: 1.65; }
+.account-identity-warning svg { flex: 0 0 auto; }
+:root[dir="rtl"] .local-account-active, :root[dir="rtl"] .account-identity-warning { direction: rtl; }
+@media (max-width: 980px) { .mods-workspace { grid-template-columns: minmax(0,1fr); } .mod-results-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 640px) {
+  .loader-setup-card { padding: 19px; }
+  .loader-choice-grid { grid-template-columns: 1fr; }
+  .mods-toolbar { align-items: stretch; }
+  .mods-profile-status { flex-wrap: wrap; }
+  .mod-search-form { min-width: 100%; }
+  .mod-results-grid { grid-template-columns: minmax(0,1fr); }
+  .local-account-active { flex-wrap: wrap; }
+  .account-edit-controls { flex-wrap: wrap; }
+  .account-edit-controls input { max-width: none; }
+}
