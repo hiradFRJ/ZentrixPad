@@ -19,6 +19,7 @@ export default defineConfig(({ mode }) => {
       plugins: [externalizeDepsPlugin()],
       build: {
         lib: {
+          entry: resolve("src/preload/index.ts"),
           formats: ["cjs"]
         },
         rollupOptions: {

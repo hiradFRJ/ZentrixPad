@@ -14,7 +14,7 @@ import {
   ExternalLink,
   FolderOpen,
   Gamepad2,
-  Github,
+  Code2,
   HardDrive,
   Home,
   Loader2,
@@ -45,8 +45,15 @@ import type {
   InstallProgress,
   LauncherSettings,
   MinecraftVersionInfo,
-  ThemeMode
+  ThemeMode,
+  ZentrixApi
 } from "../../shared/types";
+
+declare global {
+  interface Window {
+    zentrix: ZentrixApi;
+  }
+}
 
 type Page = "home" | "instances" | "settings";
 type Toast = { type: "success" | "error" | "info"; message: string };
@@ -487,7 +494,7 @@ function App() {
               <div><strong>Play with confidence</strong><span>Official game files. Isolated worlds.</span></div>
             </div>
             <button className="sidebar-github" onClick={() => void window.zentrix.openExternal("https://github.com/hiradFRJ/ZentrixPad")}>
-              <Github size={15} /> <span>Project on GitHub</span><ExternalLink size={12} />
+              <Code2 size={15} /> <span>Project on GitHub</span><ExternalLink size={12} />
             </button>
           </div>
         </aside>
