@@ -241,6 +241,30 @@ const faTranslations: Record<string, string> = {
   "Player names must be 3–16 letters, numbers, or underscores.": "نام بازیکن باید ۳ تا ۱۶ حرف انگلیسی، عدد یا زیرخط باشد.",
   "Remove this Local Account from this device?": "این حساب محلی از دستگاه حذف شود؟",
   "Change the offline player identity? Existing worlds may store player data under the previous ID.": "شناسهٔ آفلاین بازیکن تغییر کند؟ ممکن است اطلاعات بازیکن در دنیاهای قبلی با شناسهٔ قبلی ذخیره شده باشد.",
+
+  "MODRINTH MOD LIBRARY": "کتابخانهٔ مود Modrinth",
+  "MOD SUPPORT SETUP": "راه‌اندازی پشتیبانی مود",
+  "Choose a mod loader": "یک Loader برای مودها انتخاب کن",
+  "Select Fabric or Quilt to enable compatible mods. The latest stable loader for this profile is chosen automatically.": "برای فعال کردن مودها Fabric یا Quilt را انتخاب کن. آخرین نسخهٔ پایدار و سازگار به‌صورت خودکار انتخاب می‌شود.",
+  "Recommended · large mod ecosystem": "پیشنهادی · مجموعهٔ بزرگ مودها",
+  "Lightweight · Fabric-compatible projects": "سبک · سازگار با پروژه‌های Fabric",
+  "A different loader requires a separate instance. Existing saves and settings stay in this instance.": "برای Loader متفاوت باید نسخهٔ بازی جداگانه بسازی. دنیاها و تنظیمات این نسخه حفظ می‌شوند.",
+  "AUTO VERSION": "انتخاب خودکار نسخه",
+  "Auto version matching": "هماهنگ‌سازی خودکار نسخه",
+  "compatible projects": "پروژهٔ سازگار",
+  "installed": "نصب‌شده",
+  "Search Modrinth and add your first compatible mod.": "در Modrinth جست‌وجو کن و اولین مود سازگارت را نصب کن.",
+  "Only compatible versions for this instance are displayed.": "فقط نسخه‌های سازگار با این پروفایل نمایش داده می‌شوند.",
+  "View on Modrinth": "مشاهده در Modrinth",
+  "Active Local Account": "حساب محلی فعال",
+  "This profile is stored on this device only.": "این پروفایل فقط روی همین دستگاه ذخیره می‌شود.",
+  "Remove profile": "حذف پروفایل",
+  "This is an offline profile, not a Microsoft account. It works in single-player and on servers configured for offline-mode; online-mode servers will reject it.": "این یک پروفایل آفلاین است، نه حساب مایکروسافت. در بازی تک‌نفره و سرورهای offline-mode کار می‌کند؛ سرورهای online-mode آن را نمی‌پذیرند.",
+  "Changing the profile name may make existing worlds treat you as a new player. Back up your worlds before changing the player name.": "با تغییر نام، ممکن است دنیاهای قبلی تو را بازیکن تازه‌ای بشناسند. پیش از تغییر نام از دنیاهایت نسخهٔ پشتیبان بگیر.",
+  "Could not change the Local Account name.": "تغییر نام حساب محلی انجام نشد.",
+  "Could not update mods.": "به‌روزرسانی مودها انجام نشد.",
+  "Fabric": "Fabric",
+  "Quilt": "Quilt",
   "Minecraft closed normally.": "ماینکرفت به‌درستی بسته شد.",
   "Minecraft has closed. Check the game log if it did not exit as expected.": "ماینکرفت بسته شد. اگر بازی درست خارج نشد، گزارش خطا را بررسی کن.",
   "Your new instance is ready to install.": "نسخهٔ جدیدت آمادهٔ نصب است.",
@@ -1066,7 +1090,7 @@ function App() {
                     <div className="loader-setup-symbol"><PackageOpen size={27} /></div>
                     <div className="eyebrow"><span className="eyebrow-line" /> MOD SUPPORT SETUP</div>
                     <h2>Choose a mod loader</h2>
-                    <p>This instance currently uses vanilla Minecraft. Select Fabric or Quilt to enable compatible mods. ZentrixPad will pick the newest stable loader version for Minecraft {selectedInstance.version} automatically.</p>
+                    <p>Select Fabric or Quilt to enable compatible mods. The latest stable loader for this profile is chosen automatically.</p>
                     <div className="loader-choice-grid">
                       <button className="loader-choice" onClick={() => void handleInstallModLoader("fabric")} disabled={modLoaderBusy !== null}>
                         <span className="loader-choice-icon fabric-mark">F</span>
@@ -1103,7 +1127,7 @@ function App() {
                     </div>
                     <div className="mods-workspace">
                       <section className="installed-mods-panel">
-                        <div className="mods-panel-heading"><div><h3>Installed mods</h3><span>{installedMods.length} installed</span></div><PackageOpen size={18} /></div>
+                        <div className="mods-panel-heading"><div><h3>Installed mods</h3><span>{installedMods.length} {t("installed")}</span></div><PackageOpen size={18} /></div>
                         {installedMods.length === 0 ? (
                           <div className="mods-empty"><Boxes size={24} /><strong>No mods installed yet.</strong><span>Search Modrinth and add your first compatible mod.</span></div>
                         ) : installedMods.map((mod) => (
@@ -1115,9 +1139,9 @@ function App() {
                         ))}
                       </section>
                       <section className="mod-browser-panel">
-                        <div className="mods-panel-heading"><div><h3>Search results</h3><span>{modResults.length} compatible projects</span></div><span className="modrinth-badge">Modrinth</span></div>
+                        <div className="mods-panel-heading"><div><h3>Search results</h3><span>{modResults.length} {t("compatible projects")}</span></div><span className="modrinth-badge">Modrinth</span></div>
                         {modResults.length === 0 ? (
-                          <div className="mods-empty"><Search size={24} /><strong>No mods found. Try another search.</strong><span>Only projects matching Minecraft {selectedInstance.version} and {selectedInstance.modLoader} are shown.</span></div>
+                          <div className="mods-empty"><Search size={24} /><strong>No mods found. Try another search.</strong><span>Only compatible versions for this instance are displayed.</span></div>
                         ) : (
                           <div className="mod-results-grid">
                             {modResults.map((mod) => {
