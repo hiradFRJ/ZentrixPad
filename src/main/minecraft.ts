@@ -96,7 +96,7 @@ async function fetchManifest(signal?: AbortSignal): Promise<MojangVersionManifes
 
   const response = await fetch(MANIFEST_URL, {
     signal: requestSignal,
-    headers: { "User-Agent": "ZentrixPad/1.1.3" }
+    headers: { "User-Agent": "ZentrixPad/1.1.4" }
   });
   if (!response.ok) {
     throw new Error(`Could not load Mojang's version list (HTTP ${response.status}).`);
@@ -496,7 +496,7 @@ export async function launchInstance(
       gameProfile: { id: account.id, name: account.name },
       launcherName: "ZentrixPad",
       launcherBrand: "ZentrixPad",
-      versionType: "ZentrixPad 1.1.3",
+      versionType: "ZentrixPad 1.1.4",
       minMemory: instance.minMemory,
       maxMemory: instance.maxMemory,
       extraJVMArgs: instance.extraJvmArgs
