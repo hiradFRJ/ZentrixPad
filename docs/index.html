@@ -1,40 +1,515 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d1d"><title>ZentrixPad — Download</title>
-<link rel="icon" href="assets/zentrixpad-logo.svg" type="image/svg+xml">
-<style>
-@font-face{font-family:Anjoman;src:url("https://neurix-ai.ir/fonts/anjoman.ttf") format("truetype");font-display:swap}
-:root{color-scheme:dark;--bg:#080c1a;--text:#f4f6ff;--muted:#a1acc8;--line:#283452;--purple:#9e82ff;--green:#73e0b0}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 4%,#30225e 0,transparent 36%),radial-gradient(ellipse at 5% 55%,#11264e 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.6 Inter,"Segoe UI",sans-serif}
-button,a{font:inherit}.shell{width:min(1120px,calc(100% - 42px));margin:auto}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff15}.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-size:19px;font-weight:800}.brand img{width:42px;height:42px}.brand span{color:var(--purple)}.actions{display:flex;gap:9px}.plain{padding:9px 13px;color:var(--muted);border:1px solid var(--line);border-radius:9px;background:#ffffff08;cursor:pointer}.hero{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:40px;padding:82px 0 66px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#c3b4ff;font-size:11px;font-weight:800;letter-spacing:1.7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px #73e0b0}.hero h1{max-width:620px;margin:18px 0 13px;font-size:clamp(38px,5.5vw,66px);line-height:1.02;letter-spacing:-2.7px}.hero h1 span{background:linear-gradient(90deg,#c1a8ff,#63cfff);color:transparent;background-clip:text}.lead{max-width:520px;color:var(--muted);font-size:16px;line-height:1.75}.cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:27px}.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 19px;color:#111426;background:linear-gradient(110deg,#b7a0ff,#78dfff);border:0;border-radius:11px;text-decoration:none;font-weight:850;box-shadow:0 9px 34px #7162d844;transition:.2s}.cta:hover{transform:translateY(-2px);filter:brightness(1.07)}.secondary{color:var(--text);background:#ffffff08;border:1px solid var(--line);box-shadow:none}.meta{display:flex;flex-wrap:wrap;gap:15px;margin-top:18px;color:var(--muted);font-size:12px}.visual{position:relative;display:grid;place-items:center;min-height:390px}.visual:before{content:"";position:absolute;width:310px;height:310px;border:1px solid #9a7fff55;border-radius:50%;box-shadow:0 0 90px #805fff28,inset 0 0 55px #4ccaff16}.logo{position:relative;width:min(78%,330px);filter:drop-shadow(0 26px 52px #090613aa);animation:float 6s ease-in-out infinite}.chip{position:absolute;padding:10px 13px;border:1px solid #bba8ff44;background:#141a35dd;border-radius:9px;color:#e3ddff;font-size:11px;font-weight:750}.chip.one{top:15%;right:2%}.chip.two{bottom:15%;left:0}.section-title{margin:0 0 18px;font-size:22px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:0 0 70px}.card{padding:19px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#ffffff0b,#ffffff03)}.card-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#9274ff24;color:#c6b5ff;font-size:18px}.card h3{margin:14px 0 6px;font-size:14px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}.download-panel{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:25px;border:1px solid #9b84ff4d;border-radius:17px;background:linear-gradient(115deg,#171b38,#152642);box-shadow:0 24px 70px #0003}.download-panel h2{margin:0 0 5px;font-size:22px}.download-panel p{margin:0;color:var(--muted);font-size:12px}.status{color:var(--green);font-size:11px}.notice{margin:25px 0 60px;padding:15px 17px;border-radius:11px;background:#e6ac3c10;border:1px solid #e6ac3c2b;color:#e2c58f;font-size:12px;line-height:1.8}.footer{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:23px 0 35px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.footer a{color:var(--muted)}body[dir=rtl]{font-family:Anjoman,Tahoma,sans-serif}body[dir=rtl] .hero,body[dir=rtl] .download-panel,body[dir=rtl] .footer{direction:rtl}body[dir=rtl] .eyebrow{letter-spacing:0}body[data-theme=light]{--bg:#f3f6fd;--text:#1a2539;--muted:#596983;--line:#d9e0ef;background:#f3f6fd;color:var(--text)}
-body[data-theme=light] .nav{border-color:#dbe2ef}
-body[data-theme=light] .plain,body[data-theme=light] .card{background:#fff;color:#2c3952;border-color:#dce2ee}
-body[data-theme=light] .download-panel{background:linear-gradient(115deg,#eef0ff,#e6f4ff);border-color:#cdd4f0}
-body[data-theme=light] .download-panel h2{color:#1a2539}
-body[data-theme=light] .download-panel p{color:#56637b}
-body[data-theme=light] .notice{background:#fff8e9;border-color:#efdfb9;color:#795d2d}
-body[data-theme=light] .chip{background:#fff;color:#38405d;border-color:#d3d9ef}
-body[data-theme=light] .visual:before{border-color:#b9a7ef;box-shadow:0 0 70px #a996ed33,inset 0 0 45px #62b9e91c}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@media(max-width:800px){.hero{grid-template-columns:1fr;padding:58px 0 35px}.visual{min-height:280px}.visual:before{width:240px;height:240px}.features{grid-template-columns:1fr 1fr}.hero h1{letter-spacing:-1.6px}}@media(max-width:520px){.features{grid-template-columns:1fr}.shell{width:min(100% - 28px,1120px)}.nav{height:70px}.visual{min-height:245px}.chip.one{right:-2%}.cta{width:100%}.cta-row{align-items:stretch}}
-</style></head>
-<body><div class="shell">
-<header class="nav"><a class="brand" href="#"><img src="assets/zentrixpad-logo.svg" alt=""><b>Zentrix<span>Pad</span></b></a><div class="actions"><button id="lang" class="plain" type="button">فارسی</button><button id="theme" class="plain" type="button">Light</button><a class="plain" href="https://github.com/hiradFRJ/ZentrixPad" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
-<main>
-<section class="hero"><div><div class="eyebrow"><span class="dot"></span><span data-en="MINECRAFT JAVA LAUNCHER" data-fa="لانچر ماینکرفت جاوا">MINECRAFT JAVA LAUNCHER</span></div><h1 data-en="Every world.<br><span>One place.</span>" data-fa="هر دنیا،<br><span>یک خانه.</span>">Every world.<br><span>One place.</span></h1><p class="lead" data-en="Keep your Minecraft Java profiles, worlds and mods organized with an easy-to-use desktop launcher." data-fa="پروفایل‌ها، دنیاها و مودهای Minecraft Java را با یک لانچر ساده و خوش‌ساخت مدیریت کن.">Keep your Minecraft Java profiles, worlds and mods organized with an easy-to-use desktop launcher.</p><div class="cta-row"><a id="download" class="cta" href="https://github.com/hiradFRJ/ZentrixPad/releases/latest"><span data-en="Download for Windows" data-fa="دانلود برای ویندوز">Download for Windows</span> ↓</a><a class="cta secondary" href="https://github.com/hiradFRJ/ZentrixPad/releases" target="_blank" rel="noreferrer" data-en="All releases" data-fa="همهٔ نسخه‌ها">All releases ↗</a></div><div class="meta"><span>Windows 10/11 · x64</span><span id="version">Version 1.1.1</span><span id="release-status" class="status">Checking latest version…</span></div></div><div class="visual"><img class="logo" src="assets/zentrixpad-logo.svg" alt="ZentrixPad logo"><div class="chip one">Fabric + Quilt</div><div class="chip two">Modrinth Mod Installer</div></div></section>
-<section><h2 class="section-title" data-en="Built for your next adventure" data-fa="برای ماجراجویی بعدی تو">Built for your next adventure</h2><div class="features">
-<article class="card"><div class="card-icon">◈</div><h3 data-en="Independent instances" data-fa="نسخه‌های جداگانه">Independent instances</h3><p data-en="Different versions, settings and worlds stay in their own folders." data-fa="نسخه‌ها، تنظیمات و دنیاهای متفاوت در پوشه‌های جدا نگهداری می‌شوند.">Different versions, settings and worlds stay in their own folders.</p></article>
-<article class="card"><div class="card-icon">✦</div><h3 data-en="Modrinth Mod Installer" data-fa="نصب‌کنندهٔ مود Modrinth">Modrinth Mod Installer</h3><p data-en="Find compatible Fabric and Quilt mods, install required dependencies and update them together." data-fa="مودهای سازگار Fabric و Quilt را پیدا کن، وابستگی‌های اجباری را نصب و همه را به‌روزرسانی کن.">Find compatible Fabric and Quilt mods, install required dependencies and update them together.</p></article>
-<article class="card"><div class="card-icon">◐</div><h3 data-en="Your interface" data-fa="محیط دلخواه تو">Your interface</h3><p data-en="Persian and English, RTL support, Light/Dark themes and adjustable zoom." data-fa="فارسی و انگلیسی، راست‌چین، پوستهٔ روشن/تاریک و بزرگ‌نمایی قابل تنظیم.">Persian and English, RTL support, Light/Dark themes and adjustable zoom.</p></article>
-</div></section>
-<section class="download-panel"><div><h2 data-en="Ready to play?" data-fa="آمادهٔ بازی هستی؟">Ready to play?</h2><p data-en="Get the Windows x64 installer. A compatible Java runtime is required." data-fa="نصب‌کنندهٔ Windows x64 را دریافت کن. نصب Java سازگار لازم است.">Get the Windows x64 installer. A compatible Java runtime is required.</p></div><a id="download-bottom" class="cta" href="https://github.com/hiradFRJ/ZentrixPad/releases/latest" data-en="Download .EXE" data-fa="دانلود فایل EXE">Download .EXE ↓</a></section>
-<div class="notice" data-en="Local Accounts are offline profiles. They do not authenticate with Microsoft/Mojang and cannot join servers that require official online authentication. The integrated loader installer currently supports Fabric and Quilt." data-fa="حساب محلی فقط پروفایل آفلاین است و ورود رسمی Microsoft/Mojang انجام نمی‌دهد؛ بنابراین سرورهای نیازمند احراز هویت آنلاین را نمی‌تواند وارد شود. نصب‌کنندهٔ Loader فعلاً Fabric و Quilt را پشتیبانی می‌کند.">Local Accounts are offline profiles. They do not authenticate with Microsoft/Mojang and cannot join servers that require official online authentication. The integrated loader installer currently supports Fabric and Quilt.</div>
-</main><footer class="footer"><span>© ZentrixPad · Independent community project</span><span><a href="https://github.com/hiradFRJ/ZentrixPad" target="_blank" rel="noreferrer">Source repository</a> · Not affiliated with Mojang or Microsoft</span></footer>
-</div>
-<script>
-const body=document.body;let lang="en";
-document.getElementById("lang").addEventListener("click",()=>{lang=lang==="en"?"fa":"en";body.lang=lang;body.dir=lang==="fa"?"rtl":"ltr";document.getElementById("lang").textContent=lang==="fa"?"English":"فارسی";document.querySelectorAll("[data-en]").forEach(el=>{el.innerHTML=el.dataset[lang]});});
-document.getElementById("theme").addEventListener("click",()=>{const light=body.dataset.theme!=="light";body.dataset.theme=light?"light":"dark";document.getElementById("theme").textContent=light?"Dark":"Light";document.documentElement.style.colorScheme=light?"light":"dark";});
-(async()=>{try{const response=await fetch("https://api.github.com/repos/hiradFRJ/ZentrixPad/releases/latest",{headers:{"Accept":"application/vnd.github+json"}});if(!response.ok)throw new Error("release lookup unavailable");const release=await response.json();const asset=(release.assets||[]).find(item=>/ZentrixPad-.*-Setup-x64\.exe$/i.test(item.name));if(asset){document.getElementById("download").href=asset.browser_download_url;document.getElementById("download-bottom").href=asset.browser_download_url;document.getElementById("release-status").textContent="Installer ready";}else{document.getElementById("download").href=release.html_url||"https://github.com/hiradFRJ/ZentrixPad/releases";document.getElementById("download-bottom").href=document.getElementById("download").href;document.getElementById("release-status").textContent="Release found · installer not uploaded";}document.getElementById("version").textContent="Version "+String(release.tag_name||"v1.1.1").replace(/^v/,"");}catch{document.getElementById("download").href="https://github.com/hiradFRJ/ZentrixPad/releases";document.getElementById("download-bottom").href="https://github.com/hiradFRJ/ZentrixPad/releases";document.getElementById("release-status").textContent="No public release available yet";}})();
-</script></body></html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d1d">
+  <meta name="description" content="ZentrixPad is a modern Minecraft Java launcher for managing instances, worlds and mods.">
+  <title>ZentrixPad — Minecraft Launcher</title>
+  <link rel="icon" href="assets/zentrixpad-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://neurix-ai.ir" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    @font-face {
+      font-family: "Anjoman";
+      src: url("https://neurix-ai.ir/fonts/anjoman.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --bg: #080b16;
+      --bg-soft: #0e1426;
+      --surface: rgba(18, 25, 45, .78);
+      --surface-strong: #131c32;
+      --text: #f5f7ff;
+      --muted: #9da9c4;
+      --line: rgba(166, 183, 226, .15);
+      --accent: #a78bfa;
+      --accent-2: #67d8ff;
+      --success: #6ee7b7;
+      --shadow: 0 24px 80px rgba(0,0,0,.35);
+      --font-en: Inter, "Segoe UI", sans-serif;
+      --font-fa: "Anjoman", "Vazirmatn", Tahoma, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 78% 0%, rgba(116, 75, 220, .24), transparent 34rem),
+        radial-gradient(ellipse at 0% 40%, rgba(29, 128, 191, .16), transparent 32rem),
+        var(--bg);
+      font: 15px/1.65 var(--font-en);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    button { color: inherit; }
+    .shell { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 78px; gap: 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 11, 22, .76);
+      backdrop-filter: blur(18px);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-size: 19px; font-weight: 900; letter-spacing: -.5px; }
+    .brand img { width: 42px; height: 42px; filter: drop-shadow(0 5px 15px rgba(149, 119, 255, .25)); }
+    .brand-accent { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 9px; }
+    .icon-button, .nav-link {
+      min-height: 39px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 8px 13px; border: 1px solid var(--line); border-radius: 11px;
+      color: var(--muted); background: rgba(255,255,255,.035); text-decoration: none;
+      transition: border-color .2s, color .2s, background .2s, transform .2s; cursor: pointer;
+    }
+    .icon-button:hover, .nav-link:hover { color: var(--text); border-color: rgba(167,139,250,.55); background: rgba(167,139,250,.09); transform: translateY(-1px); }
+    .hero {
+      display: grid; grid-template-columns: 1.07fr .93fr; align-items: center; gap: 56px;
+      padding: 86px 0 76px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: #c8b9ff; font-size: 11px; font-weight: 800; letter-spacing: 2px;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 16px rgba(110,231,183,.8); }
+    h1 { margin: 19px 0 15px; max-width: 650px; font-size: clamp(42px, 6vw, 72px); line-height: 1.06; letter-spacing: -3.2px; }
+    .gradient-text {
+      background: linear-gradient(100deg, #c4aaff 4%, #75dfff 95%);
+      color: transparent; background-clip: text; -webkit-background-clip: text;
+    }
+    .lead { max-width: 540px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.85; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+      min-height: 49px; padding: 12px 19px; border: 1px solid transparent; border-radius: 13px;
+      text-decoration: none; font-weight: 800; cursor: pointer;
+      transition: transform .2s, box-shadow .2s, filter .2s, border-color .2s;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .button-primary {
+      color: #101326; background: linear-gradient(110deg, #bea7ff, #76ddff);
+      box-shadow: 0 12px 34px rgba(119, 111, 235, .24);
+    }
+    .button-secondary { color: var(--text); border-color: var(--line); background: rgba(255,255,255,.045); }
+    .quick-facts { display: flex; align-items: center; flex-wrap: wrap; gap: 17px; margin-top: 20px; color: var(--muted); font-size: 12px; }
+    .quick-facts span { display: inline-flex; align-items: center; gap: 7px; }
+    .quick-facts i { color: var(--accent); }
+    .hero-art { position: relative; display: grid; place-items: center; min-height: 390px; isolation: isolate; }
+    .hero-art:before, .hero-art:after { content: ""; position: absolute; z-index: -1; border-radius: 50%; }
+    .hero-art:before { width: 320px; height: 320px; border: 1px solid rgba(167,139,250,.24); box-shadow: 0 0 90px rgba(130,92,245,.14), inset 0 0 70px rgba(103,216,255,.07); }
+    .hero-art:after { width: 240px; height: 240px; background: rgba(102, 91, 220, .12); filter: blur(55px); }
+    .hero-logo { width: min(76%, 310px); filter: drop-shadow(0 28px 42px rgba(0,0,0,.46)); animation: hover 6s ease-in-out infinite; }
+    .float-tag {
+      position: absolute; display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 13px; border: 1px solid rgba(182,164,255,.28);
+      border-radius: 12px; color: #e4ddff; background: rgba(17,25,48,.85);
+      box-shadow: 0 14px 35px rgba(0,0,0,.2); font-size: 11px; font-weight: 800;
+      backdrop-filter: blur(12px);
+    }
+    .float-tag i { color: var(--accent-2); }
+    .tag-one { top: 16%; right: 0; }
+    .tag-two { bottom: 14%; left: 0; }
+    .section { padding: 22px 0 56px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 19px; }
+    .section-kicker { margin: 0 0 5px; color: var(--accent); font-size: 10px; font-weight: 900; letter-spacing: 1.8px; text-transform: uppercase; }
+    .section-title { margin: 0; font-size: clamp(22px, 3vw, 29px); letter-spacing: -.7px; }
+    .section-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature-card {
+      min-height: 175px; padding: 22px; border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+      box-shadow: 0 14px 40px rgba(0,0,0,.1); transition: transform .2s, border-color .2s;
+    }
+    .feature-card:hover { transform: translateY(-4px); border-color: rgba(167,139,250,.42); }
+    .feature-icon {
+      width: 43px; height: 43px; display: grid; place-items: center;
+      border: 1px solid rgba(167,139,250,.2); border-radius: 13px;
+      color: #cbbaff; background: rgba(167,139,250,.12); font-size: 17px;
+    }
+    .feature-card h3 { margin: 15px 0 6px; font-size: 15px; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .releases-section { padding: 10px 0 65px; scroll-margin-top: 100px; }
+    .release-shell {
+      padding: 26px; border: 1px solid rgba(167,139,250,.24); border-radius: 21px;
+      background: linear-gradient(145deg, rgba(21,28,52,.9), rgba(13,20,37,.9));
+      box-shadow: var(--shadow);
+    }
+    .release-heading-icon {
+      width: 47px; height: 47px; display: grid; place-items: center;
+      border-radius: 14px; color: #d3c4ff; background: rgba(167,139,250,.14); font-size: 19px;
+    }
+    .release-list { display: grid; gap: 10px; }
+    .release-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      padding: 15px 16px; border: 1px solid var(--line); border-radius: 14px;
+      background: rgba(255,255,255,.035); transition: border-color .2s, background .2s;
+    }
+    .release-card:hover { border-color: rgba(167,139,250,.42); background: rgba(167,139,250,.055); }
+    .release-info { min-width: 0; display: flex; align-items: center; gap: 13px; }
+    .release-file-icon {
+      flex: 0 0 40px; width: 40px; height: 40px; display: grid; place-items: center;
+      border-radius: 12px; color: var(--accent-2); background: rgba(103,216,255,.1); font-size: 17px;
+    }
+    .release-name { margin: 0; font-size: 14px; font-weight: 850; }
+    .release-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 13px; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .release-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .latest-pill { padding: 3px 8px; border-radius: 99px; color: #8af0c5; background: rgba(110,231,183,.11); font-size: 10px; font-weight: 900; }
+    .release-download { flex: 0 0 auto; min-height: 40px; padding: 9px 13px; font-size: 12px; }
+    .empty-state { padding: 25px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); text-align: center; font-size: 13px; }
+    .loading-dot { display: inline-block; width: 7px; height: 7px; margin-inline-end: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1s infinite alternate; }
+    .info-strip {
+      display: flex; align-items: center; gap: 14px; margin: 0 0 48px; padding: 17px 19px;
+      border: 1px solid rgba(103,216,255,.16); border-radius: 15px;
+      color: var(--muted); background: rgba(103,216,255,.045); font-size: 12px; line-height: 1.8;
+    }
+    .info-strip i { flex: 0 0 auto; color: var(--accent-2); font-size: 18px; }
+    .footer {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 23px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px;
+    }
+    .footer a { color: var(--muted); text-decoration: none; }
+    .footer a:hover { color: var(--text); }
+    html[dir="rtl"] body { font-family: var(--font-fa); }
+    html[dir="rtl"] .hero, html[dir="rtl"] .section-heading, html[dir="rtl"] .release-card, html[dir="rtl"] .footer { direction: rtl; }
+    html[dir="rtl"] .eyebrow, html[dir="rtl"] .section-kicker { letter-spacing: 0; }
+    html[dir="rtl"] h1 { letter-spacing: -.8px; line-height: 1.35; }
+    html[dir="rtl"] .release-meta { direction: rtl; }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f6fc; --bg-soft: #fff; --surface: rgba(255,255,255,.82);
+      --surface-strong: #fff; --text: #19243a; --muted: #61708a;
+      --line: rgba(46,66,106,.14); --shadow: 0 24px 70px rgba(38,51,89,.1);
+    }
+    html[data-theme="light"] body {
+      background: radial-gradient(ellipse at 80% 0%, rgba(167,139,250,.18), transparent 32rem),
+                  radial-gradient(ellipse at 0% 40%, rgba(103,216,255,.14), transparent 30rem), var(--bg);
+    }
+    html[data-theme="light"] .nav { background: rgba(244,246,252,.82); }
+    html[data-theme="light"] .icon-button, html[data-theme="light"] .nav-link, html[data-theme="light"] .button-secondary { color: var(--text); background: rgba(255,255,255,.7); }
+    html[data-theme="light"] .feature-card, html[data-theme="light"] .release-card { background: rgba(255,255,255,.78); }
+    html[data-theme="light"] .release-shell { background: linear-gradient(145deg, #fff, #f3f2ff); }
+    html[data-theme="light"] .float-tag { color: #34415d; background: rgba(255,255,255,.88); }
+    html[data-theme="light"] .info-strip { background: rgba(103,216,255,.08); }
+    @keyframes hover { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-11px); } }
+    @keyframes pulse { from { opacity: .35; transform: scale(.85); } to { opacity: 1; transform: scale(1.1); } }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; gap: 12px; padding: 64px 0 48px; }
+      .hero-art { min-height: 295px; }
+      .hero-art:before { width: 250px; height: 250px; }
+      .hero-logo { width: min(66%, 245px); }
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 28px, 1120px); }
+      .nav { min-height: 68px; }
+      .brand { font-size: 16px; }
+      .brand img { width: 36px; height: 36px; }
+      .nav-actions { gap: 6px; }
+      .nav-link, .icon-button { min-height: 36px; padding: 7px 9px; font-size: 11px; }
+      .nav-link .nav-label { display: none; }
+      h1 { letter-spacing: -1.7px; }
+      .hero { padding-top: 48px; }
+      .hero-art { min-height: 245px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: 0; }
+      .release-shell { padding: 17px; }
+      .release-card { align-items: flex-start; flex-direction: column; }
+      .release-download { width: 100%; }
+      .section-heading { align-items: flex-start; }
+      .info-strip { align-items: flex-start; }
+      .cta-row .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="nav">
+      <a class="brand" href="#" aria-label="ZentrixPad home">
+        <img src="assets/zentrixpad-logo.svg" alt="">
+        <span>Zentrix<span class="brand-accent">Pad</span></span>
+      </a>
+      <nav class="nav-actions" aria-label="Page controls">
+        <button id="lang-button" class="icon-button" type="button" aria-label="Switch language"><i class="fa-solid fa-language"></i><span id="lang-label">فارسی</span></button>
+        <button id="theme-button" class="icon-button" type="button" aria-label="Switch theme"><i class="fa-solid fa-sun"></i><span id="theme-label">Light</span></button>
+        <a class="nav-link" href="https://github.com/hiradFRJ/ZentrixPad" target="_blank" rel="noreferrer"><i class="fa-brands fa-github"></i><span class="nav-label">GitHub</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span class="live-dot"></span><span data-en="MINECRAFT JAVA LAUNCHER" data-fa="لانچر ماینکرفت جاوا">MINECRAFT JAVA LAUNCHER</span></div>
+          <h1><span data-en="Every world." data-fa="هر دنیا،">Every world.</span><br><span class="gradient-text" data-en="One home." data-fa="یک خانه.">One home.</span></h1>
+          <p class="lead" data-en="A cleaner way to manage your Minecraft Java instances, worlds and mods. Set up your game, make it yours, and jump straight into your next adventure." data-fa="راهی ساده‌تر و زیباتر برای مدیریت نسخه‌ها، دنیاها و مودهای Minecraft Java. بازی را آماده کن، شخصی‌سازی کن و وارد ماجراجویی بعدی شو.">A cleaner way to manage your Minecraft Java instances, worlds and mods. Set up your game, make it yours, and jump straight into your next adventure.</p>
+          <div class="cta-row">
+            <a id="download-latest" class="button button-primary" href="#releases"><i class="fa-brands fa-windows"></i><span data-en="Get Windows Installer" data-fa="دریافت نصب‌کننده ویندوز">Get Windows Installer</span><i class="fa-solid fa-arrow-down"></i></a>
+            <a class="button button-secondary" href="#releases"><i class="fa-solid fa-box-open"></i><span data-en="Browse versions" data-fa="مشاهده نسخه‌ها">Browse versions</span></a>
+          </div>
+          <div class="quick-facts">
+            <span><i class="fa-brands fa-windows"></i> Windows 10/11 · x64</span>
+            <span><i class="fa-solid fa-code-branch"></i> <span id="latest-version" data-en="Latest version: loading" data-fa="آخرین نسخه: در حال بارگذاری">Latest version: loading</span></span>
+            <span id="artifact-status"><i class="fa-solid fa-circle-notch fa-spin"></i> <span data-en="Checking artifacts" data-fa="در حال بررسی فایل‌ها">Checking artifacts</span></span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="ZentrixPad logo">
+          <img class="hero-logo" src="assets/zentrixpad-logo.svg" alt="ZentrixPad">
+          <div class="float-tag tag-one"><i class="fa-solid fa-cubes"></i> Fabric + Quilt</div>
+          <div class="float-tag tag-two"><i class="fa-solid fa-puzzle-piece"></i> Modrinth Mod Installer</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div><p class="section-kicker" data-en="WHY ZENTRIXPAD" data-fa="چرا ZENTRIXPAD؟">WHY ZENTRIXPAD</p><h2 class="section-title" data-en="Made for your next adventure" data-fa="ساخته‌شده برای ماجراجویی بعدی">Made for your next adventure</h2></div>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h3 data-en="Independent instances" data-fa="نسخه‌های مستقل">Independent instances</h3>
+            <p data-en="Keep different game versions, settings and worlds organized in separate folders." data-fa="نسخه‌های مختلف بازی، تنظیمات و دنیاها را در پوشه‌های جداگانه مدیریت کن.">Keep different game versions, settings and worlds organized in separate folders.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+            <h3 data-en="Modrinth Mod Installer" data-fa="نصب‌کننده مود Modrinth">Modrinth Mod Installer</h3>
+            <p data-en="Discover compatible Fabric and Quilt mods, install dependencies and update your collection." data-fa="مودهای سازگار Fabric و Quilt را پیدا کن، وابستگی‌ها را نصب و مجموعه‌ات را به‌روزرسانی کن.">Discover compatible Fabric and Quilt mods, install dependencies and update your collection.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-sliders"></i></div>
+            <h3 data-en="Your own experience" data-fa="تجربه دلخواه تو">Your own experience</h3>
+            <p data-en="Persian and English interface, RTL support, Light and Dark themes, and adjustable zoom." data-fa="رابط فارسی و انگلیسی، پشتیبانی راست‌چین، پوسته روشن و تاریک و بزرگ‌نمایی قابل تنظیم.">Persian and English interface, RTL support, Light and Dark themes, and adjustable zoom.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="releases-section" id="releases">
+        <div class="release-shell">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker" data-en="DOWNLOAD CENTER" data-fa="مرکز دانلود">DOWNLOAD CENTER</p>
+              <h2 class="section-title" data-en="Versions & releases" data-fa="نسخه‌ها و انتشارها">Versions & releases</h2>
+              <p class="section-subtitle" data-en="Every successful Windows build appears here automatically. Downloads open the matching GitHub Actions artifact." data-fa="هر بیلد موفق ویندوز به‌صورت خودکار اینجا نمایش داده می‌شود. دانلود هر نسخه به Artifact همان بیلد در GitHub وصل است.">Every successful Windows build appears here automatically. Downloads open the matching GitHub Actions artifact.</p>
+            </div>
+            <div class="release-heading-icon"><i class="fa-solid fa-box-archive"></i></div>
+          </div>
+          <div id="release-list" class="release-list" aria-live="polite">
+            <div class="empty-state"><span class="loading-dot"></span><span data-en="Loading available artifacts…" data-fa="در حال بارگذاری فایل‌های موجود…">Loading available artifacts…</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="info-strip">
+        <i class="fa-solid fa-circle-info"></i>
+        <div data-en="Local Accounts are offline profiles and do not sign in to Microsoft/Mojang. The integrated loader installer currently supports Fabric and Quilt. A compatible Java runtime is required to play." data-fa="حساب‌های محلی فقط پروفایل آفلاین هستند و به Microsoft/Mojang وارد نمی‌شوند. نصب‌کننده Loader فعلاً Fabric و Quilt را پشتیبانی می‌کند. برای اجرای بازی به Java سازگار نیاز داری.">Local Accounts are offline profiles and do not sign in to Microsoft/Mojang. The integrated loader installer currently supports Fabric and Quilt. A compatible Java runtime is required to play.</div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>© ZentrixPad · <span data-en="Independent community project" data-fa="پروژه مستقل جامعه کاربری">Independent community project</span></span>
+      <span><a href="https://github.com/hiradFRJ/ZentrixPad" target="_blank" rel="noreferrer"><i class="fa-brands fa-github"></i> <span data-en="Source repository" data-fa="مخزن سورس">Source repository</span></a> · Not affiliated with Mojang or Microsoft</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      var html = document.documentElement;
+      var language = "en";
+      var repo = "hiradFRJ/ZentrixPad";
+      var artifactApi = "https://api.github.com/repos/" + repo + "/actions/artifacts?per_page=100";
+      var legacyArtifact = {
+        id: 16053694202,
+        name: "ZentrixPad-Windows-Installer",
+        version: "1.1.1",
+        created_at: "2026-12-07T11:10:28Z",
+        size_in_bytes: 123780416,
+        expired: false,
+        workflow_run: { id: 47807026461 }
+      };
+
+      function textFor(en, fa) { return language === "fa" ? fa : en; }
+      function make(tag, className, value) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (value !== undefined) node.textContent = value;
+        return node;
+      }
+      function versionOf(artifact) {
+        var match = /^ZentrixPad-v?([0-9]+(?:\.[0-9]+){1,3}(?:[-+][a-z0-9.-]+)?)-Windows-x64$/i.exec(artifact.name || "");
+        if (match) return match[1];
+        if (Number(artifact.id) === legacyArtifact.id) return legacyArtifact.version;
+        return null;
+      }
+      function compareVersions(a, b) {
+        var left = a.split(/[.+-]/).map(function (part) { return /^\d+$/.test(part) ? Number(part) : part; });
+        var right = b.split(/[.+-]/).map(function (part) { return /^\d+$/.test(part) ? Number(part) : part; });
+        var length = Math.max(left.length, right.length);
+        for (var i = 0; i < length; i++) {
+          var x = left[i] === undefined ? 0 : left[i];
+          var y = right[i] === undefined ? 0 : right[i];
+          if (x === y) continue;
+          if (typeof x === "number" && typeof y === "number") return x > y ? 1 : -1;
+          return String(x).localeCompare(String(y));
+        }
+        return 0;
+      }
+      function formatSize(bytes) {
+        if (!bytes) return "";
+        return bytes >= 1073741824 ? (bytes / 1073741824).toFixed(2) + " GB" : (bytes / 1048576).toFixed(0) + " MB";
+      }
+      function formatDate(value) {
+        if (!value) return "";
+        try {
+          return new Date(value).toLocaleDateString(language === "fa" ? "fa-IR" : "en-US", { year: "numeric", month: "short", day: "numeric" });
+        } catch (error) { return ""; }
+      }
+      function artifactUrl(artifact) {
+        return "https://github.com/" + repo + "/actions/runs/" + artifact.workflow_run.id + "/artifacts/" + artifact.id;
+      }
+      function createReleaseCard(artifact, index) {
+        var card = make("article", "release-card");
+        var info = make("div", "release-info");
+        var fileIcon = make("div", "release-file-icon");
+        var icon = make("i");
+        icon.className = "fa-solid fa-file-zipper";
+        fileIcon.appendChild(icon);
+        var details = make("div", "");
+        var heading = make("h3", "release-name", "ZentrixPad v" + artifact.version);
+        var meta = make("div", "release-meta");
+        var date = make("span");
+        var dateIcon = make("i");
+        dateIcon.className = "fa-regular fa-calendar";
+        date.appendChild(dateIcon);
+        date.appendChild(document.createTextNode(" " + formatDate(artifact.created_at)));
+        meta.appendChild(date);
+        var sizeText = formatSize(artifact.size_in_bytes);
+        if (sizeText) {
+          var size = make("span");
+          var sizeIcon = make("i");
+          sizeIcon.className = "fa-solid fa-file-zipper";
+          size.appendChild(sizeIcon);
+          size.appendChild(document.createTextNode(" " + sizeText));
+          meta.appendChild(size);
+        }
+        if (index === 0) {
+          var latest = make("span", "latest-pill", textFor("LATEST", "آخرین نسخه"));
+          meta.appendChild(latest);
+        }
+        details.appendChild(heading);
+        details.appendChild(meta);
+        info.appendChild(fileIcon);
+        info.appendChild(details);
+        var download = make("a", "button button-primary release-download");
+        download.href = artifactUrl(artifact);
+        download.target = "_blank";
+        download.rel = "noreferrer";
+        var downloadIcon = make("i");
+        downloadIcon.className = "fa-solid fa-download";
+        download.appendChild(downloadIcon);
+        download.appendChild(document.createTextNode(" " + textFor("Download artifact", "دریافت Artifact")));
+        card.appendChild(info);
+        card.appendChild(download);
+        return card;
+      }
+      function setStatus(en, fa, iconClass) {
+        var host = document.getElementById("artifact-status");
+        host.replaceChildren();
+        var icon = make("i");
+        icon.className = iconClass || "fa-solid fa-circle-check";
+        host.appendChild(icon);
+        host.appendChild(document.createTextNode(" " + textFor(en, fa)));
+      }
+      function renderArtifacts(artifacts) {
+        var candidates = artifacts.filter(function (artifact) {
+          return !artifact.expired && artifact.workflow_run && versionOf(artifact);
+        }).map(function (artifact) {
+          artifact.version = versionOf(artifact);
+          return artifact;
+        });
+        if (!candidates.some(function (item) { return Number(item.id) === legacyArtifact.id; })) {
+          candidates.push(legacyArtifact);
+        }
+        var versions = {};
+        candidates.forEach(function (artifact) {
+          var existing = versions[artifact.version];
+          if (!existing || new Date(artifact.created_at) > new Date(existing.created_at)) {
+            versions[artifact.version] = artifact;
+          }
+        });
+        var releases = Object.keys(versions).map(function (version) { return versions[version]; });
+        releases.sort(function (a, b) {
+          var comparison = compareVersions(b.version, a.version);
+          return comparison || (new Date(b.created_at) - new Date(a.created_at));
+        });
+        var list = document.getElementById("release-list");
+        list.replaceChildren();
+        if (!releases.length) {
+          var empty = make("div", "empty-state", textFor("No Windows artifacts have been published yet.", "هنوز Artifact ویندوزی منتشر نشده است."));
+          list.appendChild(empty);
+          setStatus("No artifacts found", "Artifactی پیدا نشد", "fa-solid fa-circle-exclamation");
+          return;
+        }
+        releases.forEach(function (artifact, index) { list.appendChild(createReleaseCard(artifact, index)); });
+        var latest = releases[0];
+        document.getElementById("latest-version").textContent = textFor("Latest version: v" + latest.version, "آخرین نسخه: v" + latest.version);
+        document.getElementById("download-latest").href = artifactUrl(latest);
+        document.getElementById("download-latest").target = "_blank";
+        document.getElementById("download-latest").rel = "noreferrer";
+        setStatus("Artifact ready", "Artifact آماده دانلود است", "fa-solid fa-circle-check");
+      }
+      function renderArtifactError() {
+        var list = document.getElementById("release-list");
+        list.replaceChildren();
+        list.appendChild(make("div", "empty-state", textFor("Could not load the artifact list. Please try again later.", "بارگذاری فهرست Artifactها ناموفق بود. لطفاً بعداً دوباره تلاش کن.")));
+        document.getElementById("latest-version").textContent = textFor("Latest version: v1.1.1", "آخرین نسخه: v1.1.1");
+        document.getElementById("download-latest").href = artifactUrl(legacyArtifact);
+        document.getElementById("download-latest").target = "_blank";
+        document.getElementById("download-latest").rel = "noreferrer";
+        setStatus("Using saved artifact link", "استفاده از لینک ذخیره‌شده", "fa-solid fa-triangle-exclamation");
+      }
+      function loadArtifacts() {
+        fetch(artifactApi, { headers: { "Accept": "application/vnd.github+json" } })
+          .then(function (response) {
+            if (!response.ok) throw new Error("GitHub API returned " + response.status);
+            return response.json();
+          })
+          .then(function (data) { renderArtifacts(data.artifacts || []); })
+          .catch(function () { renderArtifactError(); });
+      }
+      document.getElementById("lang-button").addEventListener("click", function () {
+        language = language === "en" ? "fa" : "en";
+        html.lang = language;
+        html.dir = language === "fa" ? "rtl" : "ltr";
+        document.getElementById("lang-label").textContent = language === "fa" ? "English" : "فارسی";
+        document.querySelectorAll("[data-en]").forEach(function (element) {
+          element.textContent = element.getAttribute("data-" + language);
+        });
+        loadArtifacts();
+      });
+      document.getElementById("theme-button").addEventListener("click", function () {
+        var light = html.getAttribute("data-theme") !== "light";
+        html.setAttribute("data-theme", light ? "light" : "dark");
+        document.documentElement.style.colorScheme = light ? "light" : "dark";
+        document.getElementById("theme-label").textContent = light ? "Dark" : "Light";
+        var icon = document.querySelector("#theme-button i");
+        icon.className = light ? "fa-solid fa-moon" : "fa-solid fa-sun";
+      });
+      loadArtifacts();
+    })();
+  </script>
+</body>
+</html>
