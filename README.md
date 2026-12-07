@@ -1,5 +1,7 @@
 # ZentrixPad
 
+![ZentrixPad logo](docs/assets/zentrixpad-logo.svg)
+
 **A modern Minecraft Java launcher with isolated profiles and a built-in Modrinth mod manager.**
 
 ZentrixPad is an independent Windows desktop launcher built with Electron, React and the XMCL Minecraft core. It keeps Minecraft versions and game directories separate, offers Persian/English UI, and installs compatible mods from Modrinth.
