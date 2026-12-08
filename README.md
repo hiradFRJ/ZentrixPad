@@ -11,7 +11,7 @@
   <a href="https://github.com/hiradFRJ/ZentrixPad/issues">Issues</a>
 </p>
 
-ZentrixPad is an independent Windows desktop launcher built with Electron, React, TypeScript and the XMCL Minecraft core. It helps organize separate Minecraft Java setups, install Fabric or Quilt, and manage compatible mods from Modrinth.
+ZentrixPad is an independent Windows desktop launcher built with Electron, React, TypeScript and the XMCL Minecraft core. It helps organize multiple Minecraft Java setups, manage Local and Microsoft accounts, install Fabric, Quilt, Forge or NeoForge, and import Modrinth modpacks.
 
 > ZentrixPad is an independent community project. It is not affiliated with Mojang Studios, Microsoft, FabricMC, QuiltMC or Modrinth.
 
@@ -22,13 +22,14 @@ ZentrixPad is an independent Windows desktop launcher built with Electron, React
 | Interface | English and Persian UI, RTL layout, Light/Dark themes, adjustable interface zoom |
 | Instances | Independent Minecraft game directories with separate saves, mods, configs, resource packs and shader packs |
 | Version catalogue | Mojang's official version manifest with release, snapshot and older version entries |
-| Mod loaders | Automatic compatible stable-loader selection and installation for Fabric and Quilt |
+| Mod loaders | Compatible installation for Fabric, Quilt, Forge and NeoForge |
 | Mod discovery | Modrinth search filtered for the selected Minecraft version and loader |
+| Modpacks | Import Modrinth `.mrpack` archives, verify downloaded files and apply client overrides |
 | Search sorting | Relevance, downloads, newest and recently updated |
 | Mod installation | Selects a compatible version and installs required declared dependencies |
 | Integrity | Verifies downloaded Modrinth mod files against the published SHA-1 hash |
 | Mod management | List managed mods, remove them and update all managed mods |
-| Local Account | Offline profile creation, rename and local-world player-data migration |
+| Accounts | Multiple offline Local profiles and Microsoft sign-in with encrypted refresh-token storage |
 | Settings | Java executable, memory defaults, extra JVM arguments, language, theme and zoom |
 | Diagnostics | Launch error details are written to the launcher log |
 
@@ -40,14 +41,14 @@ GitHub Actions artifacts are currently retained for 30 days and may expire. The 
 
 ## Documentation
 
-The user guide is published at **[hiradfrj.github.io/ZentrixPad/guide](https://hiradfrj.github.io/ZentrixPad/guide/)** and covers installation, instances, Local Accounts, Fabric/Quilt, Modrinth, settings and troubleshooting.
+The user guide is published at **[hiradfrj.github.io/ZentrixPad/guide](https://hiradfrj.github.io/ZentrixPad/guide/)** and covers installation, instances, multi-account profiles, all four supported mod loaders, Modrinth mod search and `.mrpack` imports, settings and troubleshooting.
 
 The multi-page documentation source bundle is stored at `.github/doc-source/zentrixpad-guide.tar.xz`. The GitHub Pages workflow extracts it into `docs/guide/` before deployment, so the website serves normal HTML pages and shared CSS/JavaScript assets.
 
 ## Mod Installer
 
 1. Create a Minecraft instance and open **Mods**.
-2. Install **Fabric** or **Quilt** for that instance.
+2. Install **Fabric**, **Quilt**, **Forge** or **NeoForge** for that instance.
 3. Search Modrinth. Results are filtered by the instance's Minecraft version and loader.
 4. Sort by relevance, downloads, newest or recently updated.
 5. Install a result. Required dependencies declared by Modrinth are resolved automatically.
@@ -55,18 +56,24 @@ The multi-page documentation source bundle is stored at `.github/doc-source/zent
 
 ### Compatibility notes
 
-- The integrated mod-loader installer supports **Fabric** and **Quilt**.
-- Forge and NeoForge are not currently supported.
-- Direct Modrinth .mrpack import is not currently supported.
+- The integrated mod-loader installer supports **Fabric**, **Quilt**, **Forge** and **NeoForge**.
+- Modrinth `.mrpack` files can be imported from a local file.
+- Client-unsupported and optional manifest entries are skipped; `overrides/` and `client-overrides/` are applied to the new instance.
 - Mods must match the instance's Minecraft version and loader.
 - Only dependencies declared as required by Modrinth are installed automatically.
 - SHA-1 verification checks file integrity against the hash supplied by Modrinth; it is not a malware scan.
+
+## Accounts and Microsoft sign-in
+
+ZentrixPad can keep more than one profile on a device and switch the active profile before launching a game. Local profiles use offline UUIDs. Microsoft sign-in uses the OAuth device-code flow: the launcher never asks for the Microsoft password. It verifies the Minecraft Java profile with Microsoft/Xbox/Minecraft services and stores the refresh credential using the operating system's secure storage.
+
+For development builds, copy `.env.example` to `.env` and set `MICROSOFT_CLIENT_ID`. For GitHub Actions builds, set the repository secret `MICROSOFT_CLIENT_ID`. Register the application as a public client and enable device-code flow. A Microsoft account without a Minecraft Java profile cannot launch the Java game.
 
 ## Local Account behavior
 
 A Local Account is an offline Minecraft player profile. Names must contain 3–16 letters, numbers or underscores. The launcher generates Java's offline UUID for OfflinePlayer followed by the selected player name.
 
-Local Accounts do not authenticate with Microsoft or Mojang. They are intended for single-player and servers explicitly configured for offline-mode; servers requiring an authenticated Minecraft session will not accept them.
+Local Accounts do not authenticate with Microsoft or Mojang. They are intended for single-player and servers explicitly configured for offline-mode; servers requiring an authenticated Minecraft session will not accept them. Microsoft Accounts are verified against Minecraft Services and require a Java Edition profile.
 
 Renaming a Local Account changes its offline UUID. ZentrixPad copies matching playerdata, statistics and advancements files to the new UUID in each instance world. Original files are retained as recoverable backups, and existing destination files are not overwritten.
 
@@ -74,7 +81,8 @@ Renaming a Local Account changes its offline UUID. ZentrixPad copies matching pl
 
 - Windows 10/11 x64 for the packaged installer.
 - A Java runtime compatible with the selected Minecraft version.
-- Internet access for Mojang metadata and game files, Fabric/Quilt metadata, and Modrinth search and downloads.
+- Internet access for Mojang metadata and game files, loader metadata and Modrinth search/downloads.
+- Microsoft sign-in requires a build configured with the project's Microsoft public-client Application ID (`MICROSOFT_CLIENT_ID`).
 
 ## Troubleshooting
 
@@ -112,12 +120,13 @@ The Windows installer is written to release/. The branded 256×256 .ico is gener
 
 ## Architecture
 
-- **Electron main process:** filesystem access, validated IPC handlers, Minecraft installation, Fabric/Quilt profiles and Modrinth downloads.
+- **Electron main process:** filesystem access, validated IPC handlers, Minecraft installation, loader profiles, account storage and modpack import.
 - **Preload:** typed API bridge exposed through Electron contextBridge.
 - **Renderer:** React, TypeScript, Vite and Lucide icons; Node integration is disabled.
 - **Minecraft:** @xmcl/core and @xmcl/installer.
 - **Mod catalogue:** Modrinth public API.
 - **Vanilla metadata:** Mojang's official version manifest.
+- **Modpack format:** Modrinth `.mrpack` format version 1 with path validation, trusted HTTPS hosts and SHA-1/SHA-512 checks.
 
 ## License
 

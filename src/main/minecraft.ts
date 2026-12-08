@@ -10,7 +10,7 @@ import type {
   CreateInstanceInput,
   InstanceConfig,
   InstallProgress,
-  LocalAccount,
+  LaunchAccount,
   MinecraftVersionInfo,
   UpdateInstanceInput,
   VersionCatalog
@@ -455,7 +455,7 @@ async function checkJavaVersion(
 
 export async function launchInstance(
   id: string,
-  account: LocalAccount,
+  account: LaunchAccount,
   onProgress: (progress: InstallProgress) => void,
   onExit: (event: { instanceId: string; code: number | null; signal: NodeJS.Signals | null }) => void
 ): Promise<void> {
@@ -492,11 +492,12 @@ export async function launchInstance(
       resourcePath: getPaths().runtime,
       javaPath,
       version: resolved,
-      userType: "legacy",
+      userType: account.type === "local" ? "legacy" : "mojang",
+      ...(account.accessToken ? { accessToken: account.accessToken } : {}),
       gameProfile: { id: account.id, name: account.name },
       launcherName: "ZentrixPad",
       launcherBrand: "ZentrixPad",
-      versionType: "ZentrixPad 1.1.4",
+      versionType: "ZentrixPad 1.2.0",
       minMemory: instance.minMemory,
       maxMemory: instance.maxMemory,
       extraJVMArgs: instance.extraJvmArgs

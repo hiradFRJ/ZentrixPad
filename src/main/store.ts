@@ -13,6 +13,7 @@ export interface LauncherPaths {
   settingsFile: string;
   instancesFile: string;
   accountFile: string;
+  accountsFile: string;
   manifestFile: string;
 }
 
@@ -37,6 +38,7 @@ export function getPaths(): LauncherPaths {
     settingsFile: join(root, "settings.json"),
     instancesFile: join(root, "instances.json"),
     accountFile: join(root, "account.json"),
+    accountsFile: join(root, "accounts.json"),
     manifestFile: join(root, "cache", "version_manifest_v2.json")
   };
 }
