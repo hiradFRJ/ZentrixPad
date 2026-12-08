@@ -51,29 +51,13 @@ export interface LocalAccount {
   createdAt: string;
 }
 
-export interface MicrosoftAccount {
-  id: string;
-  name: string;
-  type: "microsoft";
-  createdAt: string;
-}
-
-export type GameAccount = LocalAccount | MicrosoftAccount;
+/** Compatibility alias: ZentrixPad now supports Local Accounts only. */
+export type GameAccount = LocalAccount;
 
 export interface LaunchAccount {
   id: string;
   name: string;
-  type: "local" | "microsoft";
-  accessToken?: string;
-}
-
-export interface MicrosoftLoginStart {
-  sessionId: string;
-  userCode: string;
-  verificationUri: string;
-  message: string;
-  expiresIn: number;
-  interval: number;
+  type: "local";
 }
 
 export interface RenameLocalAccountResult {
@@ -86,8 +70,8 @@ export interface RenameLocalAccountResult {
 export interface BootstrapData {
   settings: LauncherSettings;
   instances: InstanceConfig[];
-  account: GameAccount | null;
-  accounts: GameAccount[];
+  account: LocalAccount | null;
+  accounts: LocalAccount[];
   appVersion: string;
   latestRelease: string;
 }
@@ -146,14 +130,12 @@ export interface ZentrixApi {
   deleteInstance(id: string): Promise<void>;
   launchInstance(id: string): Promise<void>;
   cancelInstance(id: string): Promise<void>;
-  createLocalAccount(name: string): Promise<GameAccount>;
-  renameLocalAccount(name: string): Promise<RenameLocalAccountResult>;
-  switchAccount(id: string): Promise<GameAccount | null>;
-  removeAccount(id: string): Promise<GameAccount[]>;
-  startMicrosoftLogin(): Promise<MicrosoftLoginStart>;
-  completeMicrosoftLogin(sessionId: string): Promise<GameAccount>;
+  createLocalAccount(name: string): Promise<LocalAccount>;
+  renameLocalAccount(accountId: string, name: string): Promise<RenameLocalAccountResult>;
+  switchAccount(id: string): Promise<LocalAccount>;
+  removeAccount(id: string): Promise<LocalAccount[]>;
   signOut(): Promise<void>;
-  installModLoader(instanceId: string, loader: ModLoaderType): Promise<InstanceConfig>;
+  installModLoader(instanceId: string, loader: ModLoaderType, version?: string): Promise<InstanceConfig>;
   importModrinthModpack(): Promise<InstanceConfig | null>;
   searchMods(instanceId: string, query: string, sort?: ModSearchSort): Promise<ModrinthProject[]>;
   installMod(instanceId: string, projectId: string): Promise<InstalledMod[]>;
