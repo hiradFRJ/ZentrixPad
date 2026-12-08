@@ -28,10 +28,15 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Restore multi-page documentation
+      - name: Validate static documentation
         run: |
-          tar -xJf .github/doc-source/zentrixpad-guide.tar.xz -C docs
+          test -f docs/index.html
           test -f docs/guide/index.html
+          test -f docs/guide/getting-started.html
+          test -f docs/guide/accounts.html
+          test -f docs/guide/loaders.html
+          test -f docs/guide/modpacks.html
+          test -f docs/guide/troubleshooting.html
           test -f docs/guide/assets/docs.css
           test -f docs/guide/assets/docs.js
       - name: Upload download page
