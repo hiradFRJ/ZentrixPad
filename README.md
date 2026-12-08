@@ -41,9 +41,9 @@ GitHub Actions artifacts are retained for 30 days and may expire. The website li
 
 ## Documentation
 
-The user guide is published at **[hiradfrj.github.io/ZentrixPad/guide](https://hiradfrj.github.io/ZentrixPad/guide/)** and covers installation, instances, Local Accounts, all four supported mod loaders, Modrinth mod search and `.mrpack` imports, settings and troubleshooting.
+The versioned user guide is published at **[hiradfrj.github.io/ZentrixPad/guide](https://hiradfrj.github.io/ZentrixPad/guide/)**. It is maintained as regular HTML pages in `docs/guide/` with shared CSS and JavaScript assets. The Pages workflow validates and deploys these files directly; no archive extraction is required.
 
-The multi-page documentation source bundle is stored at `.github/doc-source/zentrixpad-guide.tar.xz`. The GitHub Pages workflow extracts it into `docs/guide/` before deployment, so the website serves normal HTML pages and shared CSS/JavaScript assets.
+The guide includes dedicated pages for [getting started](https://hiradfrj.github.io/ZentrixPad/guide/getting-started.html), [Local Accounts](https://hiradfrj.github.io/ZentrixPad/guide/accounts.html), [loaders and mods](https://hiradfrj.github.io/ZentrixPad/guide/loaders.html), [Modrinth modpacks](https://hiradfrj.github.io/ZentrixPad/guide/modpacks.html), and [troubleshooting](https://hiradfrj.github.io/ZentrixPad/guide/troubleshooting.html).
 
 ## Mod Installer
 
