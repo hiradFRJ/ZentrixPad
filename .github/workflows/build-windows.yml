@@ -6,6 +6,9 @@ on:
       - main
     tags:
       - "v*"
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -43,6 +46,8 @@ jobs:
           "version=$($package.version)" >> $env:GITHUB_OUTPUT
 
       - name: Type-check and build Windows installer
+        env:
+          MICROSOFT_CLIENT_ID: ${{ secrets.MICROSOFT_CLIENT_ID }}
         run: npm run dist:win
 
       - name: Upload installer artifact
