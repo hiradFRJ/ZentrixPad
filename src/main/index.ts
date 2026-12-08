@@ -8,15 +8,13 @@ import type {
 } from "../shared/types";
 import {
   activateAccount,
-  completeMicrosoftLogin,
   createLocalAccount,
   getAccounts,
   getActiveAccount,
   getActiveAccountForLaunch,
   removeAccount,
   renameLocalAccount,
-  signOut,
-  startMicrosoftLogin
+  signOut
 } from "./auth";
 import {
   cancelInstance,
@@ -123,7 +121,7 @@ function registerIpc(): void {
   ipcMain.handle("instance:launch", async (_event, id: string) => {
     const account = await getActiveAccountForLaunch();
     if (!account) {
-      throw new Error("Add or select a Local or Microsoft Account before launching Minecraft.");
+      throw new Error("Add or select a Local Account before launching Minecraft.");
     }
     await launchInstance(
       id,
@@ -141,14 +139,12 @@ function registerIpc(): void {
     return createLocalAccount(name);
   });
 
-  ipcMain.handle("account:rename-local", async (_event, name: string) => {
-    return renameLocalAccount(name);
+  ipcMain.handle("account:rename-local", async (_event, accountId: string, name: string) => {
+    return renameLocalAccount(String(accountId), name);
   });
 
   ipcMain.handle("account:switch", async (_event, id: string) => activateAccount(String(id)));
   ipcMain.handle("account:remove", async (_event, id: string) => removeAccount(String(id)));
-  ipcMain.handle("account:start-microsoft-login", async () => startMicrosoftLogin());
-  ipcMain.handle("account:complete-microsoft-login", async (_event, sessionId: string) => completeMicrosoftLogin(String(sessionId)));
   ipcMain.handle("account:clear", async () => {
     await signOut();
   });
