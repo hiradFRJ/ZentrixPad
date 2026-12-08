@@ -6,6 +6,8 @@
 - Reworked the title bar, brand mark, sidebar, navigation, hero panel, instance cards, status badges, settings, mod browser, loaders, progress panel and dialogs with block-inspired surfaces and pixel borders.
 - Added a custom Overworld scene to the launcher home screen and an item-inspired navigation system.
 - Replaced the Windows executable icon generator with a pixel-art grass block icon.
+- Added custom Minecraft-themed NSIS installer and uninstaller artwork with pixel-font labels: Overworld sidebar scenes, branded wizard header, version text and a dedicated uninstall message.
+- Added a deterministic SVG-to-24-bit-BMP asset generator so the editable SVG artwork is retained while NSIS receives its required bitmap format.
 - Preserved English/Persian UI, RTL layout, Light/Dark preference, interface zoom and reduced-motion support.
 
 ## Version
