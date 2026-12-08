@@ -39,6 +39,11 @@ jobs:
           test -f docs/guide/troubleshooting.html
           test -f docs/guide/assets/docs.css
           test -f docs/guide/assets/docs.js
+          test -f docs/assets/minecraft-theme.css
+          test -f docs/assets/minecraft/overworld-hero.svg
+          test -f docs/assets/minecraft/grass-block.svg
+          test -f docs/assets/minecraft/diamond-ore.svg
+          test -f docs/assets/minecraft/nether-portal.svg
       - name: Upload download page
         uses: actions/upload-pages-artifact@v3
         with:
