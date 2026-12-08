@@ -1,6 +1,6 @@
 export type ThemeMode = "dark" | "light";
 export type AppLanguage = "en" | "fa";
-export type ModLoaderType = "fabric" | "quilt";
+export type ModLoaderType = "fabric" | "quilt" | "forge" | "neoforge";
 export type ModSearchSort = "relevance" | "downloads" | "newest" | "updated";
 export type MinecraftVersionType = "release" | "snapshot" | "old_beta" | "old_alpha";
 
@@ -54,6 +54,36 @@ export interface LocalAccount {
   createdAt: string;
 }
 
+export interface MicrosoftAccount {
+  id: string;
+  name: string;
+  type: "microsoft";
+  createdAt: string;
+}
+
+export type LauncherAccount = LocalAccount | MicrosoftAccount;
+
+export interface AccountState {
+  accounts: LauncherAccount[];
+  activeAccountId: string | null;
+  account: LauncherAccount | null;
+}
+
+export interface MicrosoftLoginPrompt {
+  loginId: string;
+  userCode: string;
+  verificationUri: string;
+  expiresIn: number;
+  message: string;
+}
+
+export interface LaunchAccount {
+  id: string;
+  name: string;
+  type: "local" | "microsoft";
+  accessToken?: string;
+}
+
 export interface RenameLocalAccountResult {
   account: LocalAccount;
   scannedWorlds: number;
@@ -64,7 +94,10 @@ export interface RenameLocalAccountResult {
 export interface BootstrapData {
   settings: LauncherSettings;
   instances: InstanceConfig[];
-  account: LocalAccount | null;
+  accounts: LauncherAccount[];
+  activeAccountId: string | null;
+  account: LauncherAccount | null;
+  microsoftClientConfigured: boolean;
   appVersion: string;
   latestRelease: string;
 }
@@ -126,10 +159,14 @@ export interface ZentrixApi {
   deleteInstance(id: string): Promise<void>;
   launchInstance(id: string): Promise<void>;
   cancelInstance(id: string): Promise<void>;
-  createLocalAccount(name: string): Promise<LocalAccount>;
-  renameLocalAccount(name: string): Promise<RenameLocalAccountResult>;
-  signOut(): Promise<void>;
-  installModLoader(instanceId: string, loader: ModLoaderType): Promise<InstanceConfig>;
+  createLocalAccount(name: string): Promise<AccountState>;
+  renameLocalAccount(accountId: string, name: string): Promise<RenameLocalAccountResult>;
+  removeAccount(accountId: string): Promise<AccountState>;
+  setActiveAccount(accountId: string): Promise<AccountState>;
+  beginMicrosoftLogin(): Promise<MicrosoftLoginPrompt>;
+  completeMicrosoftLogin(loginId: string): Promise<AccountState>;
+  installModLoader(instanceId: string, loader: ModLoaderType, loaderVersion?: string): Promise<InstanceConfig>;
+  importModrinthPack(): Promise<InstanceConfig | null>;
   searchMods(instanceId: string, query: string, sort?: ModSearchSort): Promise<ModrinthProject[]>;
   installMod(instanceId: string, projectId: string): Promise<InstalledMod[]>;
   removeMod(instanceId: string, projectId: string): Promise<InstalledMod[]>;
