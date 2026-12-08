@@ -316,7 +316,6 @@ const faTranslations: Record<string, string> = {
   "Saved accounts": "حساب‌های ذخیره‌شده",
   "Active account": "حساب فعال",
   "Active Local Account": "حساب محلی فعال",
-    "Add Local Account": "افزودن حساب محلی",
         "Offline profile · This device only": "پروفایل آفلاین · فقط روی این دستگاه",
   "Remove account": "حذف حساب",
   "No active account": "هیچ حسابی انتخاب نشده است",
