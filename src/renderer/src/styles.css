@@ -749,3 +749,8 @@ button:disabled { opacity: .48; cursor: not-allowed !important; }
     animation: none !important;
   }
 }
+
+/* Single-column account creation layout after Microsoft sign-in removal. */
+.account-add-grid.local-only {
+  grid-template-columns: minmax(0, 1fr);
+}
