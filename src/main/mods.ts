@@ -5,7 +5,7 @@ import type { InstalledMod, InstanceConfig, ModrinthProject, ModSearchSort } fro
 import { getInstances } from "./store";
 
 const API = "https://api.modrinth.com/v2";
-const USER_AGENT = "ZentrixPad/1.1.1 (github.com/hiradFRJ/ZentrixPad)";
+const USER_AGENT = "ZentrixPad/1.2.0 (github.com/hiradFRJ/ZentrixPad)";
 const MAX_MOD_BYTES = 250 * 1024 * 1024;
 
 interface ModrinthFile {
@@ -36,8 +36,8 @@ interface Manifest { mods: InstalledMod[]; }
 async function getInstance(instanceId: string): Promise<InstanceConfig> {
   const item = (await getInstances()).find((entry) => entry.id === instanceId);
   if (!item) throw new Error("Instance not found.");
-  if (item.modLoader !== "fabric" && item.modLoader !== "quilt") {
-    throw new Error("Install Fabric or Quilt for this instance before adding mods.");
+  if (item.modLoader !== "fabric" && item.modLoader !== "quilt" && item.modLoader !== "forge" && item.modLoader !== "neoforge") {
+    throw new Error("Install Fabric, Quilt, Forge, or NeoForge for this instance before adding mods.");
   }
   return item;
 }
