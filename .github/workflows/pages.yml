@@ -28,6 +28,12 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Restore multi-page documentation
+        run: |
+          tar -xJf .github/doc-source/zentrixpad-guide.tar.xz -C docs
+          test -f docs/guide/index.html
+          test -f docs/guide/assets/docs.css
+          test -f docs/guide/assets/docs.js
       - name: Upload download page
         uses: actions/upload-pages-artifact@v3
         with:

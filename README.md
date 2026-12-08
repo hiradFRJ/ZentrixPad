@@ -42,6 +42,8 @@ GitHub Actions artifacts are currently retained for 30 days and may expire. The 
 
 The user guide is published at **[hiradfrj.github.io/ZentrixPad/guide](https://hiradfrj.github.io/ZentrixPad/guide/)** and covers installation, instances, Local Accounts, Fabric/Quilt, Modrinth, settings and troubleshooting.
 
+The multi-page documentation source bundle is stored at `.github/doc-source/zentrixpad-guide.tar.xz`. The GitHub Pages workflow extracts it into `docs/guide/` before deployment, so the website serves normal HTML pages and shared CSS/JavaScript assets.
+
 ## Mod Installer
 
 1. Create a Minecraft instance and open **Mods**.
