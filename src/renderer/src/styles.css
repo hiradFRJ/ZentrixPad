@@ -678,33 +678,6 @@ button:disabled { opacity: .48; cursor: not-allowed !important; }
   background: transparent;
   border: 0;
 }
-.microsoft-account-panel {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 12px;
-}
-.microsoft-login-button { min-height: 38px; }
-.microsoft-device-code {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 7px;
-  width: 100%;
-  padding: 11px;
-  background: var(--accent-soft);
-  border: 1px solid rgba(146,116,255,.25);
-  border-radius: 9px;
-}
-.microsoft-device-code small { color: var(--text-soft); font-size: 9px; line-height: 1.6; }
-.microsoft-device-code strong {
-  color: var(--accent-strong);
-  font: 800 24px/1.2 ui-monospace,Consolas,monospace;
-  letter-spacing: 3px;
-  user-select: all;
-}
-.microsoft-device-code .text-button { font-size: 9px; }
 .forge-mark { color: #e5a84f; background: rgba(229,168,79,.12); }
 .neoforge-mark { color: #8d78ff; background: rgba(141,120,255,.14); }
 .loader-choice { animation: loader-choice-enter .42s cubic-bezier(.2,.8,.2,1) both; }
