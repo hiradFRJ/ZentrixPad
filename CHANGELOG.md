@@ -6,7 +6,6 @@
 - Fabric, Quilt, Forge and NeoForge loader installation.
 - Local Modrinth `.mrpack` import with client overrides and archive/path validation.
 - Distinct entrance and hover animations, including reduced-motion support.
-- Persian documentation updates across the guide pages.
 
 ## Improved
 - Preserve account selection when adding and renaming Local profiles.
