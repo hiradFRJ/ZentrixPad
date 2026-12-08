@@ -308,6 +308,11 @@ const faTranslations: Record<string, string> = {
   "Your profile is stored locally on this device.": "پروفایل تو روی همین دستگاه ذخیره می‌شود.",
   "When you rename a Local Account, ZentrixPad copies player data (inventory, statistics and advancements) to the new ID and keeps the original files as a backup.": "هنگام تغییر نام Local Account، اطلاعات بازیکن (وسایل، آمار و پیشرفت‌ها) به شناسه جدید کپی می‌شود و فایل‌های قبلی به‌عنوان پشتیبان باقی می‌مانند.",
 "Accounts": "حساب‌ها",
+  "Local Accounts": "حساب‌های محلی",
+  "Create and manage multiple offline player profiles on this device.": "چند پروفایل آفلاین را روی همین دستگاه بساز و مدیریت کن.",
+  "LOCAL PROFILE": "پروفایل محلی",
+  "Add Local Account": "افزودن حساب محلی",
+  "All Local Accounts are stored only on this device. No online sign-in or password is required.": "تمام حساب‌های محلی فقط روی همین دستگاه ذخیره می‌شوند و به ورود آنلاین یا رمز عبور نیازی نیست.",
   "Saved accounts": "حساب‌های ذخیره‌شده",
   "Active account": "حساب فعال",
   "Active Local Account": "حساب محلی فعال",
@@ -1332,7 +1337,7 @@ function App() {
                   </div>
 
                   <div className="settings-card account-settings">
-                    <div className="settings-card-heading"><div className="settings-card-icon green"><UserRound size={18} /></div><div><h3>Local Accounts</h3><p>Create and manage multiple offline player profiles on this device.</p></div></div>
+                    <div className="settings-card-heading"><div className="settings-card-icon green"><UserRound size={18} /></div><div><h3>{t("Local Accounts")}</h3><p>{t("Create and manage multiple offline player profiles on this device.")}</p></div></div>
                     {accounts.length > 0 && (
                       <div className="account-switcher">
                         <label className="field-label">Saved accounts</label>
@@ -1346,19 +1351,17 @@ function App() {
                         <div className="account-avatar account-avatar-large">{account.name.slice(0, 1).toUpperCase()}</div>
                         <div className="local-account-active-main">
                           <div className="local-account-description">
-                            <strong>Active Local Account <span className="account-mode-pill">LOCAL PROFILE</span></strong>
-                            <span>Offline profile · This device only</span>
+                            <strong>{t("Active Local Account")} <span className="account-mode-pill">{t("LOCAL PROFILE")}</span></strong>
+                            <span>{t("Offline profile · This device only")}</span>
                           </div>
-                          <>
-                              <div className="account-id-row"><span><small>Offline player ID</small><code>{account.id.replace(/^(\w{8})(\w{4})(\w{4})(\w{4})(\w{12})$/, "$1-$2-$3-$4-$5")}</code></span><button className="text-button" onClick={() => void handleCopyAccountId()}><Copy size={13} /> Copy ID</button></div>
+                          <div className="account-id-row"><span><small>Offline player ID</small><code>{account.id.replace(/^(\w{8})(\w{4})(\w{4})(\w{4})(\w{12})$/, "$1-$2-$3-$4-$5")}</code></span><button className="text-button" onClick={() => void handleCopyAccountId()}><Copy size={13} /> Copy ID</button></div>
                               <div className="local-account-controls account-edit-controls">
                                 <input className="number-input" type="text" autoComplete="off" maxLength={16} value={accountNameDraft} onChange={(event) => setAccountNameDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void handleRenameLocalAccount(); }} />
                                 <button className="secondary-button" disabled={accountRenameBusy || !accountNameValid || accountNameDraft.trim() === account.name} onClick={() => void handleRenameLocalAccount()}>
                                   {accountRenameBusy ? <Loader2 size={15} className="spin" /> : <Check size={15} />} Save name
                                 </button>
                                 <button className="secondary-button danger-outline" onClick={() => void handleSignOut()}>Remove account</button>
-                              </div>
-                          </>
+                          </div>
                         </div>
                       </div>
                     ) : (
@@ -1366,7 +1369,7 @@ function App() {
                     )}
                     <div className="account-add-grid local-only">
                       <div className="local-account-form">
-                        <div className="local-account-description"><strong>Add Local Account</strong><span>Use 3–16 letters, numbers, or underscores.</span></div>
+                        <div className="local-account-description"><strong>{t("Add Local Account")}</strong><span>Use 3–16 letters, numbers, or underscores.</span></div>
                         <div className="local-account-controls">
                           <input className="number-input" type="text" autoComplete="off" maxLength={16} value={localAccountName} onChange={(event) => setLocalAccountName(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && localAccountNameValid) void handleCreateLocalAccount(); }} placeholder="PlayerName" />
                           <button className="secondary-button" disabled={localAccountBusy || !localAccountNameValid} onClick={() => void handleCreateLocalAccount()}>
@@ -1377,7 +1380,7 @@ function App() {
                         {localAccountName.length > 0 && !localAccountNameValid && <p className="account-validation">Player names must be 3–16 letters, numbers, or underscores.</p>}
                       </div>
                     </div>
-                    <div className="field-hint local-account-note">All Local Accounts are stored only on this device. No online sign-in or password is required.</div>
+                    <div className="field-hint local-account-note">{t("All Local Accounts are stored only on this device. No online sign-in or password is required.")}</div>
                     {account?.type === "local" && <div className="account-identity-warning"><ShieldCheck size={15} /><span>When you rename a Local Account, ZentrixPad copies player data (inventory, statistics and advancements) to the new ID and keeps the original files as a backup.</span></div>}
                   </div>
 
