@@ -325,8 +325,6 @@ const faTranslations: Record<string, string> = {
   "Importing modpack…": "در حال وارد کردن مودپک…",
   "Modpack imported successfully.": "مودپک با موفقیت وارد شد.",
   "Could not import this modpack.": "وارد کردن این مودپک انجام نشد.",
-  "Create and manage multiple offline player profiles on this device.": "چند پروفایل آفلاین را روی همین دستگاه بساز و مدیریت کن.",
-  "All Local Accounts are stored only on this device. No online sign-in or password is required.": "حساب‌ها روی همین دستگاه نگهداری می‌شوند. اطلاعات تمدید ورود مایکروسافت با کمک سیستم‌عامل رمزگذاری می‌شود.",
   "Choose Fabric, Quilt, Forge, or NeoForge to enable compatible mods.": "برای فعال‌کردن مودهای سازگار، یکی از Loaderهای Fabric، Quilt، Forge یا NeoForge را نصب کن.",
   "Remove this account from ZentrixPad?": "این حساب از ZentrixPad حذف شود؟",
       "Active account changed.": "حساب فعال تغییر کرد.",
@@ -1337,7 +1335,6 @@ function App() {
                   </div>
 
                   <div className="settings-card account-settings">
-                    <div className="settings-card-heading"><div className="settings-card-icon green"><UserRound size={18} /></div><div><h3>{t("Local Accounts")}</h3><p>{t("Create and manage multiple offline player profiles on this device.")}</p></div></div>
                     {accounts.length > 0 && (
                       <div className="account-switcher">
                         <label className="field-label">Saved accounts</label>
@@ -1373,14 +1370,13 @@ function App() {
                         <div className="local-account-controls">
                           <input className="number-input" type="text" autoComplete="off" maxLength={16} value={localAccountName} onChange={(event) => setLocalAccountName(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && localAccountNameValid) void handleCreateLocalAccount(); }} placeholder="PlayerName" />
                           <button className="secondary-button" disabled={localAccountBusy || !localAccountNameValid} onClick={() => void handleCreateLocalAccount()}>
-                            {localAccountBusy ? <Loader2 size={15} className="spin" /> : <Plus size={15} />} Add Local Account
+                            {localAccountBusy ? <Loader2 size={15} className="spin" /> : <Plus size={15} />} {t("Add Local Account")}
                           </button>
                         </div>
                         <div className="account-name-footer"><span>{localAccountName.trim().length}/16</span><span>{localAccountNameValid && localAccountName.trim().length > 0 ? "Player name is valid." : "Use 3–16 English letters, numbers or underscores."}</span></div>
                         {localAccountName.length > 0 && !localAccountNameValid && <p className="account-validation">Player names must be 3–16 letters, numbers, or underscores.</p>}
                       </div>
                     </div>
-                    <div className="field-hint local-account-note">{t("All Local Accounts are stored only on this device. No online sign-in or password is required.")}</div>
                     {account?.type === "local" && <div className="account-identity-warning"><ShieldCheck size={15} /><span>When you rename a Local Account, ZentrixPad copies player data (inventory, statistics and advancements) to the new ID and keeps the original files as a backup.</span></div>}
                   </div>
 
