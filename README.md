@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/assets/zentrixpad-logo.svg" width="112" alt="ZentrixPad logo">
+  <img src="docs/assets/minecraft/grass-block.svg" width="112" alt="ZentrixPad logo">
 </p>
 
 <h1 align="center">ZentrixPad</h1>
-<p align="center"><strong>Your worlds. In perfect orbit.</strong><br>A modern Windows launcher for Minecraft Java Edition.</p>
+<p align="center"><strong>Your worlds. Built block by block.</strong><br>A pixel-art Windows launcher for Minecraft Java Edition.</p>
 <p align="center">
   <a href="https://hiradfrj.github.io/ZentrixPad/">Website</a> ·
   <a href="https://hiradfrj.github.io/ZentrixPad/guide/">Documentation</a> ·
@@ -15,11 +15,15 @@ ZentrixPad is an independent Windows desktop launcher built with Electron, React
 
 > ZentrixPad is an independent community project. It is not affiliated with Mojang Studios, Microsoft, FabricMC, QuiltMC or Modrinth.
 
+## ZentrixPad 2.0.0 · Overworld Edition
+
+Version 2.0.0 brings the Minecraft world directly into the Electron app: a block-built interface, grass-and-dirt surfaces, a pixel-art Overworld scene, an item-inspired navigation system, and a matching Windows application icon. The redesigned renderer keeps the existing instance, Local Account, loader, mod and modpack workflows intact.
+
 ## Features
 
 | Area | Included |
 |---|---|
-| Interface | English and Persian UI, RTL layout, Light/Dark themes, adjustable interface zoom and motion effects |
+| Interface | English and Persian UI, RTL layout, Minecraft-inspired Light/Dark themes, adjustable interface zoom and reduced-motion support |
 | Instances | Independent game directories with separate saves, mods, configs, resource packs and shader packs |
 | Version catalogue | Mojang's official version manifest with release, snapshot and older version entries |
 | Mod loaders | Compatible installation for Fabric, Quilt, Forge and NeoForge |

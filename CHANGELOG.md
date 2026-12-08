@@ -1,3 +1,24 @@
+# ZentrixPad 2.0.0
+
+## Minecraft · Overworld Edition
+- Rebuilt the Electron renderer around the same Minecraft-inspired visual identity as the ZentrixPad website.
+- Added pixel-art grass, dirt, stone, diamond, crafting table, chest, furnace, Creeper, Enderman, Nether Portal, Redstone and End Crystal visuals.
+- Reworked the title bar, brand mark, sidebar, navigation, hero panel, instance cards, status badges, settings, mod browser, loaders, progress panel and dialogs with block-inspired surfaces and pixel borders.
+- Added a custom Overworld scene to the launcher home screen and an item-inspired navigation system.
+- Replaced the Windows executable icon generator with a pixel-art grass block icon.
+- Preserved English/Persian UI, RTL layout, Light/Dark preference, interface zoom and reduced-motion support.
+
+## Version
+- Bumped the Electron application version to 2.0.0.
+- Updated the renderer version labels, window title, README and build artifact versioning.
+
+## Compatibility
+- Retained Minecraft instance creation, installation and launch flows.
+- Retained Local Account management, player-data migration, Fabric/Quilt/Forge/NeoForge loaders, Modrinth mod search, mod installation and .mrpack import.
+- No changes to the main-process, preload IPC contracts or local account storage format.
+
+---
+
 # ZentrixPad 1.2.0
 
 ## Added

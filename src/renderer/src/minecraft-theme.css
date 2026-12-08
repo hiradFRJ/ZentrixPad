@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+:root{
+ --bg:#11190f;--bg-elevated:#1b2818;--sidebar:#263820;--panel:#202e1e;--panel-2:#2b3c27;--panel-hover:#354b30;
+ --line:rgba(204,224,182,.16);--line-strong:rgba(204,224,182,.27);--text:#f0f5e3;--text-soft:#c6d4b8;--muted:#94a589;
+ --accent:#8fc34e;--accent-strong:#b7eb78;--accent-soft:rgba(143,195,78,.15);--green:#91d45a;--red:#e46d63;--blue:#65c7d4;
+ --shadow:0 6px 0 rgba(5,10,5,.65),0 18px 42px rgba(0,0,0,.28);--radius:3px;background:var(--bg)
+}
+:root[data-theme="light"]{
+ color-scheme:light;--bg:#dce8d1;--bg-elevated:#edf4e5;--sidebar:#4b663c;--panel:#edf4e7;--panel-2:#dce9d2;--panel-hover:#d0e1c4;
+ --line:rgba(44,68,34,.18);--line-strong:rgba(44,68,34,.28);--text:#283d22;--text-soft:#405c36;--muted:#617b56;
+ --accent:#5d9738;--accent-strong:#42732c;--accent-soft:rgba(93,151,56,.14);--green:#4c983d;--red:#b4483e;--blue:#258c9b;
+ --shadow:0 5px 0 rgba(36,55,27,.24),0 15px 32px rgba(44,63,33,.12)
+}
+html,body,#root{background:var(--bg)}
+body{background-color:var(--bg);background-image:repeating-linear-gradient(0deg,rgba(170,209,127,.025) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(170,209,127,.025) 0 1px,transparent 1px 28px)}
+::selection{background:rgba(153,215,95,.35)}
+::-webkit-scrollbar-thumb{background:#66874a;border:2px solid var(--bg);border-radius:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+.app-shell{background:var(--bg);background-image:linear-gradient(rgba(12,19,10,.12),rgba(12,19,10,.12)),url("./assets/minecraft/stone-block.svg");background-size:auto,96px}
+.titlebar{position:relative;background:linear-gradient(180deg,#394d30,#2b3c26);border-bottom:3px solid #111b0e;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+:root[data-theme="light"] .titlebar{background:linear-gradient(180deg,#557342,#3f5b34);border-bottom-color:#293f22}
+.brand-lockup{gap:11px}
+.brand-mark{width:34px;height:34px;border-radius:2px;background:url("./assets/minecraft/grass-block.svg") center/cover no-repeat;box-shadow:0 3px 0 #152411,inset 2px 2px 0 rgba(255,255,255,.25);image-rendering:pixelated}
+.brand-mark svg{opacity:0}
+.brand-name{font-family:"DM Sans","Segoe UI",sans-serif;font-weight:900;letter-spacing:-.7px;color:#f4f6e8;text-shadow:2px 2px 0 rgba(0,0,0,.28)}
+.brand-name span{color:#c3ef88}
+.brand-version{border:2px solid #192617;border-radius:2px;background:#5b7948;color:#eff8e4;font-family:var(--mc-pixel);font-size:7px;letter-spacing:0;padding:5px 7px}
+.titlebar-center{font-family:var(--mc-pixel);font-size:7px;letter-spacing:.5px;color:#d4e4c5}
+.titlebar-dot{width:8px;height:8px;border-radius:0;background:#b6ed72;box-shadow:0 0 0 2px rgba(182,237,114,.18)}
+.window-actions{gap:6px}
+.window-actions button{border:1px solid rgba(235,245,219,.13);border-radius:2px;background:rgba(12,20,10,.18);color:#e1ebd4}
+.window-actions button:hover{background:#647b4f;color:white}
+.window-actions .close-window:hover{background:#bb4c43}
+.workspace{background:var(--bg)}
+.sidebar{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(51,72,41,.97),rgba(34,52,30,.98)),url("./assets/minecraft/dirt-block.svg")!important;background-size:auto,108px!important;border-right:3px solid #111a0e!important;box-shadow:3px 0 0 rgba(0,0,0,.2)}
+:root[data-theme="light"] .sidebar{background:linear-gradient(180deg,rgba(86,117,65,.98),rgba(57,85,47,.98)),url("./assets/minecraft/dirt-block.svg")!important;background-size:auto,108px!important}
+.workspace-label,.sidebar-section-label{font-family:var(--mc-pixel);font-size:7px;letter-spacing:.1px;color:#c9e8a9}
+.nav-list{gap:7px}
+.nav-item{height:45px;padding:0 11px;border:2px solid transparent;border-radius:2px;color:#d6e4cc;background:rgba(10,18,8,.12);font-size:12px;font-weight:700;box-shadow:inset 1px 1px 0 rgba(255,255,255,.04)}
+.nav-item:hover{background:rgba(148,191,102,.2);color:#fff;border-color:rgba(17,29,13,.4)}
+.nav-item.active{color:#fff;background:linear-gradient(180deg,#6e984d,#4b7137);border:2px solid #1b2b16;box-shadow:0 3px 0 #142310,inset 2px 2px 0 rgba(255,255,255,.18)}
+.nav-item.active svg{filter:drop-shadow(1px 1px 0 rgba(0,0,0,.4))}
+.nav-count{border-radius:2px;background:#263a20;color:#d9f4b9;border:1px solid #172414;font-weight:800}
+.sidebar-divider{height:3px;background:rgba(12,20,10,.32);margin:23px 8px 19px}
+.sidebar-section-label button,.view-all{border-radius:2px;color:#c5d9b4}
+.sidebar-section-label button:hover,.view-all:hover{background:#607e47;color:white}
+.mini-instance{border-radius:2px;border:1px solid transparent;padding:8px;background:rgba(11,18,9,.12)}
+.mini-instance:hover,.mini-instance.selected{background:#364d2d;border:2px solid #192717;box-shadow:0 2px 0 #152312}
+.mini-cube{border-radius:2px;background:url("./assets/minecraft/grass-block.svg") center/cover no-repeat;box-shadow:0 2px 0 #142411}
+.mini-cube svg{opacity:0}
+.mini-instance-copy strong{color:#eff7e6}.mini-instance-copy small{color:#bdcfad}
+.mini-status{border-radius:0;background:#77836c}
+.mini-status.ready,.status-dot.ready{background:#a7e76d;box-shadow:0 0 0 2px rgba(167,231,109,.15)}
+.sidebar-empty{color:#cfdec3}
+.sidebar-tip{border:2px solid #192717;border-radius:2px;background:rgba(18,30,14,.32);box-shadow:inset 1px 1px 0 rgba(255,255,255,.07)}
+.tip-icon{width:27px;height:27px;border-radius:2px;background:url("./assets/minecraft/diamond-ore.svg") center/cover no-repeat;color:transparent}
+.tip-icon svg{opacity:0}
+.sidebar-tip strong{color:#eff6e5}.sidebar-tip span{color:#c6d6b7}
+.sidebar-github{border-radius:2px;color:#d1dfc4}.sidebar-github:hover{background:rgba(255,255,255,.08);color:white}
+.main-content{background:var(--bg);background-image:linear-gradient(rgba(16,25,13,.70),rgba(16,25,13,.70)),url("./assets/minecraft/stone-block.svg");background-size:auto,160px}
+:root[data-theme="light"] .main-content{background-image:linear-gradient(rgba(227,238,216,.86),rgba(227,238,216,.86)),url("./assets/minecraft/stone-block.svg")}
+.main-scroll{scrollbar-color:#66874a transparent}
+.page-topline{border-bottom:3px solid rgba(11,19,8,.5)}
+.breadcrumb{font-family:var(--mc-pixel);font-size:7px;letter-spacing:0;color:#a8c795}
+.breadcrumb strong{color:#dcedce}
+.topline-divider{background:rgba(201,226,176,.25)}
+.icon-button,.language-switch{border-radius:2px}
+.icon-button:hover{border:2px solid #1b2a17;color:#fff;background:#5a7a43}
+.version-pill{padding:7px 10px;border:2px solid #1a2816;border-radius:2px;background:#354b2b;color:#e5f1d8;box-shadow:0 2px 0 #172314;font-family:var(--mc-pixel);font-size:7px;letter-spacing:0}
+.version-pill span{width:7px;height:7px;border-radius:0;background:#afe979}
+.page-section{padding-top:31px}
+.eyebrow{font-family:var(--mc-pixel);font-size:7px;letter-spacing:.1px;color:#b9e887}
+.eyebrow-line{height:3px;width:19px;background:#82b54b}
+.welcome-row h1{font-family:"DM Sans","Segoe UI",sans-serif;font-weight:900;letter-spacing:-1.3px;color:#f0f5df;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.welcome-row h1 span:not(.title-count){color:#b4e975}
+:root[data-theme="light"] .welcome-row h1{color:#294122;text-shadow:none}
+:root[data-theme="light"] .welcome-row h1 span:not(.title-count){color:#4b7f2e}
+.title-count{border-radius:2px;background:#3c552e;border:1px solid #162411;color:#d9f8b5}
+.page-subtitle{color:var(--muted)}
+.primary-button,.secondary-button,.text-button{border-radius:2px;transition:transform .12s,filter .12s,box-shadow .12s}
+.primary-button{min-height:40px;padding:0 15px;color:#172510;background:linear-gradient(180deg,#a4d96a,#71aa42);border:2px solid #20341a;box-shadow:0 4px 0 #172512,inset 2px 2px 0 rgba(255,255,255,.25);font-weight:900}
+.primary-button:hover:not(:disabled){transform:translateY(2px);filter:brightness(1.05);box-shadow:0 2px 0 #172512}
+.secondary-button{min-height:36px;color:#e5f0d9;background:#3b4e34;border:2px solid #1b2b18;box-shadow:0 3px 0 #172314;font-weight:800}
+.secondary-button:hover:not(:disabled){color:#fff;background:#526f41;border-color:#1b2b18}
+.text-button{color:#bde989}.text-button:hover{color:#e4ffbd}
+.hero-card{position:relative;isolation:isolate;min-height:285px;padding:31px 37px;border:3px solid #162414;border-radius:3px;background:linear-gradient(110deg,#3b5630 0%,#31472a 55%,#263d28 100%);box-shadow:0 6px 0 #10180d,0 18px 35px rgba(0,0,0,.25)}
+.hero-card:after{content:"";position:absolute;z-index:0;right:0;top:0;width:49%;height:100%;background:url("./assets/minecraft/overworld-hero.svg") center/cover no-repeat;opacity:.92;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
+:root[dir="rtl"] .hero-card:after{right:auto;left:0;clip-path:polygon(0 0,90% 0,100% 100%,0 100%)}
+.hero-glow{display:none}
+.hero-content{z-index:2;width:58%}
+.hero-tag{border:2px solid #1b2b15;border-radius:2px;background:#567a3d;color:#e7f6d5;font-family:var(--mc-pixel);font-size:7px;letter-spacing:0;box-shadow:0 2px 0 #1b2b15}
+.hero-content h2{color:#f4f7e7;font:900 clamp(27px,3.2vw,38px)/1.12 "DM Sans","Segoe UI",sans-serif;letter-spacing:-.8px;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.hero-content h2 span{color:#c4ef8b}
+.hero-content p{color:#e0e9d4}
+.hero-button{min-height:39px;border:2px solid #182a13;border-radius:2px;background:linear-gradient(180deg,#b2df77,#79b147);color:#172410;box-shadow:0 3px 0 #172512;font-weight:900}
+.hero-button:hover{background:#c5ec8f;transform:translateY(2px)}
+.hero-art{z-index:1;width:45%;right:1%}
+:root[dir="rtl"] .hero-art{right:auto;left:1%}
+.hero-art:before{content:"";position:absolute;inset:18px 6px 16px 6px;border:3px solid rgba(24,39,18,.9);background:rgba(32,50,24,.10);box-shadow:0 4px 0 rgba(17,27,13,.5)}
+.hero-cube,.orbit,.floating-dot{display:none!important}
+.floating-chip{border:2px solid #1a2a16;border-radius:2px;background:#3c5832;color:#edf6df;box-shadow:0 3px 0 #182515;font-family:var(--mc-pixel);font-size:7px;letter-spacing:0;backdrop-filter:none}
+.floating-chip svg{color:#c5f18e}
+.chip-one{top:12%;right:4%}.chip-two{bottom:12%;left:3%}
+:root[dir="rtl"] .chip-one{right:auto;left:4%}:root[dir="rtl"] .chip-two{left:auto;right:3%}
+.stats-grid{gap:12px;margin-top:16px}
+.stat-card{border:2px solid #192717;border-radius:2px;background:linear-gradient(145deg,#2c4028,#22331f);box-shadow:0 3px 0 #142010}
+.stat-icon{border:2px solid #172514!important;border-radius:2px!important;box-shadow:0 2px 0 #152211}
+.stat-icon.purple,.settings-card-icon.purple{background:url("./assets/minecraft/diamond-ore.svg") center/cover!important;color:transparent!important}
+.stat-icon.green,.settings-card-icon.green{background:url("./assets/minecraft/grass-block.svg") center/cover!important;color:transparent!important}
+.stat-icon.blue,.settings-card-icon.blue{background:url("./assets/minecraft/redstone.svg") center/cover!important;color:transparent!important}
+.stat-icon svg,.settings-card-icon svg{opacity:0}
+.stat-card span{color:#bfceae;font-family:var(--mc-pixel);font-size:7px;letter-spacing:0}
+.stat-card strong{color:#f3f6e8;font-weight:900}.stat-card small{color:#bdcbae}
+.section-heading h3{font-weight:900;letter-spacing:0;color:var(--text)}
+.section-heading p{color:var(--muted)}
+.instance-grid{gap:15px}
+.instance-card,.settings-card,.mod-card,.loader-choice{border:2px solid #182616!important;border-radius:3px!important;background:linear-gradient(145deg,#2d4028,#202f1e)!important;box-shadow:0 4px 0 #121d0f!important}
+.instance-card:hover,.settings-card:hover,.mod-card:hover,.loader-choice:hover{border-color:#9acb63!important;transform:translateY(-2px);box-shadow:0 5px 0 #121d0f,0 12px 25px rgba(0,0,0,.2)!important}
+.instance-card-top{height:116px;background:linear-gradient(rgba(30,46,24,.25),rgba(30,46,24,.7)),url("./assets/minecraft/oak-planks.svg") center/96px!important;border-bottom:3px solid #152212}
+.instance-cover{width:70px;height:65px;border:3px solid #172514;border-radius:2px;background:url("./assets/minecraft/grass-block.svg") center/cover!important;box-shadow:0 4px 0 #14200f,inset 2px 2px 0 rgba(255,255,255,.16);color:transparent!important}
+.instance-cover svg{opacity:0}.cover-grid{display:none}
+.card-status,.status-tag{border:2px solid #192716;border-radius:2px;background:#3d5331;color:#e1eccf;font-family:var(--mc-pixel);font-size:6px;letter-spacing:0}
+.ready-tag{background:#426c30!important;color:#d9f7b2!important;border-color:#1b3218!important}
+.instance-card-body{padding:15px}.instance-card-kicker{font-family:var(--mc-pixel);font-size:7px;letter-spacing:0;color:#b9e77d}
+.instance-card-body h4{font-family:"DM Sans",sans-serif;font-weight:900;color:#f1f5e6}.instance-card-body p{color:#bdcbae}.instance-card-actions{gap:8px}
+.play-button{border:2px solid #1d3017!important;border-radius:2px!important;background:linear-gradient(180deg,#a6d96a,#6b9f3e)!important;color:#14220d!important;box-shadow:0 3px 0 #172512!important;font-weight:900}
+.play-button:hover:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #172512!important}
+.empty-state{border:2px dashed #647d50;border-radius:3px;background:rgba(32,48,27,.65)}
+.empty-graphic{border:2px solid #192718;border-radius:2px;background:url("./assets/minecraft/chest.svg") center/cover;color:transparent}.empty-graphic svg{opacity:0}
+.settings-layout{gap:14px}.settings-card{padding:18px}
+.settings-card-heading h3{font-weight:900;color:#f1f5e6}.settings-card-heading p,.field-hint{color:#beceb0}
+.settings-card-icon{border:2px solid #1a2a16!important;border-radius:2px!important}
+.field-label{color:#d8e5cb;font-family:var(--mc-pixel);font-size:7px;letter-spacing:0}
+.number-input,.modal-input,.search-input,.version-search input,.jvm-textarea,.account-switcher select,.path-field{border:2px solid #182616!important;border-radius:2px!important;background:#172418!important;color:#eff5e5!important;box-shadow:inset 2px 2px 0 rgba(0,0,0,.18)}
+.number-input:focus,.modal-input:focus,.search-input:focus,.version-search input:focus,.jvm-textarea:focus{border-color:#87b74f!important;outline:2px solid rgba(135,183,79,.24)!important}
+.number-input::placeholder,.modal-input::placeholder,.search-input::placeholder,.version-search input::placeholder,.jvm-textarea::placeholder{color:#819577!important}
+.path-field{color:#d9e7ce}.path-field button{border:2px solid #1c2b17;border-radius:2px;background:#526d3e;color:#f0f6e6}
+.theme-choice{border:2px solid #1a2916!important;border-radius:2px!important;background:#344a2e!important;color:#e5eedc!important}
+.theme-choice.chosen{border-color:#a2d96d!important;background:#4d7038!important;box-shadow:0 3px 0 #1a2916!important}
+.theme-preview{border:2px solid #1b2916;border-radius:2px!important}
+.account-avatar,.account-avatar-large{border:2px solid #182616;border-radius:2px!important;background:url("./assets/minecraft/creeper.svg") center/cover!important;color:transparent!important}
+.account-mode-pill{border-radius:2px!important;background:#3e6630!important;color:#dcf4c2!important}
+.account-id-row{border:2px solid #1a2a16;border-radius:2px!important;background:#1a2918!important}.account-id-row code{color:#e0eccc!important}
+.account-validation,.account-identity-warning{border-radius:2px!important}
+.settings-footer{border-top:3px solid rgba(11,18,9,.4)}
+.progress-panel{border:2px solid #172515!important;border-radius:3px!important;background:#354b2f!important;box-shadow:0 4px 0 #142111!important}
+.progress-icon{border:2px solid #1a2c15;border-radius:2px;background:#597b41;color:#e7f4d6}
+.progress-track{height:9px;border:2px solid #172313;border-radius:0;background:#182617}
+.progress-track>div{background:repeating-linear-gradient(90deg,#9dd65d 0 9px,#78ad47 9px 18px)!important}
+.progress-copy strong,.progress-percent{color:#f0f6e4}.progress-copy span{color:#ceddbf}
+.progress-cancel{border:2px solid #1b2a17;border-radius:2px;background:#4b633e;color:#f0f5e9}
+.mod-card{padding:13px!important}.mod-card-icon{border:2px solid #162313;border-radius:2px!important;background:#344b2e}
+.mod-card-icon-fallback{background:url("./assets/minecraft/chest.svg") center/cover!important;color:transparent!important}.mod-card-icon-fallback svg{opacity:0}
+.mod-card h4,.mod-card-title h4{color:#f1f5e6;font-weight:900}.mod-card p,.mod-card-meta,.mod-card-title span{color:#bdcbae}
+.loader-choice{padding:14px!important}.loader-choice h4,.loader-choice strong{color:#f1f5e6}.loader-choice p{color:#c2d0b5}
+.loader-choice-icon,.loader-mark{border:2px solid #1a2916;border-radius:2px!important;background:#425b36!important}
+.create-modal,.tutorial-modal{border:3px solid #182616!important;border-radius:3px!important;background:linear-gradient(145deg,#34482f,#243623)!important;box-shadow:0 7px 0 #0c140a,0 25px 70px rgba(0,0,0,.5)!important}
+.modal-backdrop,.tutorial-backdrop{background:rgba(7,12,6,.78)!important;backdrop-filter:blur(5px)}
+.modal-heading{border-bottom:2px solid rgba(12,20,9,.3)}
+.modal-icon{border:2px solid #192816;border-radius:2px;background:#597c42;color:#eff6e4}
+.create-modal h2,.tutorial-modal h2{color:#f2f6e7;font-weight:900}.create-modal>p,.tutorial-modal p{color:#cbd9bf}
+.version-filter{border:2px solid #192715;border-radius:2px;background:#1a2918}
+.version-filter button{border-radius:2px;color:#d6e1ca}.version-filter button.chosen{background:#58793f;color:#fff;box-shadow:0 2px 0 #14200f}
+.version-option{border:2px solid #24371e!important;border-radius:2px!important;background:#2c4027!important;color:#ecf3e2!important}
+.version-option.selected{border-color:#a4d970!important;background:#3d5a31!important}
+.version-option-icon{border-radius:2px!important;background:#55733f!important}
+.version-none{color:#c6d4b8}.modal-footnote,.tutorial-step-label{color:#c0d0b1;font-family:var(--mc-pixel);font-size:7px;letter-spacing:0}
+.tutorial-brand{font-family:var(--mc-pixel);font-size:7px;color:#c9ee9a}
+.tutorial-progress{height:8px;border:2px solid #172515;border-radius:0;background:#192617}
+.tutorial-progress>div{background:#9cd45e!important}
+.tutorial-illustration{border:3px solid #192816;border-radius:2px;background:url("./assets/minecraft/nether-portal.svg") center/cover!important;color:transparent}
+.tutorial-illustration svg,.tutorial-illustration span{opacity:0}
+.toast{border:2px solid #172515!important;border-radius:2px!important;background:#354c30!important;color:#f2f6e9!important;box-shadow:0 4px 0 #172515!important}
+.toast-success svg{color:#b5ed7a}.toast-error svg{color:#ff9588}
+.app-footer{border-top:3px solid rgba(10,18,8,.4);color:#aebfa0}
+.app-footer b{color:#d3f0b2;font-family:var(--mc-pixel);font-size:7px}
+.app-footer button{border:2px solid #192817;border-radius:2px;background:#344a2c;color:#dce9d0}
+@media(max-width:980px){.hero-card{padding:27px}.hero-content{width:60%}.hero-art{width:43%}}
+@media(max-width:720px){.sidebar{border-right:3px solid #111a0e!important}.hero-card{min-height:300px;padding:22px}.hero-content{width:100%;max-width:100%}.hero-card:after{width:100%;opacity:.17}.hero-art{width:100%;right:0;opacity:.28}.hero-tag{font-size:6px}.stats-grid{grid-template-columns:1fr}.stat-card{min-height:76px}.titlebar-center{display:none}.brand-lockup{min-width:0}}
+@media(prefers-reduced-motion:reduce){.hero-card:after{transition:none!important}}

@@ -36,29 +36,36 @@ function polygon(points, colorAt) {
   }
 }
 
-// Paint the dark rounded tile with a soft violet-blue highlight.
-for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-  const dx = (x / SCALE - 174) / 190, dy = (y / SCALE - 66) / 180;
-  const glow = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy));
-  const cx = x / SCALE, cy = y / SCALE, radius = 54;
-  const rx = Math.max(12 + radius - cx, 0, cx - (244 - radius));
-  const ry = Math.max(12 + radius - cy, 0, cy - (244 - radius));
-  const inside = rx * rx + ry * ry <= radius * radius;
-  setPixel(x, y, inside
-    ? [Math.round(8 + 22 * glow), Math.round(13 + 13 * glow), Math.round(35 + 66 * glow), 255]
-    : [8, 13, 35, 0]);
-}
-
-// Geometric Z mark, violet-to-cyan gradient.
-const z = [[51,48],[202,48],[190,78],[105,78],[194,167],[194,207],[48,207],[59,176],[138,176],[51,82]].map(([x,y]) => [x*SCALE,y*SCALE]);
-polygon(z, (x,y) => {
-  const t = Math.max(0, Math.min(1, (x / S) * .70 + (y / S) * .30));
-  const stops = [[225,170,255],[142,112,255],[58,205,255]];
-  const scaled = t * 2, idx = Math.min(1, Math.floor(scaled)), local = scaled - idx;
-  return [0,1,2].map(k => Math.round(stops[idx][k] * (1-local) + stops[idx+1][k] * local)).concat(255);
-});
-polygon([[145,78],[190,78],[194,167],[173,146],[130,107]].map(([x,y]) => [x*SCALE,y*SCALE]), [62,207,255,255]);
-polygon([[207,27],[214,44],[231,51],[214,58],[207,75],[200,58],[183,51],[200,44]].map(([x,y]) => [x*SCALE,y*SCALE]), [248,247,255,255]);
+// Paint a Minecraft-inspired isometric grass block with crisp pixel edges.
+for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) setPixel(x, y, [0, 0, 0, 0]);
+const px = value => value * SCALE;
+const poly = (points, color) => polygon(points.map(([x, y]) => [px(x), px(y)]), color);
+const rect = (x, y, width, height, color) => {
+  for (let yy = px(y); yy < px(y + height); yy++) {
+    for (let xx = px(x); xx < px(x + width); xx++) setPixel(xx, yy, color);
+  }
+};
+poly([[30,80],[128,24],[226,80],[226,184],[128,238],[30,184]], [17,27,15,255]);
+poly([[36,82],[128,135],[128,228],[36,175]], [119,78,43,255]);
+poly([[128,135],[220,82],[220,175],[128,228]], [91,59,34,255]);
+poly([[36,82],[128,30],[220,82],[128,136]], [104,164,54,255]);
+poly([[42,83],[128,35],[214,83],[128,131]], [128,190,69,255]);
+poly([[36,82],[128,132],[128,151],[36,101]], [77,128,40,255]);
+poly([[128,132],[220,82],[220,101],[128,151]], [63,107,35,255]);
+rect(68,74,16,7,[150,207,82,255]);rect(91,61,12,6,[158,213,91,255]);
+rect(151,59,18,7,[91,149,47,255]);rect(177,75,13,6,[151,205,80,255]);
+rect(117,92,12,6,[79,139,47,255]);
+poly([[47,113],[62,121],[62,131],[47,123]], [157,110,62,255]);
+poly([[84,144],[99,152],[99,164],[84,156]], [88,53,31,255]);
+poly([[48,157],[63,165],[63,175],[48,167]], [83,52,31,255]);
+poly([[76,177],[89,184],[89,195],[76,188]], [160,111,63,255]);
+poly([[153,159],[168,151],[168,163],[153,171]], [159,109,60,255]);
+poly([[183,140],[198,132],[198,144],[183,152]], [49,38,27,255]);
+poly([[146,190],[160,182],[160,194],[146,202]], [137,88,47,255]);
+poly([[36,82],[128,132],[128,136],[36,86]], [41,79,31,255]);
+poly([[128,132],[220,82],[220,87],[128,137]], [42,80,32,255]);
+poly([[41,81],[128,34],[128,39],[45,84]], [174,222,106,255]);
+poly([[128,34],[214,81],[210,85],[128,39]], [157,213,87,255]);
 
 // Downsample 3×3 for smooth, anti-aliased edges.
 const rgba = Buffer.alloc(SIZE * SIZE * 4);

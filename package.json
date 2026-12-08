@@ -1,8 +1,8 @@
 {
   "name": "zentrixpad",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "A modern Minecraft Java Edition launcher.",
+  "description": "A pixel-art Minecraft Java launcher with a handcrafted Overworld-inspired interface.",
   "author": "ZentrixPad",
   "license": "MIT",
   "type": "module",
