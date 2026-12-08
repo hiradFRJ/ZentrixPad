@@ -62,7 +62,7 @@ The user guide is published at **[hiradfrj.github.io/ZentrixPad/guide](https://h
 
 ## Local Account behavior
 
-A Local Account is an offline Minecraft player profile. Names must contain 3–16 letters, numbers or underscores. The launcher generates Java's offline UUID for OfflinePlayer:<name>.
+A Local Account is an offline Minecraft player profile. Names must contain 3–16 letters, numbers or underscores. The launcher generates Java's offline UUID for OfflinePlayer followed by the selected player name.
 
 Local Accounts do not authenticate with Microsoft or Mojang. They are intended for single-player and servers explicitly configured for offline-mode; servers requiring an authenticated Minecraft session will not accept them.
 
