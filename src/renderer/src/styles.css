@@ -457,7 +457,8 @@ button:disabled { opacity: .48; cursor: not-allowed !important; }
 @keyframes orbit-spin { from { transform: rotate(-23deg); } to { transform: rotate(337deg); } }
 .chip-one { animation: chip-float 5.2s ease-in-out infinite; }
 .chip-two { animation: chip-drift 7.4s cubic-bezier(.45,0,.55,1) -2.1s infinite; }
-@keyframes chip-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }\n@keyframes chip-drift { 0%,100% { translate: 0 0; rotate: 0deg; } 35% { translate: 5px -5px; rotate: 4deg; } 70% { translate: -4px 3px; rotate: -3deg; } }
+@keyframes chip-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes chip-drift { 0%,100% { translate: 0 0; rotate: 0deg; } 35% { translate: 5px -5px; rotate: 4deg; } 70% { translate: -4px 3px; rotate: -3deg; } }
 .tutorial-backdrop { position: fixed; z-index: 60; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(6,9,17,.68); backdrop-filter: blur(9px); animation: tutorial-fade .2s ease-out; }
 .tutorial-modal { width: min(475px,100%); padding: 23px; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--line-strong); border-radius: 18px; box-shadow: 0 30px 100px rgba(0,0,0,.32); animation: tutorial-pop .28s cubic-bezier(.2,.75,.3,1); }
 @keyframes tutorial-fade { from { opacity: 0; } to { opacity: 1; } }
