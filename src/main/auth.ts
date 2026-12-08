@@ -1,14 +1,15 @@
-import { constants } from "node:fs";
 import { createHash } from "node:crypto";
+import { constants } from "node:fs";
 import { copyFile, readdir, rm } from "node:fs/promises";
-import { relative, resolve, sep, join } from "node:path";
-import type { LocalAccount, RenameLocalAccountResult } from "../shared/types";
+import { join, relative, resolve, sep } from "node:path";
+import type { LaunchAccount, LocalAccount, RenameLocalAccountResult } from "../shared/types";
 import { getInstances, getPaths, readJson, writeJson } from "./store";
 
 const LOCAL_NAME_PATTERN = /^[A-Za-z0-9_]{3,16}$/;
 
-function formatUuidForWorldFile(value: string): string {
-  return value.replace(/^(\w{8})(\w{4})(\w{4})(\w{4})(\w{12})$/, "$1-$2-$3-$4-$5");
+interface AccountDatabase {
+  accounts: LocalAccount[];
+  activeAccountId: string | null;
 }
 
 function validateLocalName(value: string): string {
@@ -19,49 +20,159 @@ function validateLocalName(value: string): string {
   return name;
 }
 
-/**
- * Java's offline profile UUID:
- * UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(UTF_8))
- */
+/** Match Java UUID.nameUUIDFromBytes for OfflinePlayer:<name>. */
 export function createOfflineUuid(name: string): string {
-  const digest = createHash("md5")
-    .update(`OfflinePlayer:${name}`, "utf8")
-    .digest();
-
-  // Match java.util.UUID.nameUUIDFromBytes (version 3, RFC 4122 variant).
+  const digest = createHash("md5").update("OfflinePlayer:" + name, "utf8").digest();
   digest[6] = (digest[6] & 0x0f) | 0x30;
   digest[8] = (digest[8] & 0x3f) | 0x80;
   return digest.toString("hex");
 }
 
-export async function createLocalAccount(value: string): Promise<LocalAccount> {
-  if (await getLocalAccount()) {
-    throw new Error("A Local Account already exists on this device. Rename or remove the current profile instead.");
-  }
-  const name = validateLocalName(value);
-  const account: LocalAccount = {
+function formatUuidForWorldFile(value: string): string {
+  return value.replace(/^(\w{8})(\w{4})(\w{4})(\w{4})(\w{12})$/, "$1-$2-$3-$4-$5");
+}
+
+function buildLocalAccount(nameValue: string, createdAtValue?: unknown): LocalAccount {
+  const name = validateLocalName(nameValue);
+  return {
     id: createOfflineUuid(name),
     name,
     type: "local",
-    createdAt: new Date().toISOString()
+    createdAt: typeof createdAtValue === "string" ? createdAtValue : new Date().toISOString()
   };
+}
 
-  await writeJson(getPaths().accountFile, account);
+async function saveDatabase(database: AccountDatabase): Promise<void> {
+  await writeJson(getPaths().accountsFile, database);
+}
+
+/**
+ * Load and sanitize the account database. Older builds could store Microsoft
+ * profiles and encrypted tokens here; those profiles are converted to local
+ * offline profiles by name and every token field is discarded.
+ */
+async function loadDatabase(): Promise<AccountDatabase> {
+  const paths = getPaths();
+  const saved = await readJson<unknown>(paths.accountsFile, null);
+
+  if (saved && typeof saved === "object" && Array.isArray((saved as { accounts?: unknown }).accounts)) {
+    const source = saved as { accounts: unknown[]; activeAccountId?: unknown };
+    const accounts: LocalAccount[] = [];
+    const oldToNewId = new Map<string, string>();
+
+    for (const item of source.accounts) {
+      if (!item || typeof item !== "object") continue;
+      const candidate = item as Record<string, unknown>;
+      if (typeof candidate.name !== "string") continue;
+      if (candidate.type !== "local" && candidate.type !== "microsoft") continue;
+      try {
+        const account = buildLocalAccount(candidate.name, candidate.createdAt);
+        if (!accounts.some((entry) => entry.id === account.id)) accounts.push(account);
+        if (typeof candidate.id === "string") oldToNewId.set(candidate.id, account.id);
+      } catch {
+        // Invalid or non-Minecraft account names are discarded during migration.
+      }
+    }
+
+    const activeAccountId =
+      typeof source.activeAccountId === "string"
+        ? oldToNewId.get(source.activeAccountId) ?? null
+        : null;
+    const database: AccountDatabase = {
+      accounts,
+      activeAccountId: activeAccountId && accounts.some((entry) => entry.id === activeAccountId)
+        ? activeAccountId
+        : accounts[0]?.id ?? null
+    };
+
+    // Always rewrite the database using the LocalAccount-only schema. This
+    // removes any legacy encrypted Microsoft credentials from disk.
+    await saveDatabase(database);
+    await writeJson<null>(paths.accountFile, null);
+    return database;
+  }
+
+  // Migrate the original single-profile account.json format.
+  const legacy = await readJson<Record<string, unknown> | null>(paths.accountFile, null);
+  const accounts: LocalAccount[] = [];
+  if (legacy && typeof legacy.name === "string") {
+    try {
+      accounts.push(buildLocalAccount(legacy.name, legacy.createdAt));
+    } catch {
+      // Ignore an invalid legacy profile.
+    }
+  }
+
+  const database: AccountDatabase = {
+    accounts,
+    activeAccountId: accounts[0]?.id ?? null
+  };
+  await saveDatabase(database);
+  await writeJson<null>(paths.accountFile, null);
+  return database;
+}
+
+export async function getAccounts(): Promise<LocalAccount[]> {
+  const database = await loadDatabase();
+  return database.accounts;
+}
+
+export async function getActiveAccount(): Promise<LocalAccount | null> {
+  const database = await loadDatabase();
+  return database.accounts.find((account) => account.id === database.activeAccountId) ?? null;
+}
+
+export async function createLocalAccount(value: string): Promise<LocalAccount> {
+  const account = buildLocalAccount(value);
+  const database = await loadDatabase();
+  if (database.accounts.some((entry) => entry.id === account.id)) {
+    throw new Error("A Local Account with this player name already exists on this device.");
+  }
+  database.accounts.push(account);
+  database.activeAccountId = account.id;
+  await saveDatabase(database);
   return account;
 }
 
-export async function renameLocalAccount(value: string): Promise<RenameLocalAccountResult> {
-  const saved = await getLocalAccount();
-  if (!saved) throw new Error("Create a Local Account before changing its name.");
-  const name = validateLocalName(value);
-  const nextId = createOfflineUuid(name);
-  if (nextId === saved.id) {
+export async function activateAccount(id: string): Promise<LocalAccount> {
+  const database = await loadDatabase();
+  const account = database.accounts.find((entry) => entry.id === String(id));
+  if (!account) throw new Error("Local Account not found on this device.");
+  database.activeAccountId = account.id;
+  await saveDatabase(database);
+  return account;
+}
+
+export async function removeAccount(id: string): Promise<LocalAccount[]> {
+  const database = await loadDatabase();
+  const accountId = String(id);
+  if (!database.accounts.some((entry) => entry.id === accountId)) {
+    throw new Error("Local Account not found on this device.");
+  }
+  database.accounts = database.accounts.filter((entry) => entry.id !== accountId);
+  if (database.activeAccountId === accountId) {
+    database.activeAccountId = database.accounts[0]?.id ?? null;
+  }
+  await saveDatabase(database);
+  return database.accounts;
+}
+
+export async function renameLocalAccount(
+  accountId: string,
+  value: string
+): Promise<RenameLocalAccountResult> {
+  const database = await loadDatabase();
+  const saved = database.accounts.find((entry) => entry.id === String(accountId));
+  if (!saved) throw new Error("Select a Local Account before changing its name.");
+
+  const account = buildLocalAccount(value, saved.createdAt);
+  if (account.id === saved.id) {
     return { account: saved, scannedWorlds: 0, migratedFiles: 0, skippedExistingFiles: 0 };
   }
+  if (database.accounts.some((entry) => entry.id === account.id)) {
+    throw new Error("Another Local Account already uses this player name.");
+  }
 
-  const account: LocalAccount = {
-    id: nextId, name, type: "local", createdAt: saved.createdAt
-  };
   const instances = await getInstances();
   const instanceRoot = resolve(getPaths().instances);
   const dataDirectories = ["playerdata", "stats", "advancements"] as const;
@@ -88,6 +199,7 @@ export async function renameLocalAccount(value: string): Promise<RenameLocalAcco
       for (const world of worlds) {
         if (!world.isDirectory()) continue;
         scannedWorlds += 1;
+
         for (const folderName of dataDirectories) {
           const directory = join(gameDirectory, "saves", world.name, folderName);
           let files;
@@ -98,19 +210,23 @@ export async function renameLocalAccount(value: string): Promise<RenameLocalAcco
           }
 
           const extension = folderName === "playerdata" ? ".dat" : ".json";
-          const previousFileIds = [saved.id, formatUuidForWorldFile(saved.id)];
-          const nextFileIds = [formatUuidForWorldFile(nextId), nextId];
-          const source = files.find((entry) => entry.isFile() && previousFileIds.some((id) => entry.name === `${id}${extension}`));
+          const previousIds = [saved.id, formatUuidForWorldFile(saved.id)];
+          const nextIds = [formatUuidForWorldFile(account.id), account.id];
+          const source = files.find((entry) =>
+            entry.isFile() && previousIds.some((id) => entry.name === id + extension)
+          );
           if (!source) continue;
-          if (files.some((entry) => entry.isFile() && nextFileIds.some((id) => entry.name === `${id}${extension}`))) {
+
+          if (files.some((entry) =>
+            entry.isFile() && nextIds.some((id) => entry.name === id + extension)
+          )) {
             skippedExistingFiles += 1;
             continue;
           }
 
-          const sourcePath = join(directory, source.name);
-          const targetPath = join(directory, `${formatUuidForWorldFile(nextId)}${extension}`);
+          const targetPath = join(directory, formatUuidForWorldFile(account.id) + extension);
           try {
-            await copyFile(sourcePath, targetPath, constants.COPYFILE_EXCL);
+            await copyFile(join(directory, source.name), targetPath, constants.COPYFILE_EXCL);
             copiedDestinations.push(targetPath);
             migratedFiles += 1;
           } catch (error) {
@@ -124,7 +240,9 @@ export async function renameLocalAccount(value: string): Promise<RenameLocalAcco
       }
     }
 
-    await writeJson(getPaths().accountFile, account);
+    database.accounts = database.accounts.map((entry) => entry.id === saved.id ? account : entry);
+    if (database.activeAccountId === saved.id) database.activeAccountId = account.id;
+    await saveDatabase(database);
     return { account, scannedWorlds, migratedFiles, skippedExistingFiles };
   } catch (error) {
     await Promise.all(copiedDestinations.map((path) => rm(path, { force: true }).catch(() => undefined)));
@@ -132,40 +250,12 @@ export async function renameLocalAccount(value: string): Promise<RenameLocalAcco
   }
 }
 
-export async function getLocalAccount(): Promise<LocalAccount | null> {
-  const saved = await readJson<Record<string, unknown> | null>(
-    getPaths().accountFile,
-    null
-  );
-  if (!saved || typeof saved.name !== "string") return null;
-
-  // Upgrade a previously saved Microsoft profile to a local profile.
-  // Any old encrypted token is discarded when the migrated record is written.
-  try {
-    const name = validateLocalName(saved.name);
-    const account: LocalAccount = {
-      id: createOfflineUuid(name),
-      name,
-      type: "local",
-      createdAt: typeof saved.createdAt === "string"
-        ? saved.createdAt
-        : new Date().toISOString()
-    };
-
-    if (
-      saved.type !== "local" ||
-      saved.id !== account.id ||
-      "encryptedAccessToken" in saved
-    ) {
-      await writeJson(getPaths().accountFile, account);
-    }
-
-    return account;
-  } catch {
-    return null;
-  }
+export async function getActiveAccountForLaunch(): Promise<LaunchAccount | null> {
+  const account = await getActiveAccount();
+  return account ? { id: account.id, name: account.name, type: "local" } : null;
 }
 
 export async function signOut(): Promise<void> {
-  await writeJson<null>(getPaths().accountFile, null);
+  const account = await getActiveAccount();
+  if (account) await removeAccount(account.id);
 }

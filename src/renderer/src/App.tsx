@@ -150,7 +150,6 @@ const faTranslations: Record<string, string> = {
   "Local profile · Offline UUID active": "پروفایل محلی · شناسهٔ آفلاین فعال",
   "Remove profile": "حذف پروفایل",
   "Choose your player name": "نام بازیکن را انتخاب کن",
-  "Use 3–16 letters, numbers, or underscores.": "از ۳ تا ۱۶ حرف انگلیسی، عدد یا زیرخط استفاده کن.",
   "Create Local Account": "ساخت حساب محلی",
   "Local profiles work in single-player and on servers configured for offline-mode. Servers requiring Microsoft authentication will not accept this profile.": "پروفایل محلی در بازی تک‌نفره و سرورهای دارای offline-mode کار می‌کند. سرورهایی که ورود رسمی مایکروسافت می‌خواهند این پروفایل را نمی‌پذیرند.",
   "Save settings": "ذخیرهٔ تنظیمات",
@@ -226,11 +225,10 @@ const faTranslations: Record<string, string> = {
   "Automatically selects the newest build compatible with this Minecraft version and loader.": "جدیدترین نسخهٔ سازگار با نسخهٔ ماینکرفت و Loader را خودکار انتخاب می‌کند.",
   "Loader": "لودر",
   "Changing your name creates a new offline player identity.": "تغییر نام، شناسهٔ آفلاین بازیکن را هم تغییر می‌دهد.",
-  "Save name": "ذخیرهٔ نام",
   "This is an offline profile, not a Microsoft account.": "این پروفایل آفلاین است و حساب مایکروسافت نیست.",
   "Changing the profile name may make existing worlds treat you as a new player.": "با تغییر نام، ممکن است دنیاهای قبلی تو را بازیکن جدیدی در نظر بگیرند.",
   "Your settings and profile are stored on this device.": "تنظیمات و پروفایل تو روی همین دستگاه ذخیره می‌شوند.",
-  "Install Fabric or Quilt first to browse mods.": "برای دیدن مودها ابتدا Fabric یا Quilt را نصب کن.",
+  "Install Fabric or Quilt first to browse mods.": "برای دیدن مودها ابتدا Fabric، Quilt، Forge یا NeoForge را نصب کن.",
   "Search results": "نتایج جست‌وجو",
   "Could not load mods.": "بارگذاری مودها انجام نشد.",
   "Could not install this mod.": "نصب این مود انجام نشد.",
@@ -240,16 +238,11 @@ const faTranslations: Record<string, string> = {
   "Mod and required dependencies installed.": "مود و وابستگی‌های ضروری آن نصب شدند.",
   "Mod removed.": "مود حذف شد.",
   "Local Account name changed.": "نام حساب محلی تغییر کرد.",
-  "Player names must be 3–16 letters, numbers, or underscores.": "نام بازیکن باید ۳ تا ۱۶ حرف انگلیسی، عدد یا زیرخط باشد.",
-  "Offline player ID": "شناسهٔ آفلاین بازیکن",
-  "Copy ID": "کپی شناسه",
   "Offline player ID copied.": "شناسهٔ بازیکن کپی شد.",
   "Could not copy the player ID.": "کپی شناسهٔ بازیکن انجام نشد.",
   "Local Account name changed. Player data copied:": "نام حساب محلی تغییر کرد. فایل‌های اطلاعات بازیکن کپی‌شده:",
   "Worlds scanned:": "دنیاهای بررسی‌شده:",
   "existing player-data files were preserved.": "فایل اطلاعات بازیکن از قبل وجود داشت و بدون تغییر حفظ شد.",
-  "Player name is valid.": "نام بازیکن معتبر است.",
-  "Use 3–16 English letters, numbers or underscores.": "از ۳ تا ۱۶ حرف انگلیسی، عدد یا زیرخط استفاده کن.",
   "Relevance": "مرتبط‌ترین",
   "Most downloaded": "پربازدیدترین",
   "Newest": "جدیدترین",
@@ -271,7 +264,6 @@ const faTranslations: Record<string, string> = {
   "Search Modrinth and add your first compatible mod.": "در Modrinth جست‌وجو کن و اولین مود سازگارت را نصب کن.",
   "Only compatible versions for this instance are displayed.": "فقط نسخه‌های سازگار با این پروفایل نمایش داده می‌شوند.",
   "View on Modrinth": "مشاهده در Modrinth",
-  "Active Local Account": "حساب محلی فعال",
   "This profile is stored on this device only.": "این پروفایل فقط روی همین دستگاه ذخیره می‌شود.",
   "This is an offline profile, not a Microsoft account. It works in single-player and on servers configured for offline-mode; online-mode servers will reject it.": "این یک پروفایل آفلاین است، نه حساب مایکروسافت. در بازی تک‌نفره و سرورهای offline-mode کار می‌کند؛ سرورهای online-mode آن را نمی‌پذیرند.",
   "Changing the profile name may make existing worlds treat you as a new player. Back up your worlds before changing the player name.": "با تغییر نام، ممکن است دنیاهای قبلی تو را بازیکن تازه‌ای بشناسند. پیش از تغییر نام از دنیاهایت نسخهٔ پشتیبان بگیر.",
@@ -282,7 +274,7 @@ const faTranslations: Record<string, string> = {
   "Minecraft closed normally.": "ماینکرفت به‌درستی بسته شد.",
   "Minecraft has closed. Check the game log if it did not exit as expected.": "ماینکرفت بسته شد. اگر بازی درست خارج نشد، گزارش خطا را بررسی کن.",
   "Your new instance is ready to install.": "نسخهٔ جدیدت آمادهٔ نصب است.",
-  "Create a Local Account in Settings before launching Minecraft.": "قبل از اجرای ماینکرفت، در تنظیمات یک حساب محلی بساز.",
+  "Create a Local Account in Settings before launching Minecraft.": "قبل از اجرای ماینکرفت، در تنظیمات یک حساب محلی یا مایکروسافت اضافه کن.",
   "Could not reach Mojang right now. Your saved instances are still available.": "در حال حاضر اتصال به موجانگ ممکن نیست؛ نسخه‌های ذخیره‌شده همچنان در دسترس‌اند.",
   "Preparing your game": "در حال آماده‌سازی بازی",
   "Theme could not be saved.": "ذخیرهٔ پوسته انجام نشد.",
@@ -301,7 +293,47 @@ const faTranslations: Record<string, string> = {
   "is ready.": "آماده است.",
   "Launching": "در حال اجرای",
   "Delete": "حذف",
-  "and its local game data? This cannot be undone.": "و اطلاعات بازی آن؟ این کار قابل بازگشت نیست."
+  "and its local game data? This cannot be undone.": "و اطلاعات بازی آن؟ این کار قابل بازگشت نیست.",
+  
+  "OFFLINE PROFILE": "پروفایل آفلاین",
+  "Offline player ID": "شناسه بازیکن آفلاین",
+  "Copy ID": "کپی شناسه",
+  "Save name": "ذخیره نام",
+  "Use 3–16 letters, numbers, or underscores.": "از ۳ تا ۱۶ حرف، عدد یا زیرخط استفاده کن.",
+  "PlayerName": "نام بازیکن",
+  "Player name is valid.": "نام بازیکن معتبر است.",
+  "Use 3–16 English letters, numbers or underscores.": "از ۳ تا ۱۶ حرف انگلیسی، عدد یا زیرخط استفاده کن.",
+  "Player names must be 3–16 letters, numbers, or underscores.": "نام بازیکن باید ۳ تا ۱۶ حرف، عدد یا زیرخط داشته باشد.",
+  "Select or add an account before launching Minecraft.": "قبل از اجرای Minecraft یک حساب انتخاب یا اضافه کن.",
+  "Your profile is stored locally on this device.": "پروفایل تو روی همین دستگاه ذخیره می‌شود.",
+  "When you rename a Local Account, ZentrixPad copies player data (inventory, statistics and advancements) to the new ID and keeps the original files as a backup.": "هنگام تغییر نام Local Account، اطلاعات بازیکن (وسایل، آمار و پیشرفت‌ها) به شناسه جدید کپی می‌شود و فایل‌های قبلی به‌عنوان پشتیبان باقی می‌مانند.",
+"Accounts": "حساب‌ها",
+  "Local Accounts": "حساب‌های محلی",
+  "Create and manage multiple offline player profiles on this device.": "چند پروفایل آفلاین را روی همین دستگاه بساز و مدیریت کن.",
+  "LOCAL PROFILE": "پروفایل محلی",
+  "Add Local Account": "افزودن حساب محلی",
+  "All Local Accounts are stored only on this device. No online sign-in or password is required.": "تمام حساب‌های محلی فقط روی همین دستگاه ذخیره می‌شوند و به ورود آنلاین یا رمز عبور نیازی نیست.",
+  "Saved accounts": "حساب‌های ذخیره‌شده",
+  "Active account": "حساب فعال",
+  "Active Local Account": "حساب محلی فعال",
+        "Offline profile · This device only": "پروفایل آفلاین · فقط روی این دستگاه",
+  "Remove account": "حذف حساب",
+  "No active account": "هیچ حسابی انتخاب نشده است",
+  "Select an account before launching Minecraft.": "برای اجرای ماینکرفت ابتدا یک حساب انتخاب کن.",
+      "Import Modrinth modpack": "وارد کردن مودپک Modrinth",
+  "Importing modpack…": "در حال وارد کردن مودپک…",
+  "Modpack imported successfully.": "مودپک با موفقیت وارد شد.",
+  "Could not import this modpack.": "وارد کردن این مودپک انجام نشد.",
+  "Choose Fabric, Quilt, Forge, or NeoForge to enable compatible mods.": "برای فعال‌کردن مودهای سازگار، یکی از Loaderهای Fabric، Quilt، Forge یا NeoForge را نصب کن.",
+  "Remove this account from ZentrixPad?": "این حساب از ZentrixPad حذف شود؟",
+      "Active account changed.": "حساب فعال تغییر کرد.",
+      "Could not remove this account.": "حذف این حساب انجام نشد.",
+  "Could not switch accounts.": "تغییر حساب انجام نشد.",
+    "Local": "محلی",
+    "Account": "حساب",
+  "Account profile": "پروفایل حساب",
+  "Minecraft Java profile": "پروفایل Minecraft Java",
+  "No account selected": "هیچ حسابی انتخاب نشده است"
 };
 const enTranslations = Object.fromEntries(Object.entries(faTranslations).map(([key, value]) => [value, key]));
 const originalText = new WeakMap<Text, string>();
@@ -378,6 +410,8 @@ function App() {
   const [versions, setVersions] = useState<MinecraftVersionInfo[]>([]);
   const [latestRelease, setLatestRelease] = useState("Loading…");
   const [account, setAccount] = useState<BootstrapData["account"]>(null);
+  const [accounts, setAccounts] = useState<BootstrapData["accounts"]>([]);
+  const [modpackBusy, setModpackBusy] = useState(false);
   const [localAccountName, setLocalAccountName] = useState("Player");
   const [localAccountBusy, setLocalAccountBusy] = useState(false);
   const [accountNameDraft, setAccountNameDraft] = useState("Player");
@@ -411,7 +445,7 @@ function App() {
   const installedCount = instances.filter((item) => item.installed).length;
   const localAccountNameValid = /^[A-Za-z0-9_]{3,16}$/.test(localAccountName.trim());
   const accountNameValid = /^[A-Za-z0-9_]{3,16}$/.test(accountNameDraft.trim());
-  const modLoaderReady = selectedInstance?.modLoader === "fabric" || selectedInstance?.modLoader === "quilt";
+  const modLoaderReady = selectedInstance?.modLoader === "fabric" || selectedInstance?.modLoader === "quilt" || selectedInstance?.modLoader === "forge" || selectedInstance?.modLoader === "neoforge";
   const installedModIds = useMemo(() => new Set(installedMods.map((item) => item.projectId)), [installedMods]);
   const t = (value: string) => settings.language === "fa" ? (faTranslations[value] ?? value) : value;
 
@@ -466,6 +500,8 @@ function App() {
     const data = await window.zentrix.getBootstrap();
     setInstances(data.instances);
     setAccount(data.account);
+
+    setAccounts(data.accounts);
     setLatestRelease(data.latestRelease);
   }
 
@@ -503,6 +539,8 @@ function App() {
         setSettings(data.settings);
         setInstances(data.instances);
         setAccount(data.account);
+
+        setAccounts(data.accounts);
         setLocalAccountName(data.account?.name ?? "Player");
         setLatestRelease(data.latestRelease);
         setSelectedId(data.instances[0]?.id ?? null);
@@ -658,6 +696,7 @@ function App() {
     try {
       const nextAccount = await window.zentrix.createLocalAccount(localAccountName);
       setAccount(nextAccount);
+      setAccounts((current) => [...current.filter((item) => item.id !== nextAccount.id), nextAccount]);
       setLocalAccountName(nextAccount.name);
       setAccountNameDraft(nextAccount.name);
       notify(`Local profile ${nextAccount.name} is ready.`, "success");
@@ -674,8 +713,10 @@ function App() {
     if (!confirmed) return;
     setAccountRenameBusy(true);
     try {
-      const result = await window.zentrix.renameLocalAccount(accountNameDraft.trim());
+      const previousAccountId = account.id;
+      const result = await window.zentrix.renameLocalAccount(previousAccountId, accountNameDraft.trim());
       setAccount(result.account);
+      setAccounts((current) => [...current.filter((item) => item.id !== previousAccountId && item.id !== result.account.id), result.account]);
       setLocalAccountName(result.account.name);
       setAccountNameDraft(result.account.name);
       const summary = `${t("Local Account name changed. Player data copied:")} ${result.migratedFiles} · ${t("Worlds scanned:")} ${result.scannedWorlds}`;
@@ -699,15 +740,47 @@ function App() {
   }
 
   async function handleSignOut() {
-    if (!window.confirm(t("Remove this Local Account from this device?"))) return;
+    if (!account) return;
+    if (!window.confirm(t("Remove this account from ZentrixPad?"))) return;
     try {
-      await window.zentrix.signOut();
-      setAccount(null);
-      setLocalAccountName("Player");
-      setAccountNameDraft("Player");
+      await window.zentrix.removeAccount(account.id);
+      const data = await window.zentrix.getBootstrap();
+      setAccounts(data.accounts);
+      setAccount(data.account);
+      setLocalAccountName(data.account?.name ?? "Player");
+      setAccountNameDraft(data.account?.name ?? "Player");
       notify("You have been signed out.", "success");
     } catch (error) {
-      notify(error instanceof Error ? error.message : "Could not sign out.", "error");
+      notify(error instanceof Error ? error.message : "Could not remove this account.", "error");
+    }
+  }
+
+  async function handleSwitchAccount(id: string) {
+    try {
+      const selected = await window.zentrix.switchAccount(id);
+      setAccount(selected);
+      setAccountNameDraft(selected?.name ?? "Player");
+      setLocalAccountName(selected?.name ?? "Player");
+      notify("Active account changed.", "success");
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "Could not switch accounts.", "error");
+    }
+  }
+
+  async function handleImportModpack() {
+    setModpackBusy(true);
+    try {
+      const imported = await window.zentrix.importModrinthModpack();
+      if (!imported) return;
+      setInstances((current) => [imported, ...current.filter((item) => item.id !== imported.id)]);
+      setSelectedId(imported.id);
+      setInstalledMods([]);
+      setModResults([]);
+      notify("Modpack imported successfully.", "success");
+    } catch (error) {
+      notify(error instanceof Error ? error.message : t("Could not import this modpack."), "error");
+    } finally {
+      setModpackBusy(false);
     }
   }
 
@@ -719,7 +792,7 @@ function App() {
       setInstances((current) => current.map((item) => item.id === updated.id ? updated : item));
       setInstalledMods(await window.zentrix.getInstalledMods(updated.id));
       setModResults(await window.zentrix.searchMods(updated.id, modQuery, modSort));
-      notify(`${loader === "fabric" ? "Fabric" : "Quilt"} ${updated.loaderVersion} installed.`, "success");
+      notify(`${loader} ${updated.loaderVersion} installed.`, "success");
     } catch (error) {
       notify(error instanceof Error ? error.message : t("Could not install the loader."), "error");
     } finally {
@@ -895,7 +968,7 @@ function App() {
         <div className="brand-lockup">
           <div className="brand-mark"><Sparkles size={18} strokeWidth={2.2} /></div>
           <span className="brand-name">Zentrix<span>Pad</span></span>
-          <span className="brand-version">{bootstrap?.appVersion ?? "1.1.0"}</span>
+          <span className="brand-version">{bootstrap?.appVersion ?? "1.2.0"}</span>
         </div>
         <div className="titlebar-center"><span className="titlebar-dot" /> MINECRAFT JAVA LAUNCHER</div>
         <div className="window-actions">
@@ -1105,6 +1178,9 @@ function App() {
                     <p className="page-subtitle">Browse and install compatible mods for this game profile.</p>
                   </div>
                   <div className="mods-instance-select">
+                    <button className="secondary-button" onClick={() => void handleImportModpack()} disabled={modpackBusy}>
+                      {modpackBusy ? <Loader2 size={14} className="spin" /> : <PackageOpen size={14} />} Import Modrinth modpack
+                    </button>
                     <label className="field-label">Choose an instance</label>
                     <select className="number-input" value={selectedId ?? ""} onChange={(event) => setSelectedId(event.target.value || null)}>
                       <option value="" disabled>Select an instance</option>
@@ -1120,7 +1196,7 @@ function App() {
                     <div className="loader-setup-symbol"><PackageOpen size={27} /></div>
                     <div className="eyebrow"><span className="eyebrow-line" /> MOD SUPPORT SETUP</div>
                     <h2>Choose a mod loader</h2>
-                    <p>Select Fabric or Quilt to enable compatible mods. The latest stable loader for this profile is chosen automatically.</p>
+                    <p>Choose Fabric, Quilt, Forge, or NeoForge to enable compatible mods.</p>
                     <div className="loader-choice-grid">
                       <button className="loader-choice" onClick={() => void handleInstallModLoader("fabric")} disabled={modLoaderBusy !== null}>
                         <span className="loader-choice-icon fabric-mark">F</span>
@@ -1131,6 +1207,16 @@ function App() {
                         <span className="loader-choice-icon quilt-mark">Q</span>
                         <span><strong>Quilt</strong><small>Lightweight · Fabric-compatible projects</small></span>
                         {modLoaderBusy === "quilt" ? <Loader2 className="spin" size={17} /> : <ArrowRight size={17} />}
+                      </button>
+                      <button className="loader-choice" onClick={() => void handleInstallModLoader("forge")} disabled={modLoaderBusy !== null}>
+                        <span className="loader-choice-icon forge-mark">F</span>
+                        <span><strong>Forge</strong><small>Classic mod loader · broad compatibility</small></span>
+                        {modLoaderBusy === "forge" ? <Loader2 className="spin" size={17} /> : <ArrowRight size={17} />}
+                      </button>
+                      <button className="loader-choice" onClick={() => void handleInstallModLoader("neoforge")} disabled={modLoaderBusy !== null}>
+                        <span className="loader-choice-icon neoforge-mark">N</span>
+                        <span><strong>NeoForge</strong><small>Modern Forge ecosystem</small></span>
+                        {modLoaderBusy === "neoforge" ? <Loader2 className="spin" size={17} /> : <ArrowRight size={17} />}
                       </button>
                     </div>
                     <p className="field-hint">A different loader requires a separate instance. Existing saves and settings stay in this instance.</p>
@@ -1248,38 +1334,49 @@ function App() {
                   </div>
 
                   <div className="settings-card account-settings">
-                    <div className="settings-card-heading"><div className="settings-card-icon green"><UserRound size={18} /></div><div><h3>Local Account</h3><p>Create an offline player profile. No Microsoft login, email, or password.</p></div></div>
+                    {accounts.length > 0 && (
+                      <div className="account-switcher">
+                        <label className="field-label">Saved accounts</label>
+                        <select className="number-input" value={account?.id ?? ""} onChange={(event) => void handleSwitchAccount(event.target.value)}>
+                          {accounts.map((saved) => <option key={saved.id} value={saved.id}>{saved.name} · Local</option>)}
+                        </select>
+                      </div>
+                    )}
                     {account ? (
                       <div className="local-account-active">
                         <div className="account-avatar account-avatar-large">{account.name.slice(0, 1).toUpperCase()}</div>
                         <div className="local-account-active-main">
-                          <div className="local-account-description"><strong>Active Local Account <span className="account-mode-pill">OFFLINE PROFILE</span></strong><span>This profile is stored on this device only.</span></div>
+                          <div className="local-account-description">
+                            <strong>{t("Active Local Account")} <span className="account-mode-pill">{t("LOCAL PROFILE")}</span></strong>
+                            <span>{t("Offline profile · This device only")}</span>
+                          </div>
                           <div className="account-id-row"><span><small>Offline player ID</small><code>{account.id.replace(/^(\w{8})(\w{4})(\w{4})(\w{4})(\w{12})$/, "$1-$2-$3-$4-$5")}</code></span><button className="text-button" onClick={() => void handleCopyAccountId()}><Copy size={13} /> Copy ID</button></div>
-                          <div className="local-account-controls account-edit-controls">
-                            <input className="number-input" type="text" autoComplete="off" maxLength={16} value={accountNameDraft} onChange={(event) => setAccountNameDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void handleRenameLocalAccount(); }} />
-                            <button className="secondary-button" disabled={accountRenameBusy || !accountNameValid || accountNameDraft.trim() === account.name} onClick={() => void handleRenameLocalAccount()}>
-                              {accountRenameBusy ? <Loader2 size={15} className="spin" /> : <Check size={15} />} Save name
-                            </button>
-                            <button className="secondary-button danger-outline" onClick={() => void handleSignOut()}>Remove profile</button>
+                              <div className="local-account-controls account-edit-controls">
+                                <input className="number-input" type="text" autoComplete="off" maxLength={16} value={accountNameDraft} onChange={(event) => setAccountNameDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void handleRenameLocalAccount(); }} />
+                                <button className="secondary-button" disabled={accountRenameBusy || !accountNameValid || accountNameDraft.trim() === account.name} onClick={() => void handleRenameLocalAccount()}>
+                                  {accountRenameBusy ? <Loader2 size={15} className="spin" /> : <Check size={15} />} Save name
+                                </button>
+                                <button className="secondary-button danger-outline" onClick={() => void handleSignOut()}>Remove account</button>
                           </div>
                         </div>
                       </div>
                     ) : (
+                      <div className="local-account-description"><strong>No active account</strong><span>Select or add an account before launching Minecraft.</span></div>
+                    )}
+                    <div className="account-add-grid local-only">
                       <div className="local-account-form">
-                        <div className="local-account-description"><strong>Choose your player name</strong><span>Use 3–16 letters, numbers, or underscores.</span></div>
+                        <div className="local-account-description"><strong>{t("Add Local Account")}</strong><span>Use 3–16 letters, numbers, or underscores.</span></div>
                         <div className="local-account-controls">
                           <input className="number-input" type="text" autoComplete="off" maxLength={16} value={localAccountName} onChange={(event) => setLocalAccountName(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && localAccountNameValid) void handleCreateLocalAccount(); }} placeholder="PlayerName" />
                           <button className="secondary-button" disabled={localAccountBusy || !localAccountNameValid} onClick={() => void handleCreateLocalAccount()}>
-                            {localAccountBusy ? <Loader2 size={15} className="spin" /> : <Plus size={15} />}
-                            Create Local Account
+                            {localAccountBusy ? <Loader2 size={15} className="spin" /> : <Plus size={15} />} {t("Add Local Account")}
                           </button>
                         </div>
                         <div className="account-name-footer"><span>{localAccountName.trim().length}/16</span><span>{localAccountNameValid && localAccountName.trim().length > 0 ? "Player name is valid." : "Use 3–16 English letters, numbers or underscores."}</span></div>
                         {localAccountName.length > 0 && !localAccountNameValid && <p className="account-validation">Player names must be 3–16 letters, numbers, or underscores.</p>}
                       </div>
-                    )}
-                    <div className="field-hint local-account-note">This is an offline profile, not a Microsoft account. It works in single-player and on servers configured for offline-mode; online-mode servers will reject it.</div>
-                    {account && <div className="account-identity-warning"><ShieldCheck size={15} /><span>When you rename this profile, ZentrixPad copies player data (inventory, statistics and advancements) to the new ID and keeps the original files as a backup.</span></div>}
+                    </div>
+                    {account?.type === "local" && <div className="account-identity-warning"><ShieldCheck size={15} /><span>When you rename a Local Account, ZentrixPad copies player data (inventory, statistics and advancements) to the new ID and keeps the original files as a backup.</span></div>}
                   </div>
 
                   <div className="settings-footer"><span><ShieldCheck size={14} /> Your profile is stored locally on this device.</span><button className="primary-button" onClick={() => void handleSettingsSave()} disabled={settingsSaving}>{settingsSaving ? <Loader2 size={16} className="spin" /> : <Check size={16} />} Save settings</button></div>
@@ -1287,7 +1384,7 @@ function App() {
               </section>
             )}
 
-            <footer className="app-footer"><span>ZENTRIXPAD <b>{bootstrap?.appVersion ?? "1.1.0"}</b></span><span>Independent community project · Not affiliated with Mojang or Microsoft</span><button onClick={() => void window.zentrix.openExternal("https://github.com/hiradFRJ/ZentrixPad")}>Help & feedback <ExternalLink size={12} /></button></footer>
+            <footer className="app-footer"><span>ZENTRIXPAD <b>{bootstrap?.appVersion ?? "1.2.0"}</b></span><span>Independent community project · Not affiliated with Mojang or Microsoft</span><button onClick={() => void window.zentrix.openExternal("https://github.com/hiradFRJ/ZentrixPad")}>Help & feedback <ExternalLink size={12} /></button></footer>
           </div>
         </main>
       </div>

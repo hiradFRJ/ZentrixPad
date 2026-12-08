@@ -456,8 +456,9 @@ button:disabled { opacity: .48; cursor: not-allowed !important; }
 .orbit-one { animation: orbit-spin 24s linear infinite; }
 @keyframes orbit-spin { from { transform: rotate(-23deg); } to { transform: rotate(337deg); } }
 .chip-one { animation: chip-float 5.2s ease-in-out infinite; }
-.chip-two { animation: chip-float 6.1s ease-in-out -1.7s infinite; }
+.chip-two { animation: chip-drift 7.4s cubic-bezier(.45,0,.55,1) -2.1s infinite; }
 @keyframes chip-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes chip-drift { 0%,100% { translate: 0 0; rotate: 0deg; } 35% { translate: 5px -5px; rotate: 4deg; } 70% { translate: -4px 3px; rotate: -3deg; } }
 .tutorial-backdrop { position: fixed; z-index: 60; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(6,9,17,.68); backdrop-filter: blur(9px); animation: tutorial-fade .2s ease-out; }
 .tutorial-modal { width: min(475px,100%); padding: 23px; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--line-strong); border-radius: 18px; box-shadow: 0 30px 100px rgba(0,0,0,.32); animation: tutorial-pop .28s cubic-bezier(.2,.75,.3,1); }
 @keyframes tutorial-fade { from { opacity: 0; } to { opacity: 1; } }
@@ -647,4 +648,83 @@ button:disabled { opacity: .48; cursor: not-allowed !important; }
 @media (max-width: 720px) {
   .mod-sort-select { flex: 1 1 100%; }
   .account-id-row { align-items: flex-start; }
+}
+
+
+/* ZentrixPad 1.2.0 — account controls, loader cards and distinct motion */
+.account-switcher {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 7px;
+  margin: 14px 0;
+  max-width: 470px;
+}
+.account-switcher select { width: 100%; }
+.account-add-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.account-add-grid > * {
+  min-width: 0;
+  padding: 13px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.account-add-grid .local-account-form {
+  margin: 0;
+  padding: 13px;
+  background: transparent;
+  border: 0;
+}
+.forge-mark { color: #e5a84f; background: rgba(229,168,79,.12); }
+.neoforge-mark { color: #8d78ff; background: rgba(141,120,255,.14); }
+.loader-choice { animation: loader-choice-enter .42s cubic-bezier(.2,.8,.2,1) both; }
+.loader-choice:nth-child(2) { animation-delay: .045s; }
+.loader-choice:nth-child(3) { animation-delay: .09s; }
+.loader-choice:nth-child(4) { animation-delay: .135s; }
+.mod-card { animation: mod-card-enter .34s cubic-bezier(.2,.75,.25,1) both; }
+.mod-card:nth-child(2n) { animation-delay: .035s; }
+.mod-card:nth-child(3n) { animation-delay: .07s; }
+.instance-card { animation: instance-card-enter .44s cubic-bezier(.2,.75,.25,1) both; }
+.instance-card:nth-child(2n) { animation-delay: .04s; }
+.instance-card:nth-child(3n) { animation-delay: .08s; }
+.account-avatar-large { animation: avatar-settle .52s cubic-bezier(.18,.8,.2,1) both; }
+@keyframes loader-choice-enter {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes mod-card-enter {
+  from { opacity: 0; transform: translateY(8px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes instance-card-enter {
+  from { opacity: 0; transform: translateY(11px) rotateX(2deg); }
+  to { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+@keyframes avatar-settle {
+  from { opacity: 0; transform: scale(.8) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+.nav-item, .settings-card, .instance-card, .mod-card, .loader-choice, .theme-choice {
+  transition-property: transform, border-color, background-color, box-shadow, color;
+  transition-duration: .2s;
+  transition-timing-function: cubic-bezier(.2,.7,.25,1);
+}
+.instance-card:hover, .settings-card:hover { border-color: var(--line-strong); }
+@media (max-width: 720px) {
+  .account-add-grid { grid-template-columns: minmax(0,1fr); }
+  .account-add-grid > * { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-choice, .mod-card, .instance-card, .account-avatar-large, .chip-two {
+    animation: none !important;
+  }
+}
+
+/* Single-column account creation layout after Microsoft sign-in removal. */
+.account-add-grid.local-only {
+  grid-template-columns: minmax(0, 1fr);
 }

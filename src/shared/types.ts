@@ -1,6 +1,6 @@
 export type ThemeMode = "dark" | "light";
 export type AppLanguage = "en" | "fa";
-export type ModLoaderType = "fabric" | "quilt";
+export type ModLoaderType = "fabric" | "quilt" | "forge" | "neoforge";
 export type ModSearchSort = "relevance" | "downloads" | "newest" | "updated";
 export type MinecraftVersionType = "release" | "snapshot" | "old_beta" | "old_alpha";
 
@@ -12,10 +12,7 @@ export interface MinecraftVersionInfo {
 }
 
 export interface VersionCatalog {
-  latest: {
-    release: string;
-    snapshot: string;
-  };
+  latest: { release: string; snapshot: string };
   versions: MinecraftVersionInfo[];
 }
 
@@ -54,6 +51,15 @@ export interface LocalAccount {
   createdAt: string;
 }
 
+/** Compatibility alias: ZentrixPad now supports Local Accounts only. */
+export type GameAccount = LocalAccount;
+
+export interface LaunchAccount {
+  id: string;
+  name: string;
+  type: "local";
+}
+
 export interface RenameLocalAccountResult {
   account: LocalAccount;
   scannedWorlds: number;
@@ -65,6 +71,7 @@ export interface BootstrapData {
   settings: LauncherSettings;
   instances: InstanceConfig[];
   account: LocalAccount | null;
+  accounts: LocalAccount[];
   appVersion: string;
   latestRelease: string;
 }
@@ -99,10 +106,7 @@ export interface InstalledMod {
 
 export interface UpdateInstanceInput {
   id: string;
-  patch: Partial<Pick<
-    InstanceConfig,
-    "name" | "minMemory" | "maxMemory" | "javaPath" | "extraJvmArgs"
-  >>;
+  patch: Partial<Pick<InstanceConfig, "name" | "minMemory" | "maxMemory" | "javaPath" | "extraJvmArgs">>;
 }
 
 export interface InstallProgress {
@@ -127,9 +131,12 @@ export interface ZentrixApi {
   launchInstance(id: string): Promise<void>;
   cancelInstance(id: string): Promise<void>;
   createLocalAccount(name: string): Promise<LocalAccount>;
-  renameLocalAccount(name: string): Promise<RenameLocalAccountResult>;
+  renameLocalAccount(accountId: string, name: string): Promise<RenameLocalAccountResult>;
+  switchAccount(id: string): Promise<LocalAccount>;
+  removeAccount(id: string): Promise<LocalAccount[]>;
   signOut(): Promise<void>;
-  installModLoader(instanceId: string, loader: ModLoaderType): Promise<InstanceConfig>;
+  installModLoader(instanceId: string, loader: ModLoaderType, version?: string): Promise<InstanceConfig>;
+  importModrinthModpack(): Promise<InstanceConfig | null>;
   searchMods(instanceId: string, query: string, sort?: ModSearchSort): Promise<ModrinthProject[]>;
   installMod(instanceId: string, projectId: string): Promise<InstalledMod[]>;
   removeMod(instanceId: string, projectId: string): Promise<InstalledMod[]>;

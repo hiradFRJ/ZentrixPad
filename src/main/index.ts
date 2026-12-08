@@ -7,8 +7,12 @@ import type {
   UpdateInstanceInput
 } from "../shared/types";
 import {
+  activateAccount,
   createLocalAccount,
-  getLocalAccount,
+  getAccounts,
+  getActiveAccount,
+  getActiveAccountForLaunch,
+  removeAccount,
   renameLocalAccount,
   signOut
 } from "./auth";
@@ -30,6 +34,7 @@ import {
   updateAllMods
 } from "./mods";
 import { installModLoader } from "./loaders";
+import { importModrinthModpack } from "./modpacks";
 import {
   getInstances,
   getSettings,
@@ -80,16 +85,18 @@ async function createWindow(): Promise<void> {
 
 function registerIpc(): void {
   ipcMain.handle("app:bootstrap", async () => {
-    const [settings, instances, account] = await Promise.all([
+    const [settings, instances, account, accounts] = await Promise.all([
       getSettings(),
       getInstances(),
-      getLocalAccount()
+      getActiveAccount(),
+      getAccounts()
     ]);
 
     return {
       settings,
       instances,
       account,
+      accounts,
       appVersion: app.getVersion(),
       latestRelease: "Loading…"
     };
@@ -112,9 +119,9 @@ function registerIpc(): void {
   });
 
   ipcMain.handle("instance:launch", async (_event, id: string) => {
-    const account = await getLocalAccount();
+    const account = await getActiveAccountForLaunch();
     if (!account) {
-      throw new Error("Create a Local Account before launching Minecraft.");
+      throw new Error("Add or select a Local Account before launching Minecraft.");
     }
     await launchInstance(
       id,
@@ -132,15 +139,26 @@ function registerIpc(): void {
     return createLocalAccount(name);
   });
 
-  ipcMain.handle("account:rename-local", async (_event, name: string) => {
-    return renameLocalAccount(name);
+  ipcMain.handle("account:rename-local", async (_event, accountId: string, name: string) => {
+    return renameLocalAccount(String(accountId), name);
   });
 
+  ipcMain.handle("account:switch", async (_event, id: string) => activateAccount(String(id)));
+  ipcMain.handle("account:remove", async (_event, id: string) => removeAccount(String(id)));
   ipcMain.handle("account:clear", async () => {
     await signOut();
   });
 
-  ipcMain.handle("mods:install-loader", async (_event, instanceId: string, loader: ModLoaderType) => installModLoader(instanceId, loader));
+  ipcMain.handle("mods:install-loader", async (_event, instanceId: string, loader: ModLoaderType, version?: string) => installModLoader(instanceId, loader, version));
+  ipcMain.handle("mods:import-modpack", async () => {
+    const result = await dialog.showOpenDialog({
+      title: "Import Modrinth modpack",
+      properties: ["openFile"],
+      filters: [{ name: "Modrinth modpack", extensions: ["mrpack"] }]
+    });
+    if (result.canceled || result.filePaths.length === 0) return null;
+    return importModrinthModpack(result.filePaths[0]);
+  });
   ipcMain.handle("mods:search", async (_event, instanceId: string, query: string, sort?: "relevance" | "downloads" | "newest" | "updated") => searchMods(instanceId, query, sort));
   ipcMain.handle("mods:install", async (_event, instanceId: string, projectId: string) => installMod(instanceId, projectId));
   ipcMain.handle("mods:remove", async (_event, instanceId: string, projectId: string) => removeMod(instanceId, projectId));
