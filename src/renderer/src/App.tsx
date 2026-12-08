@@ -311,36 +311,25 @@ const faTranslations: Record<string, string> = {
   "Saved accounts": "حساب‌های ذخیره‌شده",
   "Active account": "حساب فعال",
   "Active Local Account": "حساب محلی فعال",
-  "Active Microsoft Account": "حساب مایکروسافت فعال",
-  "Add Local Account": "افزودن حساب محلی",
-  "Add Microsoft Account": "افزودن حساب مایکروسافت",
-  "Microsoft Account": "حساب مایکروسافت",
-  "Official Microsoft profile": "پروفایل رسمی مایکروسافت",
-  "Offline profile · This device only": "پروفایل آفلاین · فقط روی این دستگاه",
+    "Add Local Account": "افزودن حساب محلی",
+        "Offline profile · This device only": "پروفایل آفلاین · فقط روی این دستگاه",
   "Remove account": "حذف حساب",
   "No active account": "هیچ حسابی انتخاب نشده است",
   "Select an account before launching Minecraft.": "برای اجرای ماینکرفت ابتدا یک حساب انتخاب کن.",
   "Open the Microsoft sign-in page and enter this code:": "صفحه ورود مایکروسافت را باز کن و این کد را وارد کن:",
-  "Open Microsoft sign-in page": "باز کردن صفحه ورود مایکروسافت",
-  "Import Modrinth modpack": "وارد کردن مودپک Modrinth",
+    "Import Modrinth modpack": "وارد کردن مودپک Modrinth",
   "Importing modpack…": "در حال وارد کردن مودپک…",
   "Modpack imported successfully.": "مودپک با موفقیت وارد شد.",
   "Could not import this modpack.": "وارد کردن این مودپک انجام نشد.",
-  "Create multiple local profiles or connect more than one Microsoft account.": "چند پروفایل محلی بساز یا چند حساب مایکروسافت را متصل کن.",
-  "Accounts are stored on this device. Microsoft refresh credentials are encrypted by the operating system.": "حساب‌ها روی همین دستگاه نگهداری می‌شوند. اطلاعات تمدید ورود مایکروسافت با کمک سیستم‌عامل رمزگذاری می‌شود.",
+  "Create and manage multiple offline player profiles on this device.": "چند پروفایل آفلاین را روی همین دستگاه بساز و مدیریت کن.",
+  "All Local Accounts are stored only on this device. No online sign-in or password is required.": "حساب‌ها روی همین دستگاه نگهداری می‌شوند. اطلاعات تمدید ورود مایکروسافت با کمک سیستم‌عامل رمزگذاری می‌شود.",
   "Choose Fabric, Quilt, Forge, or NeoForge to enable compatible mods.": "برای فعال‌کردن مودهای سازگار، یکی از Loaderهای Fabric، Quilt، Forge یا NeoForge را نصب کن.",
   "Remove this account from ZentrixPad?": "این حساب از ZentrixPad حذف شود؟",
-  "Sign in with Microsoft": "ورود با مایکروسافت",
-  "Use your Microsoft account to sign in securely.": "برای ورود امن از حساب مایکروسافت خود استفاده کن.",
-  "Active account changed.": "حساب فعال تغییر کرد.",
-  "Microsoft Account connected successfully.": "حساب مایکروسافت با موفقیت متصل شد.",
-  "Microsoft sign-in failed.": "ورود مایکروسافت انجام نشد.",
-  "Could not remove this account.": "حذف این حساب انجام نشد.",
+      "Active account changed.": "حساب فعال تغییر کرد.",
+      "Could not remove this account.": "حذف این حساب انجام نشد.",
   "Could not switch accounts.": "تغییر حساب انجام نشد.",
-  "MICROSOFT PROFILE": "پروفایل مایکروسافت",
-  "Local": "محلی",
-  "Microsoft": "مایکروسافت",
-  "Account": "حساب",
+    "Local": "محلی",
+    "Account": "حساب",
   "Account profile": "پروفایل حساب",
   "Minecraft Java profile": "پروفایل Minecraft Java",
   "No account selected": "هیچ حسابی انتخاب نشده است"
@@ -421,8 +410,6 @@ function App() {
   const [latestRelease, setLatestRelease] = useState("Loading…");
   const [account, setAccount] = useState<BootstrapData["account"]>(null);
   const [accounts, setAccounts] = useState<BootstrapData["accounts"]>([]);
-  const [microsoftLoginBusy, setMicrosoftLoginBusy] = useState(false);
-  const [microsoftLoginInfo, setMicrosoftLoginInfo] = useState<{ code: string; verificationUri: string } | null>(null);
   const [modpackBusy, setModpackBusy] = useState(false);
   const [localAccountName, setLocalAccountName] = useState("Player");
   const [localAccountBusy, setLocalAccountBusy] = useState(false);
@@ -726,7 +713,7 @@ function App() {
     setAccountRenameBusy(true);
     try {
       const previousAccountId = account.id;
-      const result = await window.zentrix.renameLocalAccount(accountNameDraft.trim());
+      const result = await window.zentrix.renameLocalAccount(previousAccountId, accountNameDraft.trim());
       setAccount(result.account);
       setAccounts((current) => [...current.filter((item) => item.id !== previousAccountId && item.id !== result.account.id), result.account]);
       setLocalAccountName(result.account.name);
@@ -776,25 +763,6 @@ function App() {
       notify("Active account changed.", "success");
     } catch (error) {
       notify(error instanceof Error ? error.message : "Could not switch accounts.", "error");
-    }
-  }
-
-  async function handleMicrosoftLogin() {
-    setMicrosoftLoginBusy(true);
-    try {
-      const flow = await window.zentrix.startMicrosoftLogin();
-      setMicrosoftLoginInfo({ code: flow.userCode, verificationUri: flow.verificationUri });
-      await window.zentrix.openExternal(flow.verificationUri);
-      const next = await window.zentrix.completeMicrosoftLogin(flow.sessionId);
-      setAccount(next);
-      setAccounts((current) => [...current.filter((item) => item.id !== next.id), next]);
-      setAccountNameDraft(next.name);
-      notify("Microsoft Account connected successfully.", "success");
-    } catch (error) {
-      notify(error instanceof Error ? error.message : "Microsoft sign-in failed.", "error");
-    } finally {
-      setMicrosoftLoginBusy(false);
-      setMicrosoftLoginInfo(null);
     }
   }
 
@@ -1365,12 +1333,12 @@ function App() {
                   </div>
 
                   <div className="settings-card account-settings">
-                    <div className="settings-card-heading"><div className="settings-card-icon green"><UserRound size={18} /></div><div><h3>Accounts</h3><p>Create multiple local profiles or connect more than one Microsoft account.</p></div></div>
+                    <div className="settings-card-heading"><div className="settings-card-icon green"><UserRound size={18} /></div><div><h3>Local Accounts</h3><p>Create and manage multiple offline player profiles on this device.</p></div></div>
                     {accounts.length > 0 && (
                       <div className="account-switcher">
                         <label className="field-label">Saved accounts</label>
                         <select className="number-input" value={account?.id ?? ""} onChange={(event) => void handleSwitchAccount(event.target.value)}>
-                          {accounts.map((saved) => <option key={saved.id} value={saved.id}>{saved.name} · {saved.type === "local" ? "Local" : "Microsoft"}</option>)}
+                          {accounts.map((saved) => <option key={saved.id} value={saved.id}>{saved.name} · Local</option>)}
                         </select>
                       </div>
                     )}
@@ -1379,11 +1347,10 @@ function App() {
                         <div className="account-avatar account-avatar-large">{account.name.slice(0, 1).toUpperCase()}</div>
                         <div className="local-account-active-main">
                           <div className="local-account-description">
-                            <strong>{account.type === "local" ? "Active Local Account" : "Active Microsoft Account"} <span className="account-mode-pill">{account.type === "local" ? "OFFLINE PROFILE" : "MICROSOFT PROFILE"}</span></strong>
-                            <span>{account.type === "local" ? "Offline profile · This device only" : "Official Microsoft profile"}</span>
+                            <strong>Active Local Account <span className="account-mode-pill">LOCAL PROFILE</span></strong>
+                            <span>Offline profile · This device only</span>
                           </div>
-                          {account.type === "local" ? (
-                            <>
+                          <>
                               <div className="account-id-row"><span><small>Offline player ID</small><code>{account.id.replace(/^(\w{8})(\w{4})(\w{4})(\w{4})(\w{12})$/, "$1-$2-$3-$4-$5")}</code></span><button className="text-button" onClick={() => void handleCopyAccountId()}><Copy size={13} /> Copy ID</button></div>
                               <div className="local-account-controls account-edit-controls">
                                 <input className="number-input" type="text" autoComplete="off" maxLength={16} value={accountNameDraft} onChange={(event) => setAccountNameDraft(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void handleRenameLocalAccount(); }} />
@@ -1392,18 +1359,13 @@ function App() {
                                 </button>
                                 <button className="secondary-button danger-outline" onClick={() => void handleSignOut()}>Remove account</button>
                               </div>
-                            </>
-                          ) : (
-                            <div className="local-account-controls account-edit-controls">
-                              <button className="secondary-button danger-outline" onClick={() => void handleSignOut()}>Remove account</button>
-                            </div>
-                          )}
+                          </>
                         </div>
                       </div>
                     ) : (
                       <div className="local-account-description"><strong>No active account</strong><span>Select or add an account before launching Minecraft.</span></div>
                     )}
-                    <div className="account-add-grid">
+                    <div className="account-add-grid local-only">
                       <div className="local-account-form">
                         <div className="local-account-description"><strong>Add Local Account</strong><span>Use 3–16 letters, numbers, or underscores.</span></div>
                         <div className="local-account-controls">
@@ -1414,19 +1376,6 @@ function App() {
                         </div>
                         <div className="account-name-footer"><span>{localAccountName.trim().length}/16</span><span>{localAccountNameValid && localAccountName.trim().length > 0 ? "Player name is valid." : "Use 3–16 English letters, numbers or underscores."}</span></div>
                         {localAccountName.length > 0 && !localAccountNameValid && <p className="account-validation">Player names must be 3–16 letters, numbers, or underscores.</p>}
-                      </div>
-                      <div className="microsoft-account-panel">
-                        <div className="local-account-description"><strong>Add Microsoft Account</strong><span>Use your Microsoft account to sign in securely.</span></div>
-                        <button className="secondary-button microsoft-login-button" disabled={microsoftLoginBusy} onClick={() => void handleMicrosoftLogin()}>
-                          {microsoftLoginBusy ? <Loader2 size={15} className="spin" /> : <UserRound size={15} />} Sign in with Microsoft
-                        </button>
-                        {microsoftLoginInfo && (
-                          <div className="microsoft-device-code">
-                            <small>Open the Microsoft sign-in page and enter this code:</small>
-                            <strong>{microsoftLoginInfo.code}</strong>
-                            <button className="text-button" onClick={() => void window.zentrix.openExternal(microsoftLoginInfo.verificationUri)}>Open Microsoft sign-in page <ExternalLink size={12} /></button>
-                          </div>
-                        )}
                       </div>
                     </div>
                     <div className="field-hint local-account-note">Accounts are stored on this device. Microsoft refresh credentials are encrypted by the operating system.</div>
