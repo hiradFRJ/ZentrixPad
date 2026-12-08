@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 :root{
- --bg:#11190f;--bg-elevated:#1b2818;--sidebar:#263820;--panel:#202e1e;--panel-2:#2b3c27;--panel-hover:#354b30;
+ --mc-pixel:'Press Start 2P',monospace;--bg:#11190f;--bg-elevated:#1b2818;--sidebar:#263820;--panel:#202e1e;--panel-2:#2b3c27;--panel-hover:#354b30;
  --line:rgba(204,224,182,.16);--line-strong:rgba(204,224,182,.27);--text:#f0f5e3;--text-soft:#c6d4b8;--muted:#94a589;
  --accent:#8fc34e;--accent-strong:#b7eb78;--accent-soft:rgba(143,195,78,.15);--green:#91d45a;--red:#e46d63;--blue:#65c7d4;
  --shadow:0 6px 0 rgba(5,10,5,.65),0 18px 42px rgba(0,0,0,.28);--radius:3px;background:var(--bg)
