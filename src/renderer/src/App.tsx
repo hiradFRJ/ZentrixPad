@@ -316,8 +316,7 @@ const faTranslations: Record<string, string> = {
   "Remove account": "حذف حساب",
   "No active account": "هیچ حسابی انتخاب نشده است",
   "Select an account before launching Minecraft.": "برای اجرای ماینکرفت ابتدا یک حساب انتخاب کن.",
-  "Open the Microsoft sign-in page and enter this code:": "صفحه ورود مایکروسافت را باز کن و این کد را وارد کن:",
-    "Import Modrinth modpack": "وارد کردن مودپک Modrinth",
+      "Import Modrinth modpack": "وارد کردن مودپک Modrinth",
   "Importing modpack…": "در حال وارد کردن مودپک…",
   "Modpack imported successfully.": "مودپک با موفقیت وارد شد.",
   "Could not import this modpack.": "وارد کردن این مودپک انجام نشد.",
@@ -1378,7 +1377,7 @@ function App() {
                         {localAccountName.length > 0 && !localAccountNameValid && <p className="account-validation">Player names must be 3–16 letters, numbers, or underscores.</p>}
                       </div>
                     </div>
-                    <div className="field-hint local-account-note">Accounts are stored on this device. Microsoft refresh credentials are encrypted by the operating system.</div>
+                    <div className="field-hint local-account-note">All Local Accounts are stored only on this device. No online sign-in or password is required.</div>
                     {account?.type === "local" && <div className="account-identity-warning"><ShieldCheck size={15} /><span>When you rename a Local Account, ZentrixPad copies player data (inventory, statistics and advancements) to the new ID and keeps the original files as a backup.</span></div>}
                   </div>
 
@@ -1387,7 +1386,7 @@ function App() {
               </section>
             )}
 
-            <footer className="app-footer"><span>ZENTRIXPAD <b>{bootstrap?.appVersion ?? "1.1.0"}</b></span><span>Independent community project · Not affiliated with Mojang or Microsoft</span><button onClick={() => void window.zentrix.openExternal("https://github.com/hiradFRJ/ZentrixPad")}>Help & feedback <ExternalLink size={12} /></button></footer>
+            <footer className="app-footer"><span>ZENTRIXPAD <b>{bootstrap?.appVersion ?? "1.2.0"}</b></span><span>Independent community project · Not affiliated with Mojang or Microsoft</span><button onClick={() => void window.zentrix.openExternal("https://github.com/hiradFRJ/ZentrixPad")}>Help & feedback <ExternalLink size={12} /></button></footer>
           </div>
         </main>
       </div>
