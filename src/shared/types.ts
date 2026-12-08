@@ -1,6 +1,6 @@
 export type ThemeMode = "dark" | "light";
 export type AppLanguage = "en" | "fa";
-export type ModLoaderType = "fabric" | "quilt";
+export type ModLoaderType = "fabric" | "quilt" | "forge" | "neoforge";
 export type ModSearchSort = "relevance" | "downloads" | "newest" | "updated";
 export type MinecraftVersionType = "release" | "snapshot" | "old_beta" | "old_alpha";
 
@@ -12,10 +12,7 @@ export interface MinecraftVersionInfo {
 }
 
 export interface VersionCatalog {
-  latest: {
-    release: string;
-    snapshot: string;
-  };
+  latest: { release: string; snapshot: string };
   versions: MinecraftVersionInfo[];
 }
 
@@ -54,6 +51,31 @@ export interface LocalAccount {
   createdAt: string;
 }
 
+export interface MicrosoftAccount {
+  id: string;
+  name: string;
+  type: "microsoft";
+  createdAt: string;
+}
+
+export type GameAccount = LocalAccount | MicrosoftAccount;
+
+export interface LaunchAccount {
+  id: string;
+  name: string;
+  type: "local" | "microsoft";
+  accessToken?: string;
+}
+
+export interface MicrosoftLoginStart {
+  sessionId: string;
+  userCode: string;
+  verificationUri: string;
+  message: string;
+  expiresIn: number;
+  interval: number;
+}
+
 export interface RenameLocalAccountResult {
   account: LocalAccount;
   scannedWorlds: number;
@@ -64,7 +86,8 @@ export interface RenameLocalAccountResult {
 export interface BootstrapData {
   settings: LauncherSettings;
   instances: InstanceConfig[];
-  account: LocalAccount | null;
+  account: GameAccount | null;
+  accounts: GameAccount[];
   appVersion: string;
   latestRelease: string;
 }
@@ -99,10 +122,7 @@ export interface InstalledMod {
 
 export interface UpdateInstanceInput {
   id: string;
-  patch: Partial<Pick<
-    InstanceConfig,
-    "name" | "minMemory" | "maxMemory" | "javaPath" | "extraJvmArgs"
-  >>;
+  patch: Partial<Pick<InstanceConfig, "name" | "minMemory" | "maxMemory" | "javaPath" | "extraJvmArgs">>;
 }
 
 export interface InstallProgress {
@@ -126,10 +146,15 @@ export interface ZentrixApi {
   deleteInstance(id: string): Promise<void>;
   launchInstance(id: string): Promise<void>;
   cancelInstance(id: string): Promise<void>;
-  createLocalAccount(name: string): Promise<LocalAccount>;
+  createLocalAccount(name: string): Promise<GameAccount>;
   renameLocalAccount(name: string): Promise<RenameLocalAccountResult>;
+  switchAccount(id: string): Promise<GameAccount | null>;
+  removeAccount(id: string): Promise<GameAccount[]>;
+  startMicrosoftLogin(): Promise<MicrosoftLoginStart>;
+  completeMicrosoftLogin(sessionId: string): Promise<GameAccount>;
   signOut(): Promise<void>;
   installModLoader(instanceId: string, loader: ModLoaderType): Promise<InstanceConfig>;
+  importModrinthModpack(): Promise<InstanceConfig | null>;
   searchMods(instanceId: string, query: string, sort?: ModSearchSort): Promise<ModrinthProject[]>;
   installMod(instanceId: string, projectId: string): Promise<InstalledMod[]>;
   removeMod(instanceId: string, projectId: string): Promise<InstalledMod[]>;

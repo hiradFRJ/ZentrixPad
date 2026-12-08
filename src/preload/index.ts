@@ -11,6 +11,8 @@ import type {
   InstanceConfig,
   LauncherSettings,
   LocalAccount,
+  MicrosoftLoginStart,
+  GameAccount,
   UpdateInstanceInput,
   VersionCatalog,
   ZentrixApi
@@ -34,8 +36,18 @@ const api: ZentrixApi = {
     ipcRenderer.invoke("account:create-local", name) as Promise<LocalAccount>,
   renameLocalAccount: (name: string) =>
     ipcRenderer.invoke("account:rename-local", name) as Promise<import("../shared/types").RenameLocalAccountResult>,
-  installModLoader: (instanceId: string, loader: ModLoaderType) =>
-    ipcRenderer.invoke("mods:install-loader", instanceId, loader) as Promise<InstanceConfig>,
+  switchAccount: (id: string) =>
+    ipcRenderer.invoke("account:switch", id) as Promise<GameAccount | null>,
+  removeAccount: (id: string) =>
+    ipcRenderer.invoke("account:remove", id) as Promise<GameAccount[]>,
+  startMicrosoftLogin: () =>
+    ipcRenderer.invoke("account:start-microsoft-login") as Promise<MicrosoftLoginStart>,
+  completeMicrosoftLogin: (sessionId: string) =>
+    ipcRenderer.invoke("account:complete-microsoft-login", sessionId) as Promise<GameAccount>,
+  installModLoader: (instanceId: string, loader: ModLoaderType, version?: string) =>
+    ipcRenderer.invoke("mods:install-loader", instanceId, loader, version) as Promise<InstanceConfig>,
+  importModrinthModpack: () =>
+    ipcRenderer.invoke("mods:import-modpack") as Promise<InstanceConfig | null>,
   searchMods: (instanceId: string, query: string, sort: ModSearchSort = "relevance") =>
     ipcRenderer.invoke("mods:search", instanceId, query, sort) as Promise<ModrinthProject[]>,
   installMod: (instanceId: string, projectId: string) =>

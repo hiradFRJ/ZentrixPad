@@ -1,10 +1,13 @@
-import { MinecraftFolder } from "@xmcl/core";
-import { installTask, type MinecraftVersion } from "@xmcl/installer";
+import { MinecraftFolder, Version } from "@xmcl/core";
+import {
+  installTask, installForge, installNeoForged, installDependencies, getForgeVersionList,
+  type MinecraftVersion
+} from "@xmcl/installer";
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { InstanceConfig, ModLoaderType } from "../shared/types";
-import { getPaths, getInstances, saveInstances, writeJson } from "./store";
+import { getPaths, getInstances, getSettings, saveInstances, writeJson } from "./store";
 
 interface LoaderVersionEntry {
   loader?: { version?: string; stable?: boolean };
@@ -25,7 +28,7 @@ async function requestJson<T>(url: string, stage: string): Promise<T> {
   const response = await fetch(url, {
     signal: AbortSignal.timeout(25000),
     headers: {
-      "User-Agent": "ZentrixPad/1.1.5 (github.com/hiradFRJ/ZentrixPad)",
+      "User-Agent": "ZentrixPad/1.2.0 (github.com/hiradFRJ/ZentrixPad)",
       "Accept": "application/json"
     }
   });
@@ -115,45 +118,119 @@ async function ensureBaseMinecraft(instance: InstanceConfig): Promise<void> {
   await saveInstances(refreshed.map((item) => item.id === current.id ? { ...item, installed: true } : item));
 }
 
-export async function installModLoader(instanceId: string, loader: ModLoaderType): Promise<InstanceConfig> {
-  if (loader !== "fabric" && loader !== "quilt") throw new Error("This mod loader is not supported yet.");
+async function latestNeoForgeVersion(minecraftVersion: string): Promise<string> {
+  const parts = minecraftVersion.split(".").map(Number);
+  const prefix = parts[0] === 1 ? `${parts[1]}.${parts[2]}` : `${parts[0]}.${parts[1]}`;
+  if (minecraftVersion === "1.20.1") {
+    throw new Error("NeoForge does not publish a supported modern release line for Minecraft 1.20.1. Choose Forge for this version.");
+  }
+  const response = await fetch("https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml", {
+    signal: AbortSignal.timeout(25000),
+    headers: { "User-Agent": "ZentrixPad/1.2.0", "Accept": "application/xml,text/xml" }
+  });
+  if (!response.ok) throw new Error(`NeoForge version lookup failed (HTTP ${response.status}).`);
+  const xml = await response.text();
+  const versions = [...xml.matchAll(/<version>([^<]+)<\/version>/g)]
+    .map((match) => match[1])
+    .filter((version) => version.startsWith(`${prefix}.`))
+    .sort((a, b) => {
+      const left = a.split(/[.+-]/).map((part) => /^\d+$/.test(part) ? Number(part) : part);
+      const right = b.split(/[.+-]/).map((part) => /^\d+$/.test(part) ? Number(part) : part);
+      for (let i = 0; i < Math.max(left.length, right.length); i += 1) {
+        const x = left[i] ?? 0, y = right[i] ?? 0;
+        if (x === y) continue;
+        if (typeof x === "number" && typeof y === "number") return y - x;
+        return String(y).localeCompare(String(x), undefined, { numeric: true });
+      }
+      return 0;
+    });
+  if (!versions[0]) throw new Error(`No NeoForge release was found for Minecraft ${minecraftVersion}.`);
+  return versions[0];
+}
+
+export async function installModLoader(
+  instanceId: string,
+  loader: ModLoaderType,
+  requestedVersion?: string
+): Promise<InstanceConfig> {
+  if (!["fabric", "quilt", "forge", "neoforge"].includes(loader)) {
+    throw new Error("This mod loader is not supported.");
+  }
+  if (requestedVersion && !/^[A-Za-z0-9._+~-]{1,100}$/.test(requestedVersion)) {
+    throw new Error("The requested mod loader version is invalid.");
+  }
+
   const instances = await getInstances();
   const instance = instances.find((item) => item.id === instanceId);
   if (!instance) throw new Error("Instance not found.");
   if (instance.modLoader && instance.modLoader !== "vanilla" && instance.modLoader !== loader) {
     throw new Error("This instance already uses a different mod loader. Create another instance to use a different loader.");
   }
-  if (instance.modLoader === loader && instance.runtimeVersionId) return instance;
+  if (instance.modLoader === loader && instance.runtimeVersionId &&
+      (!requestedVersion || instance.loaderVersion === requestedVersion)) return instance;
 
   await ensureBaseMinecraft(instance);
-  const metadataRoot = loader === "fabric" ? "https://meta.fabricmc.net/v2" : "https://meta.quiltmc.org/v3";
-  const versions = await requestJson<LoaderVersionEntry[]>(
-    `${metadataRoot}/versions/loader/${encodeURIComponent(instance.version)}`,
-    `${loader === "fabric" ? "Fabric" : "Quilt"} compatible-loader lookup for Minecraft ${instance.version}`
-  );
-  if (!Array.isArray(versions)) {
-    throw new Error(`${loader === "fabric" ? "Fabric" : "Quilt"} returned an invalid compatible-loader list.`);
+  const minecraft = MinecraftFolder.from(getPaths().runtime);
+  let runtimeVersionId = "";
+  let loaderVersion = requestedVersion || "";
+
+  if (loader === "forge") {
+    if (!loaderVersion) {
+      const page = await getForgeVersionList({ minecraft: instance.version });
+      const first = page.versions?.[0];
+      if (!first?.version) throw new Error(`No Forge release was found for Minecraft ${instance.version}.`);
+      loaderVersion = first.version;
+      runtimeVersionId = await installForge(first, minecraft, {
+        java: instance.javaPath || (await getSettings()).javaPath || "java"
+      });
+      await installDependencies(await Version.parse(minecraft, runtimeVersionId));
+    } else {
+      runtimeVersionId = await installForge(
+        { version: loaderVersion, mcversion: instance.version },
+        minecraft,
+        { java: instance.javaPath || (await getSettings()).javaPath || "java" }
+      );
+      await installDependencies(await Version.parse(minecraft, runtimeVersionId));
+    }
+  } else if (loader === "neoforge") {
+    if (!loaderVersion) loaderVersion = await latestNeoForgeVersion(instance.version);
+    runtimeVersionId = await installNeoForged("neoforge", loaderVersion, minecraft, {
+      java: instance.javaPath || (await getSettings()).javaPath || "java"
+    });
+    await installDependencies(await Version.parse(minecraft, runtimeVersionId));
+  } else {
+    const metadataRoot = loader === "fabric" ? "https://meta.fabricmc.net/v2" : "https://meta.quiltmc.org/v3";
+    const versions = await requestJson<LoaderVersionEntry[]>(
+      `${metadataRoot}/versions/loader/${encodeURIComponent(instance.version)}`,
+      `${loader === "fabric" ? "Fabric" : "Quilt"} compatible-loader lookup for Minecraft ${instance.version}`
+    );
+    if (!Array.isArray(versions)) {
+      throw new Error(`${loader === "fabric" ? "Fabric" : "Quilt"} returned an invalid compatible-loader list.`);
+    }
+    const selected = requestedVersion
+      ? versions.find((entry) => entry.loader?.version === requestedVersion)
+      : versions.find((entry) => entry.loader?.stable) ?? versions[0];
+    loaderVersion = selected?.loader?.version || "";
+    if (!loaderVersion) throw new Error(`No compatible ${loader} loader was found for Minecraft ${instance.version}.`);
+    const profile = await requestJson<LoaderProfile>(
+      `${metadataRoot}/versions/loader/${encodeURIComponent(instance.version)}/${encodeURIComponent(loaderVersion)}/profile/json`,
+      `${loader === "fabric" ? "Fabric" : "Quilt"} installation-profile lookup for Minecraft ${instance.version} (loader ${loaderVersion})`
+    );
+    if (!/^[A-Za-z0-9._+-]{1,160}$/.test(profile.id) ||
+        profile.inheritsFrom !== instance.version || !Array.isArray(profile.libraries)) {
+      throw new Error("The mod loader returned an invalid installation profile.");
+    }
+    for (const library of profile.libraries) await downloadLibrary(library);
+    const versionDirectory = join(getPaths().runtime, "versions", profile.id);
+    await mkdir(versionDirectory, { recursive: true });
+    await writeJson(join(versionDirectory, `${profile.id}.json`), profile);
+    runtimeVersionId = profile.id;
   }
-  const selected = versions.find((entry) => entry.loader?.stable) ?? versions[0];
-  const loaderVersion = selected?.loader?.version;
-  if (!loaderVersion) throw new Error(`No compatible ${loader} loader was found for Minecraft ${instance.version}.`);
 
-  const profile = await requestJson<LoaderProfile>(
-    `${metadataRoot}/versions/loader/${encodeURIComponent(instance.version)}/${encodeURIComponent(loaderVersion)}/profile/json`,
-    `${loader === "fabric" ? "Fabric" : "Quilt"} installation-profile lookup for Minecraft ${instance.version} (loader ${loaderVersion})`
-  );
-  if (!/^[A-Za-z0-9._+\-]{1,160}$/.test(profile.id) || profile.inheritsFrom !== instance.version || !Array.isArray(profile.libraries)) {
-    throw new Error("The mod loader returned an invalid installation profile.");
-  }
-
-  for (const library of profile.libraries) await downloadLibrary(library);
-  const versionDirectory = join(getPaths().runtime, "versions", profile.id);
-  await mkdir(versionDirectory, { recursive: true });
-  await writeJson(join(versionDirectory, `${profile.id}.json`), profile);
-
+  if (!runtimeVersionId) throw new Error(`${loader} installer did not return a Minecraft runtime version.`);
   const refreshed = await getInstances();
   const updated = refreshed.map((item) => item.id === instanceId ? {
-    ...item, installed: true, modLoader: loader, loaderVersion, runtimeVersionId: profile.id
+    ...item, installed: true, modLoader: loader, loaderVersion, runtimeVersionId
   } : item);
   await saveInstances(updated);
   return updated.find((item) => item.id === instanceId)!;
