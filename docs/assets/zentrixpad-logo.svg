@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
-<title id="title">ZentrixPad</title><desc id="desc">A luminous geometric Z inside a rounded square.</desc>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2450"/><stop offset="1" stop-color="#090d1d"/></linearGradient><linearGradient id="z" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c2ff"/><stop offset=".48" stop-color="#a98cff"/><stop offset="1" stop-color="#68e4ff"/></linearGradient><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<rect x="4" y="4" width="152" height="152" rx="38" fill="url(#bg)" stroke="#bca9ff" stroke-opacity=".18" stroke-width="2"/><path d="M37 37h89v18L72 105h54v18H34v-18l54-50H37z" fill="url(#z)" filter="url(#glow)"/><path d="M121 22l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#fff" opacity=".96"/><circle cx="34" cy="126" r="3" fill="#76e1ff"/><circle cx="130" cy="129" r="2" fill="#c6a9ff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">ZentrixPad logo</title>
+  <rect width="108" height="108" rx="12" fill="#13251a"/>
+  <path fill="#79b944" d="M18 27 54 9 90 27 54 46Z"/>
+  <path fill="#5e9c36" d="M18 27 54 46v45L18 72Z"/>
+  <path fill="#477a2b" d="M54 46 90 27v45L54 91Z"/>
+  <path fill="#a0d45b" d="m18 27 7-4 8 4 7-7 9 6 9-5 9 6 9-5 14 5-36 19Z"/>
+  <path fill="#765237" d="M18 37 54 56v9L18 46Z"/>
+  <path fill="#63442f" d="M54 56 90 37v9L54 65Z"/>
+  <path fill="#f4f7e9" d="M35 55h37v7H48v5h18v7H42v7h-7v-7h24v-5H35Z"/>
+  <path fill="#b9e77b" d="m25 31 7 4v4l-7-4Z"/>
+  <path fill="#3b6828" d="m72 74 10-5v5l-10 5Z"/>
+</svg>
