@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" role="img" aria-labelledby="title desc">
+  <title id="title">ZentrixPad Android</title>
+  <desc id="desc">A stylized Android phone showing the ZentrixPad launcher and separate Microsoft and Local Account choices.</desc>
+  <defs>
+    <linearGradient id="halo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a98cff" stop-opacity=".5"/><stop offset="1" stop-color="#76e1ff" stop-opacity=".1"/></linearGradient>
+    <linearGradient id="device" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#405078"/><stop offset="1" stop-color="#171f39"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#17223d"/><stop offset="1" stop-color="#0b1224"/></linearGradient>
+    <filter id="shadow" x="-40%" y="-30%" width="180%" height="180%"><feGaussianBlur stdDeviation="15"/></filter>
+  </defs>
+  <ellipse cx="208" cy="177" rx="155" ry="138" fill="url(#halo)" filter="url(#shadow)"/>
+  <ellipse cx="208" cy="316" rx="105" ry="11" fill="#050914" opacity=".55"/>
+  <g transform="rotate(-5 210 166)">
+    <rect x="114" y="12" width="192" height="310" rx="30" fill="url(#device)" stroke="#8995bd" stroke-opacity=".6" stroke-width="2"/>
+    <rect x="123" y="22" width="174" height="290" rx="23" fill="url(#screen)" stroke="#080d1a" stroke-width="2"/>
+    <rect x="178" y="28" width="64" height="6" rx="3" fill="#3f4b6a"/>
+    <g transform="translate(181 55) scale(.54)">
+      <rect width="108" height="108" rx="12" fill="#13251a"/>
+      <path fill="#79b944" d="M18 27 54 9 90 27 54 46Z"/>
+      <path fill="#5e9c36" d="M18 27 54 46v45L18 72Z"/>
+      <path fill="#477a2b" d="M54 46 90 27v45L54 91Z"/>
+      <path fill="#a0d45b" d="m18 27 7-4 8 4 7-7 9 6 9-5 9 6 9-5 14 5-36 19Z"/>
+      <path fill="#765237" d="M18 37 54 56v9L18 46Z"/>
+      <path fill="#63442f" d="M54 56 90 37v9L54 65Z"/>
+      <path fill="#f4f7e9" d="M35 55h37v7H48v5h18v7H42v7h-7v-7h24v-5H35Z"/>
+    </g>
+    <text x="210" y="132" text-anchor="middle" fill="#f4f6ff" font-family="DM Sans,Segoe UI,sans-serif" font-size="12" font-weight="800" letter-spacing="1.6">ZENTRIXPAD</text>
+    <text x="210" y="148" text-anchor="middle" fill="#9ca9ca" font-family="DM Sans,Segoe UI,sans-serif" font-size="8" letter-spacing="1.4">ANDROID EDITION</text>
+    <rect x="143" y="165" width="134" height="46" rx="11" fill="#262b4b" stroke="#9278d7" stroke-opacity=".7"/>
+    <circle cx="160" cy="188" r="8" fill="#a98cff" fill-opacity=".2" stroke="#c3aaff"/>
+    <path d="M157 188h6m-3-3v6" stroke="#e8e0ff" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="174" y="185" fill="#f2edff" font-family="DM Sans,Segoe UI,sans-serif" font-size="8" font-weight="700">MICROSOFT</text>
+    <text x="174" y="197" fill="#aeb8d3" font-family="DM Sans,Segoe UI,sans-serif" font-size="7">Sign in with Microsoft</text>
+    <rect x="143" y="220" width="134" height="46" rx="11" fill="#172a27" stroke="#69b98f" stroke-opacity=".75"/>
+    <circle cx="160" cy="243" r="8" fill="#76e3b2" fill-opacity=".16" stroke="#76e3b2"/>
+    <path d="M157 243h6m-3-3v6" stroke="#c9ffe3" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="174" y="240" fill="#eafff3" font-family="DM Sans,Segoe UI,sans-serif" font-size="8" font-weight="700">LOCAL ACCOUNT</text>
+    <text x="174" y="252" fill="#a8c9b8" font-family="DM Sans,Segoe UI,sans-serif" font-size="7">Offline profile, no Microsoft login</text>
+    <rect x="167" y="282" width="86" height="4" rx="2" fill="#596582"/>
+  </g>
+  <g shape-rendering="crispEdges">
+    <g transform="translate(41 70) rotate(-12)">
+      <path fill="#79b944" d="M0 10 18 0 36 10 18 20Z"/><path fill="#5e9c36" d="M0 10 18 20v22L0 32Z"/><path fill="#477a2b" d="M18 20 36 10v22L18 42Z"/><path fill="#765237" d="M0 29 18 39v3L0 32Z"/>
+    </g>
+    <g transform="translate(331 224) rotate(13)">
+      <path fill="#76e1ff" d="m0 12 13-12 13 12-13 12Z"/><path fill="#43aebf" d="m0 12 13 12v15L0 27Z"/><path fill="#267f9a" d="m13 24 13-12v15L13 39Z"/>
+    </g>
+  </g>
+</svg>
