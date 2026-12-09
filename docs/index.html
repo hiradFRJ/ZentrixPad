@@ -6,7 +6,7 @@
 <meta name="description" content="ZentrixPad 1.2.0 is a modern Minecraft Java launcher with isolated instances, Fabric, Quilt, Forge and NeoForge support, Local Accounts and Modrinth modpack imports.">
 <meta property="og:type" content="website"><meta property="og:title" content="ZentrixPad — Your worlds, in orbit"><meta property="og:description" content="One calm home for every Minecraft Java adventure.">
 <meta property="og:image" content="https://hiradfrj.github.io/ZentrixPad/assets/portal-illustration.svg">
-<link rel="canonical" href="https://hiradfrj.github.io/ZentrixPad/"><link rel="icon" href="assets/minecraft/grass-block.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hiradfrj.github.io/ZentrixPad/"><link rel="icon" href="assets/zentrixpad-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://neurix-ai.ir" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -30,13 +30,27 @@ footer{border-top:1px solid var(--line);padding:27px 0 38px;color:var(--faint);f
 html[dir=rtl] body{font-family:var(--font-fa)}html[dir=rtl] h1,html[dir=rtl] .section-title{letter-spacing:0;line-height:1.3}html[dir=rtl] .metric{border-right:0;border-left:1px solid var(--line)}html[dir=rtl] .metric:last-child{border:0}html[dir=rtl] .float-a{right:auto;left:-2%}html[dir=rtl] .float-b{left:auto;right:-3%}html[dir=rtl] .feature:after{right:auto;left:-60px}
 html[data-theme=light]{color-scheme:light;--bg:#f4f6fc;--panel:#fff;--panel2:#f6f7fc;--text:#19233b;--muted:#5e6b86;--faint:#77839d;--line:rgba(45,59,96,.14);--shadow:0 24px 70px rgba(35,47,83,.12)}html[data-theme=light] body:before{opacity:.55}html[data-theme=light] .topbar{background:rgba(245,247,252,.82)}html[data-theme=light] .feature,html[data-theme=light] .step{background:rgba(255,255,255,.86)}html[data-theme=light] .showcase,html[data-theme=light] .download-shell{background:linear-gradient(135deg,#fff,#f1f3fc)}html[data-theme=light] .docs-banner{background:linear-gradient(110deg,#fff,#eff7ff)}html[data-theme=light] .checklist li{color:#34415d}html[data-theme=light] .release{background:#fff}html[data-theme=light] .float-card{background:rgba(255,255,255,.92);color:#293652}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@media(max-width:900px){.hero{grid-template-columns:1fr;gap:5px;padding-top:68px}.hero-visual{min-height:390px}.features{grid-template-columns:repeat(2,1fr)}.showcase{grid-template-columns:1fr;gap:15px}.faq{grid-template-columns:1fr;gap:20px}.ticker-inner{grid-template-columns:repeat(2,1fr)}.metric:nth-child(2){border:0}}@media(max-width:600px){.wrap{width:calc(100% - 30px)}.nav{height:68px}.navlinks{display:none}.brand{font-size:16px}.brand img{width:36px;height:36px}.tool{padding:0 10px}.nav-cta .nav-cta-text{display:none}.hero{padding:48px 0 45px;min-height:0}h1{font-size:47px;letter-spacing:-2.5px}.lead{font-size:14px}.hero-visual{min-height:290px}.hero-visual:before{width:270px;height:270px}.float-card{font-size:9px;padding:9px 10px}.float-a{right:0}.float-b{left:0}.ticker-inner{gap:4px;padding:15px 0}.metric{padding:6px;border:0!important}.metric strong{font-size:11px}.metric small{font-size:9px}.section{padding:65px 0}.section-top{display:block}.section-note{margin-top:12px}.features,.steps{grid-template-columns:1fr}.feature{min-height:0}.showcase{padding:20px}.showcase-visual{min-height:210px}.docs-banner{align-items:flex-start;flex-direction:column;padding:23px}.download-shell{padding:18px}.download-head{align-items:flex-start;flex-direction:column}.release{align-items:stretch;flex-direction:column}.release-btn{width:100%}.faq{gap:14px}.footer-inner{align-items:flex-start;flex-direction:column}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.android-downloads{padding-top:0}
+.android-download-shell{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:30px;align-items:center;padding:30px;border:1px solid rgba(118,225,255,.2);border-radius:26px;background:radial-gradient(ellipse at 12% 22%,rgba(118,225,255,.10),transparent 22rem),linear-gradient(135deg,rgba(22,29,54,.96),rgba(12,18,34,.94));box-shadow:var(--shadow);overflow:hidden}
+.android-art{position:relative;min-height:300px;display:grid;place-items:center;border:1px solid var(--line);border-radius:21px;background:radial-gradient(ellipse at 50% 45%,rgba(169,140,255,.13),transparent 65%),rgba(255,255,255,.018)}
+.android-art img{display:block;width:min(100%,360px);height:auto;filter:drop-shadow(0 22px 40px rgba(0,0,0,.32))}
+.android-copy{min-width:0}
+.android-copy .download-head{align-items:flex-start;margin-bottom:19px}
+.android-copy .section-title{font-size:clamp(27px,3.2vw,38px)}
+.android-copy .section-note{margin-top:9px}
+.android-copy .release{background:rgba(255,255,255,.035)}
+.android-copy .download-foot{margin-top:14px}
+@media(max-width:850px){.android-download-shell{grid-template-columns:1fr}.android-art{min-height:235px}.android-art img{width:min(100%,300px)}}
+@media(max-width:650px){.android-download-shell{padding:17px;gap:18px}.android-art{min-height:210px}.android-copy .download-head{flex-direction:column;gap:12px}}
+
 </style>
 <link rel="stylesheet" href="assets/minecraft-theme.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap nav">
-<a class="brand" href="#" aria-label="ZentrixPad home"><img src="assets/minecraft/grass-block.svg" alt=""><span>Zentrix<span>Pad</span></span></a>
-<nav class="navlinks" aria-label="Main navigation"><a href="#features" data-en="Features" data-fa="قابلیت‌ها">Features</a><a href="#how" data-en="How it works" data-fa="روش کار">How it works</a><a href="guide/" data-en="Documentation" data-fa="مستندات">Documentation</a><a href="#downloads" data-en="Downloads" data-fa="دانلودها">Downloads</a></nav>
+<a class="brand" href="#" aria-label="ZentrixPad home"><img src="assets/zentrixpad-logo.svg" alt=""><span>Zentrix<span>Pad</span></span></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="#features" data-en="Features" data-fa="قابلیت‌ها">Features</a><a href="#how" data-en="How it works" data-fa="روش کار">How it works</a><a href="guide/" data-en="Documentation" data-fa="مستندات">Documentation</a><a href="#downloads" data-en="Downloads" data-fa="دانلودها">Downloads</a><a href="#android-downloads" data-en="Android" data-fa="اندروید">Android</a></nav>
 <div class="navtools"><button class="tool" id="lang" type="button" aria-label="Switch language"><i class="fa-solid fa-language"></i><span>فارسی</span></button><button class="tool" id="theme" type="button" aria-label="Switch theme"><i class="fa-solid fa-sun"></i></button><a class="nav-cta" href="#downloads"><i class="fa-brands fa-windows"></i><span class="nav-cta-text" data-en="Get ZentrixPad" data-fa="دریافت ZentrixPad">Get ZentrixPad</span></a></div>
 </div></header>
 <main>
@@ -70,6 +84,26 @@ html[data-theme=light]{color-scheme:light;--bg:#f4f6fc;--panel:#fff;--panel2:#f6
 <div class="steps"><article class="step"><div class="step-num">01</div><h3 data-en="Install ZentrixPad" data-fa="نصب ZentrixPad">Install ZentrixPad</h3><p data-en="Download the latest Windows artifact, extract the ZIP and run the setup application." data-fa="جدیدترین Artifact ویندوز را دانلود کن، ZIP را استخراج کن و فایل نصب را اجرا کن.">Download the latest Windows artifact, extract the ZIP and run the setup application.</p></article><article class="step"><div class="step-num">02</div><h3 data-en="Create your profile" data-fa="ساخت پروفایل">Create your profile</h3><p data-en="Create multiple Local Accounts for different offline player names. No Microsoft sign-in is used." data-fa="برای نام‌های مختلف بازیکن چند Local Account بساز. ورود Microsoft استفاده نمی‌شود.">Create multiple Local Accounts for different offline player names. No Microsoft sign-in is used.</p></article><article class="step"><div class="step-num">03</div><h3 data-en="Build your instance" data-fa="ساخت نسخه بازی">Build your instance</h3><p data-en="Create an instance, choose one of four loaders, browse compatible mods or import a Modrinth .mrpack pack." data-fa="یک Instance بساز، یکی از چهار Loader را انتخاب کن، مودهای سازگار را پیدا کن یا مودپک .mrpack وارد کن.">Create an instance, choose one of four loaders, browse compatible mods or import a Modrinth .mrpack pack.</p></article></div></section>
 <section class="wrap"><div class="docs-banner"><div class="docs-copy"><i class="fa-solid fa-book-open docs-icon"></i><div><h2 data-en="Need a hand getting started?" data-fa="برای شروع راهنما می‌خواهی؟">Need a hand getting started?</h2><p data-en="Read the 1.2.0 guides for Local Accounts, four mod loaders, modpack import and troubleshooting." data-fa="راهنمای 1.2.0 درباره حساب محلی، چهار Loader، واردکردن مودپک و عیب‌یابی را بخوان.">Read the 1.2.0 guides for Local Accounts, four mod loaders, modpack import and troubleshooting.</p></div></div><a class="btn btn-ghost" href="guide/"><span data-en="Open documentation" data-fa="باز کردن مستندات">Open documentation</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></section>
 <section class="wrap section downloads" id="downloads"><div class="download-shell"><div class="download-head"><div><p class="kicker" data-en="DOWNLOAD CENTER" data-fa="مرکز دانلود">DOWNLOAD CENTER</p><h2 data-en="Versions & builds" data-fa="نسخه‌ها و بیلدها">Versions & builds</h2><p data-en="Every successful, unexpired Windows build is listed from GitHub Actions." data-fa="تمام بیلدهای موفق و منقضی‌نشده ویندوز از GitHub Actions نمایش داده می‌شوند.">Every successful, unexpired Windows build is listed from GitHub Actions.</p></div><span class="live-status"><span class="pulse"></span><span id="api-status">Connecting to GitHub</span></span></div><div class="release-list" id="release-list" aria-live="polite"><div class="empty"><i class="fa-solid fa-circle-notch fa-spin"></i> <span data-en="Loading available builds…" data-fa="در حال بارگذاری بیلدها…">Loading available builds…</span></div></div><p class="download-foot" data-en="Downloads open the matching GitHub Actions artifact. Extract the ZIP to find the Windows installer. Artifacts are retained for 30 days by GitHub Actions and may expire." data-fa="دانلودها به Artifact همان اجرای GitHub Actions وصل هستند. ZIP را استخراج کن تا فایل نصب ویندوز را ببینی. Artifactها طبق تنظیم GitHub Actions تا ۳۰ روز نگهداری می‌شوند و ممکن است منقضی شوند.">Downloads open the matching GitHub Actions artifact. Extract the ZIP to find the Windows installer. Artifacts are retained for 30 days by GitHub Actions and may expire.</p></div></section>
+
+<section class="wrap section android-downloads" id="android-downloads">
+  <div class="android-download-shell">
+    <div class="android-art"><img src="assets/android/zentrixpad-android.svg" alt="ZentrixPad Android launcher"/></div>
+    <div class="android-copy">
+      <div class="download-head">
+        <div>
+          <p class="kicker" data-en="ANDROID EDITION" data-fa="نسخه اندروید">ANDROID EDITION</p>
+          <h2 class="section-title" data-en="ZentrixPad for Android" data-fa="زنتریکس‌پد برای اندروید">ZentrixPad for Android</h2>
+          <p class="section-note" data-en="Minecraft Java on mobile, powered by OpenJDK and the ZentrixPad launcher experience." data-fa="ماینکرفت جاوا روی موبایل با OpenJDK و تجربه لانچر ZentrixPad.">Minecraft Java on mobile, powered by OpenJDK and the ZentrixPad launcher experience.</p>
+        </div>
+        <span class="live-status"><span class="pulse"></span><span id="android-api-status">Checking GitHub</span></span>
+      </div>
+      <div class="release-list" id="android-release-list" aria-live="polite">
+        <div class="empty"><i class="fa-solid fa-circle-notch fa-spin"></i> <span data-en="Loading the latest Android APK…" data-fa="در حال دریافت آخرین APK اندروید…">Loading the latest Android APK…</span></div>
+      </div>
+      <p class="download-foot" data-en="The GitHub Actions artifact ZIP contains the installable ZentrixPad-Android.apk and its SHA-256 checksum. Artifacts may expire according to GitHub retention settings." data-fa="فایل ZIP آرتیفکت GitHub Actions شامل فایل نصب ZentrixPad-Android.apk و هش SHA-256 آن است. آرتیفکت‌ها طبق تنظیم نگهداری GitHub ممکن است منقضی شوند.">The GitHub Actions artifact ZIP contains the installable ZentrixPad-Android.apk and its SHA-256 checksum. Artifacts may expire according to GitHub retention settings.</p>
+    </div>
+  </div>
+</section>
 <section class="wrap section"><div class="faq"><div><p class="kicker" data-en="GOOD TO KNOW" data-fa="نکات مهم">GOOD TO KNOW</p><h2 class="section-title" data-en="Clear expectations. Better adventures." data-fa="انتظار روشن؛ ماجراجویی بهتر.">Clear expectations. Better adventures.</h2><p class="section-note" style="margin-top:14px" data-en="A few details worth knowing before you install." data-fa="چند نکته که بهتر است پیش از نصب بدانی.">A few details worth knowing before you install.</p></div><div class="faq-list">
 <article class="faq-item"><h3 data-en="Does Local Account sign in to Microsoft?" data-fa="آیا Local Account به Microsoft وارد می‌شود؟">Does Local Account sign in to Microsoft?</h3><p data-en="No. Local Accounts are offline profiles for single-player and servers explicitly configured for offline-mode. They cannot join servers requiring authenticated Minecraft sessions." data-fa="خیر. Local Account پروفایل آفلاین برای بازی تک‌نفره و سرورهای دارای offline-mode است و به سرورهای نیازمند احراز هویت رسمی وارد نمی‌شود.">No. Local Accounts are offline profiles for single-player and servers explicitly configured for offline-mode. They cannot join servers requiring authenticated Minecraft sessions.</p></article>
 <article class="faq-item"><h3 data-en="Which mod loaders are supported?" data-fa="کدام Loaderها پشتیبانی می‌شوند؟">Which mod loaders are supported?</h3><p data-en="The integrated installer supports Fabric, Quilt, Forge and NeoForge. Local Modrinth .mrpack imports are also supported." data-fa="نصب‌کننده داخلی از Fabric، Quilt، Forge و NeoForge پشتیبانی می‌کند. واردکردن فایل محلی Modrinth با پسوند .mrpack نیز پشتیبانی می‌شود.">The integrated installer supports Fabric, Quilt, Forge and NeoForge. Local Modrinth .mrpack imports are also supported.</p></article>
@@ -79,7 +113,7 @@ html[data-theme=light]{color-scheme:light;--bg:#f4f6fc;--panel:#fff;--panel2:#f6
 </main>
 <footer><div class="wrap footer-inner"><div>© ZentrixPad · <span data-en="Independent community project" data-fa="پروژه مستقل جامعه کاربری">Independent community project</span></div><div class="footer-links"><a href="guide/" data-en="Documentation" data-fa="مستندات">Documentation</a><a href="https://github.com/hiradFRJ/ZentrixPad" target="_blank" rel="noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="https://github.com/hiradFRJ/ZentrixPad/issues" target="_blank" rel="noreferrer" data-en="Report an issue" data-fa="گزارش مشکل">Report an issue</a></div><div data-en="Not affiliated with Mojang or Microsoft." data-fa="بدون وابستگی به Mojang یا Microsoft.">Not affiliated with Mojang or Microsoft.</div></div></footer>
 <script>
-(function(){"use strict";var html=document.documentElement,lang="en",repo="hiradFRJ/ZentrixPad",artifactsUrl="https://api.github.com/repos/"+repo+"/actions/artifacts?per_page=100",workflowUrl="https://github.com/"+repo+"/actions/workflows/build-windows.yml";
+(function(){"use strict";var html=document.documentElement,lang="en",repo="hiradFRJ/ZentrixPad",artifactsUrl="https://api.github.com/repos/"+repo+"/actions/artifacts?per_page=100",workflowUrl="https://github.com/"+repo+"/actions/workflows/build-windows.yml",androidRepo="hiradFRJ/ZentrixPad-Android",androidArtifactsUrl="https://api.github.com/repos/"+androidRepo+"/actions/artifacts?per_page=100",androidWorkflowUrl="https://github.com/"+androidRepo+"/actions/workflows/android.yml";
 function t(en,fa){return lang==="fa"?fa:en}function node(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function versionOf(a){var m=/^ZentrixPad-v?([0-9]+(?:\.[0-9]+){1,3}(?:[-+][a-z0-9.-]+)?)-Windows-x64$/i.exec(a.name||"");return m?m[1]:null}
 function cmp(a,b){var x=a.split(/[.+-]/),y=b.split(/[.+-]/),n=Math.max(x.length,y.length);for(var i=0;i<n;i++){var p=x[i]===undefined?"0":x[i],q=y[i]===undefined?"0":y[i],pn=/^\d+$/.test(p),qn=/^\d+$/.test(q);if(p===q)continue;if(pn&&qn)return Number(p)>Number(q)?1:-1;return String(p).localeCompare(String(q))}return 0}
@@ -91,8 +125,53 @@ list.forEach(function(a,i){var card=node("article","release"),info=node("div","r
 document.getElementById("current-version").textContent=t("Latest build · v"+list[0].version,"آخرین بیلد · v"+list[0].version);setStatus(t("Builds synced","بیلدها به‌روز هستند"))}
 function fail(){var host=document.getElementById("release-list");host.replaceChildren();var msg=node("div","empty",t("Could not reach the GitHub Artifacts API. You can still inspect the workflow runs directly.","ارتباط با API فایل‌های GitHub برقرار نشد. می‌توانی اجراها را مستقیماً بررسی کنی."));var link=node("a","btn btn-ghost");link.href=workflowUrl;link.target="_blank";link.rel="noreferrer";link.style.marginTop="12px";link.textContent=t("Open build workflow","مشاهده Workflow ساخت");msg.appendChild(document.createElement("br"));msg.appendChild(link);host.appendChild(msg);setStatus(t("GitHub API unavailable","API گیت‌هاب در دسترس نیست"));document.getElementById("current-version").textContent=t("Latest build · unavailable","آخرین بیلد · در دسترس نیست")}
 function load(){fetch(artifactsUrl,{headers:{"Accept":"application/vnd.github+json"}}).then(function(r){if(!r.ok)throw new Error("GitHub API "+r.status);return r.json()}).then(function(d){render(d.artifacts||[])}).catch(fail)}
-document.getElementById("lang").addEventListener("click",function(){lang=lang==="en"?"fa":"en";html.lang=lang;html.dir=lang==="fa"?"rtl":"ltr";this.querySelector("span").textContent=lang==="fa"?"English":"فارسی";document.querySelectorAll("[data-en][data-fa]").forEach(function(e){e.textContent=e.getAttribute("data-"+lang)});load()});
-document.getElementById("theme").addEventListener("click",function(){var light=html.getAttribute("data-theme")!=="light";html.setAttribute("data-theme",light?"light":"dark");this.innerHTML=light?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>'});load()
+
+function renderAndroid(items){
+ var valid=items.filter(function(a){
+   return !a.expired && a.name==="ZentrixPad-Android-APK" && a.workflow_run && a.workflow_run.head_branch==="v3_openjdk";
+ });
+ valid.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)});
+ var host=document.getElementById("android-release-list");
+ var status=document.getElementById("android-api-status");
+ host.replaceChildren();
+ if(!valid.length){
+   host.appendChild(node("div","empty",t("No successful Android APK artifact is available yet.","هنوز آرتیفکت APK موفقی برای اندروید در دسترس نیست.")));
+   status.textContent=t("No Android build found","بیلد اندروید پیدا نشد");
+   return;
+ }
+ var a=valid[0],card=node("article","release"),info=node("div","release-info"),ico=node("div","release-file"),ic=node("i");
+ ic.className="fa-brands fa-android";ico.appendChild(ic);
+ var details=node("div",""),title=node("h3","","ZentrixPad Android APK"),meta=node("div","release-meta");
+ var d=node("span",""),di=node("i");di.className="fa-regular fa-calendar";d.appendChild(di);d.appendChild(document.createTextNode(" "+date(a.created_at)));meta.appendChild(d);
+ var bytes=node("span",""),bi=node("i");bi.className="fa-solid fa-hard-drive";bytes.appendChild(bi);bytes.appendChild(document.createTextNode(" "+size(a.size_in_bytes)));meta.appendChild(bytes);
+ if(a.workflow_run.head_sha)meta.appendChild(node("span","pill","BUILD "+a.workflow_run.head_sha.slice(0,7).toUpperCase()));
+ meta.appendChild(node("span","pill",t("LATEST","آخرین نسخه")));
+ details.appendChild(title);details.appendChild(meta);info.appendChild(ico);info.appendChild(details);
+ var btn=node("a","btn btn-main release-btn"),bicon=node("i");bicon.className="fa-solid fa-download";btn.appendChild(bicon);
+ btn.appendChild(document.createTextNode(" "+t("Get Android APK","دریافت APK اندروید")));
+ btn.href="https://github.com/"+androidRepo+"/actions/runs/"+a.workflow_run.id+"/artifacts/"+a.id;
+ btn.target="_blank";btn.rel="noreferrer";
+ card.appendChild(info);card.appendChild(btn);host.appendChild(card);
+ status.textContent=t("Latest Android build","آخرین بیلد اندروید");
+}
+function failAndroid(){
+ var host=document.getElementById("android-release-list"),status=document.getElementById("android-api-status");
+ host.replaceChildren();
+ var msg=node("div","empty",t("Could not reach the Android artifacts API. Open the build workflow to see recent runs.","ارتباط با API آرتیفکت‌های اندروید برقرار نشد. اجراهای اخیر را در Workflow ببینید."));
+ var link=node("a","btn btn-ghost");link.href=androidWorkflowUrl;link.target="_blank";link.rel="noreferrer";link.style.marginTop="12px";
+ link.textContent=t("Open Android build workflow","مشاهده Workflow ساخت اندروید");
+ msg.appendChild(document.createElement("br"));msg.appendChild(link);host.appendChild(msg);
+ status.textContent=t("GitHub API unavailable","API گیت‌هاب در دسترس نیست");
+}
+function loadAndroid(){
+ fetch(androidArtifactsUrl,{headers:{"Accept":"application/vnd.github+json"}})
+ .then(function(r){if(!r.ok)throw new Error("GitHub API "+r.status);return r.json()})
+ .then(function(d){renderAndroid(d.artifacts||[])})
+ .catch(failAndroid);
+}
+
+document.getElementById("lang").addEventListener("click",function(){lang=lang==="en"?"fa":"en";html.lang=lang;html.dir=lang==="fa"?"rtl":"ltr";this.querySelector("span").textContent=lang==="fa"?"English":"فارسی";document.querySelectorAll("[data-en][data-fa]").forEach(function(e){e.textContent=e.getAttribute("data-"+lang)});load();loadAndroid()});
+document.getElementById("theme").addEventListener("click",function(){var light=html.getAttribute("data-theme")!=="light";html.setAttribute("data-theme",light?"light":"dark");this.innerHTML=light?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>'});load();loadAndroid()
 })();
 </script>
 </body></html>
