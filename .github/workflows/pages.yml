@@ -44,6 +44,8 @@ jobs:
           test -f docs/assets/minecraft/grass-block.svg
           test -f docs/assets/minecraft/diamond-ore.svg
           test -f docs/assets/minecraft/nether-portal.svg
+          test -f docs/assets/zentrixpad-logo.svg
+          test -f docs/assets/android/zentrixpad-android.svg
       - name: Upload download page
         uses: actions/upload-pages-artifact@v3
         with:
