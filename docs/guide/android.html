@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263d22">
+<meta name="description" content="Install and configure ZentrixPad for Android. Download APK artifacts, choose Microsoft or Local Account, install mod loaders and troubleshoot common problems.">
+<link rel="canonical" href="https://hiradfrj.github.io/ZentrixPad/guide/android.html">
+<link rel="icon" href="../assets/minecraft/grass-block.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="../assets/minecraft-theme.css">
+<title>Android edition · ZentrixPad Docs</title>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="../"><img src="../assets/minecraft/grass-block.svg" alt=""><span>Zentrix<em>Pad</em><small>DOCUMENTATION · ANDROID</small></span></a>
+<div class="side-label" data-en="GUIDE" data-fa="راهنما">GUIDE</div>
+<nav class="side-nav" aria-label="Documentation navigation">
+<a href="index.html"><i class="fa-solid fa-house"></i><span data-en="Overview" data-fa="نمای کلی">Overview</span></a>
+<a href="getting-started.html"><i class="fa-solid fa-rocket"></i><span data-en="Getting started" data-fa="شروع سریع">Getting started</span></a>
+<a href="accounts.html"><i class="fa-solid fa-user-group"></i><span data-en="Local Accounts" data-fa="حساب‌های محلی">Local Accounts</span></a>
+<a href="loaders.html"><i class="fa-solid fa-cubes"></i><span data-en="Loaders & mods" data-fa="لودرها و مودها">Loaders & mods</span></a>
+<a href="modpacks.html"><i class="fa-solid fa-box-open"></i><span data-en="Modrinth modpacks" data-fa="مودپک‌های Modrinth">Modrinth modpacks</span></a>
+<a href="troubleshooting.html"><i class="fa-solid fa-screwdriver-wrench"></i><span data-en="Troubleshooting" data-fa="عیب‌یابی">Troubleshooting</span></a>
+<a href="android.html" class="active"><i class="fa-brands fa-android"></i><span data-en="Android edition" data-fa="نسخه اندروید">Android edition</span></a>
+</nav>
+<div class="side-bottom"><div class="side-note"><strong>ZentrixPad · Android</strong><span data-en="OpenJDK · Microsoft and Local Accounts · Mod loaders" data-fa="OpenJDK · حساب Microsoft و Local · نصب Loaderها">OpenJDK · Microsoft and Local Accounts · Mod loaders</span><br><a href="../" data-en="Visit the website ↗" data-fa="مشاهده وب‌سایت ↗">Visit the website ↗</a></div></div>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+<div class="main">
+<header class="toolbar">
+<div class="toolbar-actions"><button class="tool menu-toggle" id="menu-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button><div class="crumb"><a href="../">ZentrixPad</a> / <a href="index.html">Docs</a> / <strong>Android edition</strong></div></div>
+<div class="toolbar-actions"><label class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input class="search" type="search" placeholder="Search this page…" aria-label="Search this page"></label><button class="tool" id="language-toggle"><span id="language-label">فارسی</span></button><button class="tool" id="theme-toggle" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i></button></div>
+</header>
+<main class="content">
+<header class="page-head">
+<div class="eyebrow" data-en="ZENTRIXPAD · ANDROID EDITION" data-fa="زنتریکس‌پد · نسخه اندروید">ZENTRIXPAD · ANDROID EDITION</div>
+<h1 data-en="Minecraft Java, on Android." data-fa="ماینکرفت جاوا روی اندروید.">Minecraft Java, on Android.</h1>
+<p class="intro" data-en="A practical guide to installing the ZentrixPad Android launcher, choosing an account and preparing a game version or mod loader." data-fa="راهنمای نصب لانچر اندروید ZentrixPad، انتخاب حساب و آماده‌سازی نسخه بازی یا Mod Loader.">A practical guide to installing the ZentrixPad Android launcher, choosing an account and preparing a game version or mod loader.</p>
+<div class="meta-row"><span class="tag"><i class="fa-brands fa-android"></i> Android · APK</span><span class="tag"><i class="fa-solid fa-code-branch"></i> v3_openjdk</span><span class="tag"><i class="fa-solid fa-globe"></i> English / فارسی</span></div>
+</header>
+<section class="hero-panel" data-searchable data-keywords="download install APK GitHub Actions artifact">
+<h2 data-en="Get the current Android build" data-fa="دریافت بیلد فعلی اندروید">Get the current Android build</h2>
+<p data-en="Use the Android download card on the website. It lists the newest unexpired ZentrixPad-Android-APK artifact produced by a successful run on the v3_openjdk branch. The artifact is a ZIP, not a direct APK file." data-fa="از کارت دانلود Android در وب‌سایت استفاده کن. آن کارت جدیدترین آرتیفکت منقضی‌نشده ZentrixPad-Android-APK را که از اجرای موفق شاخه v3_openjdk ساخته شده نمایش می‌دهد. فایل دریافتی ZIP است، نه APK مستقیم.">Use the Android download card on the website. It lists the newest unexpired ZentrixPad-Android-APK artifact produced by a successful run on the v3_openjdk branch. The artifact is a ZIP, not a direct APK file.</p>
+<div class="meta-row"><a class="card-link" href="../#android-downloads"><i class="fa-solid fa-download"></i> <span data-en="Open Android downloads" data-fa="رفتن به دانلود اندروید">Open Android downloads</span></a><a class="card-link" href="https://github.com/hiradFRJ/ZentrixPad-Android/actions/workflows/android.yml" target="_blank" rel="noreferrer"><i class="fa-brands fa-github"></i> <span data-en="Build history" data-fa="تاریخچه Build">Build history</span></a></div>
+</section>
+<div class="grid three">
+<article class="card" data-searchable data-keywords="extract ZIP install APK Android">
+<div class="card-icon"><i class="fa-solid fa-file-zipper"></i></div>
+<h3 data-en="1. Extract the artifact" data-fa="۱. استخراج فایل">1. Extract the artifact</h3>
+<p data-en="Open the downloaded ZIP and extract it. It contains ZentrixPad-Android.apk and a SHA-256 checksum file." data-fa="ZIP دانلودشده را باز و Extract کن. فایل ZentrixPad-Android.apk و فایل Checksum از نوع SHA-256 در آن قرار دارند.">Open the downloaded ZIP and extract it. It contains ZentrixPad-Android.apk and a SHA-256 checksum file.</p>
+</article>
+<article class="card" data-searchable data-keywords="install Android package APK">
+<div class="card-icon"><i class="fa-brands fa-android"></i></div>
+<h3 data-en="2. Install the APK" data-fa="۲. نصب APK">2. Install the APK</h3>
+<p data-en="Open the APK on your Android device and follow the system installer. Android may ask you to allow your file manager or browser to install this package." data-fa="APK را در دستگاه اندرویدی باز کن و مراحل نصب سیستم را انجام بده. ممکن است اندروید اجازه نصب برنامه از فایل‌منیجر یا مرورگر را بخواهد.">Open the APK on your Android device and follow the system installer. Android may ask you to allow your file manager or browser to install this package.</p>
+</article>
+<article class="card" data-searchable data-keywords="start launch Java runtime OpenJDK">
+<div class="card-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+<h3 data-en="3. Start the launcher" data-fa="۳. اجرای لانچر">3. Start the launcher</h3>
+<p data-en="Open ZentrixPad, choose an account type, then select a Minecraft version. Keep an internet connection available when downloading game files or loader metadata." data-fa="ZentrixPad را اجرا کن، نوع حساب را انتخاب و سپس نسخه ماینکرفت را مشخص کن. هنگام دریافت فایل‌های بازی یا اطلاعات Loader به اینترنت متصل باش.">Open ZentrixPad, choose an account type, then select a Minecraft version. Keep an internet connection available when downloading game files or loader metadata.</p>
+</article>
+</div>
+<section class="hero-panel" data-searchable data-keywords="Microsoft Account Local Account offline online authentication">
+<h2 data-en="Choose the right account" data-fa="انتخاب نوع حساب">Choose the right account</h2>
+<p data-en="Microsoft Account uses the official sign-in flow and is required for Minecraft services and servers that verify an authenticated Minecraft session. Local Account creates an offline player profile without Microsoft sign-in. It is suitable for single-player and servers explicitly configured for offline-mode; it does not prove game ownership or bypass online authentication." data-fa="Microsoft Account از ورود رسمی استفاده می‌کند و برای سرویس‌های ماینکرفت و سرورهایی که نشست معتبر بازی را بررسی می‌کنند لازم است. Local Account یک پروفایل آفلاین بدون ورود Microsoft می‌سازد. این حساب برای بازی تک‌نفره و سرورهایی با offline-mode مناسب است؛ مالکیت بازی را تأیید نمی‌کند و احراز هویت آنلاین را دور نمی‌زند.">Microsoft Account uses the official sign-in flow and is required for Minecraft services and servers that verify an authenticated Minecraft session. Local Account creates an offline player profile without Microsoft sign-in. It is suitable for single-player and servers explicitly configured for offline-mode; it does not prove game ownership or bypass online authentication.</p>
+</section>
+<section class="hero-panel" data-searchable data-keywords="Fabric Forge NeoForge Quilt Mod Loader Local Account internet">
+<h2 data-en="Installing mod loaders" data-fa="نصب Mod Loaderها">Installing mod loaders</h2>
+<p data-en="The launcher includes workflows for Fabric, Forge, NeoForge and Quilt. Installing a loader downloads public version metadata and files from their configured sources, so an internet connection is needed. A Local Account is not a Microsoft session, but it should not be blocked from downloading or installing public loader files." data-fa="لانچر فرایندهای نصب Fabric، Forge، NeoForge و Quilt را دارد. نصب Loader اطلاعات نسخه و فایل‌ها را از منابع عمومی دریافت می‌کند؛ بنابراین اینترنت لازم است. Local Account نشست Microsoft نیست، اما نباید از دانلود یا نصب فایل‌های عمومی Loader منع شود.">The launcher includes workflows for Fabric, Forge, NeoForge and Quilt. Installing a loader downloads public version metadata and files from their configured sources, so an internet connection is needed. A Local Account is not a Microsoft session, but it should not be blocked from downloading or installing public loader files.</p>
+</section>
+<section class="hero-panel" data-searchable data-keywords="troubleshooting APK artifact install build failed">
+<h2 data-en="Troubleshooting" data-fa="عیب‌یابی">Troubleshooting</h2>
+<p data-en="If the website says no Android APK is available, check the Android workflow and open the newest run. A failed build does not publish an APK artifact. If a ZIP is expired or unavailable, return to the website and select the newest successful build. If Android refuses an APK, confirm that the file was extracted from the GitHub artifact ZIP and use the Android system installer." data-fa="اگر سایت اعلام کرد APK اندروید موجود نیست، Workflow اندروید را بررسی و جدیدترین اجرا را باز کن. Build ناموفق APK منتشر نمی‌کند. اگر ZIP منقضی یا غیرقابل‌دسترسی بود، به سایت برگرد و جدیدترین Build موفق را انتخاب کن. اگر اندروید APK را نپذیرفت، مطمئن شو فایل را از ZIP آرتیفکت GitHub استخراج کرده‌ای و از نصب‌کننده خود اندروید استفاده کن.">If the website says no Android APK is available, check the Android workflow and open the newest run. A failed build does not publish an APK artifact. If a ZIP is expired or unavailable, return to the website and select the newest successful build. If Android refuses an APK, confirm that the file was extracted from the GitHub artifact ZIP and use the Android system installer.</p>
+</section>
+</main>
+</div></div>
+<script src="assets/docs.js"></script>
+</body></html>

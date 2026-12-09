@@ -37,6 +37,7 @@ jobs:
           test -f docs/guide/loaders.html
           test -f docs/guide/modpacks.html
           test -f docs/guide/troubleshooting.html
+          test -f docs/guide/android.html
           test -f docs/guide/assets/docs.css
           test -f docs/guide/assets/docs.js
           test -f docs/assets/minecraft-theme.css
