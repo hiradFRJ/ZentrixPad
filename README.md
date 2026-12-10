@@ -15,9 +15,9 @@ ZentrixPad is an independent Windows desktop launcher built with Electron, React
 
 > ZentrixPad is an independent community project. It is not affiliated with Mojang Studios, Microsoft, FabricMC, QuiltMC or Modrinth.
 
-## ZentrixPad 2.0.0 · Overworld Edition
+## ZentrixPad 2.0.1 · Overworld Edition
 
-Version 2.0.0 brings the Minecraft world directly into the Electron app: a block-built interface, grass-and-dirt surfaces, a pixel-art Overworld scene, an item-inspired navigation system, and a matching Windows application icon. The redesigned renderer keeps the existing instance, Local Account, loader, mod and modpack workflows intact.
+Version 2.0.1 keeps the Minecraft-inspired Overworld interface introduced in 2.0.0 and fixes a Windows Local Account storage race that could prevent the launcher from starting. Account data is preserved, and transient Windows file-lock errors are retried during safe JSON replacement.
 
 ## Features
 
