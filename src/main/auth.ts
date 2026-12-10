@@ -47,7 +47,6 @@ function buildLocalAccount(nameValue: string, createdAtValue?: unknown): LocalAc
 
 async function saveDatabase(database: AccountDatabase): Promise<void> {
   await writeJson(getPaths().accountsFile, database);
-  cachedDatabase = database;
 }
 
 /**
