@@ -968,7 +968,7 @@ function App() {
         <div className="brand-lockup">
           <div className="brand-mark"><Sparkles size={18} strokeWidth={2.2} /></div>
           <span className="brand-name">Zentrix<span>Pad</span></span>
-          <span className="brand-version">{bootstrap?.appVersion ?? "2.0.0"}</span>
+          <span className="brand-version">{bootstrap?.appVersion ?? "2.0.1"}</span>
         </div>
         <div className="titlebar-center"><span className="titlebar-dot" /> MINECRAFT JAVA · OVERWORLD EDITION</div>
         <div className="window-actions">
@@ -1055,7 +1055,7 @@ function App() {
                   <div className="hero-glow hero-glow-one" />
                   <div className="hero-glow hero-glow-two" />
                   <div className="hero-content">
-                    <div className="hero-tag"><Sparkles size={13} /> ZENTRIXPAD 2.0.0 · OVERWORLD EDITION</div>
+                    <div className="hero-tag"><Sparkles size={13} /> ZENTRIXPAD 2.0.1 · OVERWORLD EDITION</div>
                     <h2>One launcher.<br /><span>Every adventure.</span></h2>
                     <p>Keep versions, settings and game files organized in one beautifully simple place.</p>
                     <button className="hero-button" onClick={openCreateDialog}>Create your first instance <ArrowRight size={16} /></button>
@@ -1384,7 +1384,7 @@ function App() {
               </section>
             )}
 
-            <footer className="app-footer"><span>ZENTRIXPAD <b>{bootstrap?.appVersion ?? "2.0.0"}</b></span><span>Independent community project · Not affiliated with Mojang or Microsoft</span><button onClick={() => void window.zentrix.openExternal("https://github.com/hiradFRJ/ZentrixPad")}>Help & feedback <ExternalLink size={12} /></button></footer>
+            <footer className="app-footer"><span>ZENTRIXPAD <b>{bootstrap?.appVersion ?? "2.0.1"}</b></span><span>Independent community project · Not affiliated with Mojang or Microsoft</span><button onClick={() => void window.zentrix.openExternal("https://github.com/hiradFRJ/ZentrixPad")}>Help & feedback <ExternalLink size={12} /></button></footer>
           </div>
         </main>
       </div>
