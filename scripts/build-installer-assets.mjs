@@ -93,7 +93,7 @@ function sidebar(uninstall=false) {
   text(im,uninstall?"UNINSTALLER":"OVERWORLD",222,1,[184,230,127]);
   text(im,uninstall?"SEE YOU AGAIN":"JAVA LAUNCHER",237,1,[210,226,194]);
   rect(im,41,252,82,1,[105,142,67]);
-  text(im,uninstall?"THANKS FOR PLAYING":"VERSION 2.0.0",261,1,[247,204,101]);
+  text(im,uninstall?"THANKS FOR PLAYING":"VERSION 2.0.1",261,1,[247,204,101]);
   text(im,uninstall?"UNTIL NEXT TIME":"BUILD YOUR WORLD",298,1,[214,232,196]);
   return im;
 }
@@ -103,7 +103,7 @@ function header() {
   for(let x=0;x<150;x+=12) rect(im,x,8,1,40,[45,65,34]);
   block(im,8,8,41);
   text(im,"ZENTRIXPAD",12,2,[242,247,224]);
-  text(im,"OVERWORLD 2.0.0",34,1,[188,231,132]);
+  text(im,"OVERWORLD 2.0.1",34,1,[188,231,132]);
   rect(im,55,48,85,2,[91,133,54]);
   return im;
 }
