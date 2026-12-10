@@ -12,6 +12,9 @@ interface AccountDatabase {
   activeAccountId: string | null;
 }
 
+let cachedDatabase: AccountDatabase | null = null;
+let databaseLoadPromise: Promise<AccountDatabase> | null = null;
+
 function validateLocalName(value: string): string {
   const name = String(value ?? "").trim();
   if (!LOCAL_NAME_PATTERN.test(name)) {
@@ -44,6 +47,7 @@ function buildLocalAccount(nameValue: string, createdAtValue?: unknown): LocalAc
 
 async function saveDatabase(database: AccountDatabase): Promise<void> {
   await writeJson(getPaths().accountsFile, database);
+  cachedDatabase = database;
 }
 
 /**
@@ -51,7 +55,7 @@ async function saveDatabase(database: AccountDatabase): Promise<void> {
  * profiles and encrypted tokens here; those profiles are converted to local
  * offline profiles by name and every token field is discarded.
  */
-async function loadDatabase(): Promise<AccountDatabase> {
+async function readDatabaseFromDisk(): Promise<AccountDatabase> {
   const paths = getPaths();
   const saved = await readJson<unknown>(paths.accountsFile, null);
 
@@ -110,6 +114,20 @@ async function loadDatabase(): Promise<AccountDatabase> {
   await saveDatabase(database);
   await writeJson<null>(paths.accountFile, null);
   return database;
+}
+
+async function loadDatabase(): Promise<AccountDatabase> {
+  if (cachedDatabase) return cachedDatabase;
+  if (databaseLoadPromise) return databaseLoadPromise;
+
+  databaseLoadPromise = readDatabaseFromDisk();
+  try {
+    const database = await databaseLoadPromise;
+    cachedDatabase = database;
+    return database;
+  } finally {
+    databaseLoadPromise = null;
+  }
 }
 
 export async function getAccounts(): Promise<LocalAccount[]> {
