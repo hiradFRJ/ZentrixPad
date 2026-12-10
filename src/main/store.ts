@@ -1,7 +1,7 @@
 import { app } from "electron";
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
-import { basename, join } from "node:path";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { basename, dirname, join } from "node:path";
 import type { InstanceConfig, LauncherSettings } from "../shared/types";
 
 export interface LauncherPaths {
@@ -63,14 +63,46 @@ export async function readJson<T>(filePath: string, fallback: T): Promise<T> {
   }
 }
 
+const WINDOWS_RENAME_RETRY_DELAYS_MS = [25, 50, 100, 200, 400, 800] as const;
+
+async function renameWithRetry(source: string, destination: string): Promise<void> {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      await rename(source, destination);
+      return;
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      const isTransientWindowsLock =
+        process.platform === "win32" &&
+        (code === "EPERM" || code === "EACCES" || code === "EBUSY");
+
+      if (!isTransientWindowsLock || attempt >= WINDOWS_RENAME_RETRY_DELAYS_MS.length) {
+        throw error;
+      }
+
+      await new Promise((resolve) =>
+        setTimeout(resolve, WINDOWS_RENAME_RETRY_DELAYS_MS[attempt])
+      );
+    }
+  }
+}
+
 export async function writeJson<T>(filePath: string, value: T): Promise<void> {
-  await mkdir(join(filePath, ".."), { recursive: true });
-  const temporary = join(
-    filePath.substring(0, filePath.length - basename(filePath).length),
-    `.${basename(filePath)}.${randomUUID()}.tmp`
-  );
-  await writeFile(temporary, JSON.stringify(value, null, 2), "utf8");
-  await rename(temporary, filePath);
+  const directory = dirname(filePath);
+  const temporary = join(directory, `.${basename(filePath)}.${randomUUID()}.tmp`);
+
+  await mkdir(directory, { recursive: true });
+
+  try {
+    await writeFile(temporary, JSON.stringify(value, null, 2), {
+      encoding: "utf8",
+      flag: "wx"
+    });
+    await renameWithRetry(temporary, filePath);
+  } catch (error) {
+    await rm(temporary, { force: true }).catch(() => undefined);
+    throw error;
+  }
 }
 
 export async function getSettings(): Promise<LauncherSettings> {
