@@ -1,3 +1,16 @@
+# ZentrixPad 2.0.1
+
+## Fixed
+- Prevented concurrent account-database migrations during application bootstrap, avoiding competing writes to `accounts.json`.
+- Added bounded retries for transient Windows file-lock errors (`EPERM`, `EACCES`, and `EBUSY`) during atomic JSON replacement.
+- Cleaned up temporary JSON files after unsuccessful writes while preserving the previous saved file.
+
+## Compatibility
+- Preserved existing Local Accounts and the current account database format.
+- No account data is deleted as part of this fix.
+
+---
+
 # ZentrixPad 2.0.0
 
 ## Minecraft · Overworld Edition
