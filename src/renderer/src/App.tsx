@@ -484,6 +484,14 @@ function App() {
     root.style.zoom = `${Math.max(80, Math.min(125, zoom)) / 100}`;
   }
 
+  function persistPreferences(next: LauncherSettings) {
+    setSettings(next);
+    applyPreferences(next.theme, next.language, next.zoom);
+    void window.zentrix.saveSettings(next).then(setSettings).catch(() => {
+      notify("Could not save settings.", "error");
+    });
+  }
+
   useEffect(() => {
     if (booting) return;
     applyPreferences(settings.theme, settings.language, settings.zoom);
@@ -902,11 +910,7 @@ function App() {
   function toggleTheme() {
     const theme: ThemeMode = settings.theme === "dark" ? "light" : "dark";
     const next = { ...settings, theme };
-    setSettings(next);
-    applyPreferences(next.theme, next.language, next.zoom);
-    void window.zentrix.saveSettings(next).then(setSettings).catch(() => {
-      notify("Theme could not be saved.", "error");
-    });
+    persistPreferences(next);
   }
 
   function openTutorial() {
@@ -936,7 +940,7 @@ function App() {
     }).catch((error) => {
       if (active) notify(error instanceof Error ? error.message : "Could not load mods.", "error");
     });
-    if (selectedInstance.modLoader === "fabric" || selectedInstance.modLoader === "quilt") {
+    if (modLoaderReady) {
       void window.zentrix.searchMods(selectedInstance.id, modQuery, modSort).then((mods) => {
         if (active) setModResults(mods);
       }).catch(() => { if (active) setModResults([]); });
@@ -944,7 +948,7 @@ function App() {
       setModResults([]);
     }
     return () => { active = false; };
-  }, [page, selectedId, modSort]);
+  }, [page, selectedId, modSort, modLoaderReady]);
 
   if (booting) {
     return (
@@ -1033,7 +1037,7 @@ function App() {
             <div className="page-topline">
               <div className="breadcrumb"><span>ZENTRIXPAD</span><ChevronRight size={13} /><strong>{page === "home" ? "OVERVIEW" : page === "instances" ? "INSTANCES" : page === "mods" ? "MODS" : "SETTINGS"}</strong></div>
               <div className="topline-actions">
-                <button className="language-switch" title="Switch language" onClick={() => { const language: AppLanguage = settings.language === "fa" ? "en" : "fa"; const next = { ...settings, language }; setSettings(next); applyPreferences(next.theme, next.language, next.zoom); void window.zentrix.saveSettings(next).then(setSettings).catch(() => notify("Could not save settings.", "error")); }}>{settings.language === "fa" ? "EN" : "فا"}</button>
+                <button className="language-switch" title="Switch language" onClick={() => { const language: AppLanguage = settings.language === "fa" ? "en" : "fa"; persistPreferences({ ...settings, language }); }}>{settings.language === "fa" ? "EN" : "فا"}</button>
                 <button className="icon-button" title="Toggle theme" onClick={toggleTheme}>{settings.theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}</button>
                 <div className="topline-divider" />
                 <div className="version-pill"><span /> Minecraft {latestRelease}</div>
@@ -1299,8 +1303,8 @@ function App() {
                   <div className="settings-card">
                     <div className="settings-card-heading"><div className="settings-card-icon"><Sun size={18} /></div><div><h3>Appearance</h3><p>Choose the look that feels right.</p></div></div>
                     <div className="theme-choices">
-                      <button className={settings.theme === "dark" ? "theme-choice chosen" : "theme-choice"} onClick={() => { setSettings((current) => ({ ...current, theme: "dark" })); applyPreferences("dark", settings.language, settings.zoom); }}><div className="theme-preview dark-preview"><div /><div /><div /></div><span>Dark mode</span>{settings.theme === "dark" && <Check size={15} />}</button>
-                      <button className={settings.theme === "light" ? "theme-choice chosen" : "theme-choice"} onClick={() => { setSettings((current) => ({ ...current, theme: "light" })); applyPreferences("light", settings.language, settings.zoom); }}><div className="theme-preview light-preview"><div /><div /><div /></div><span>Light mode</span>{settings.theme === "light" && <Check size={15} />}</button>
+                      <button className={settings.theme === "dark" ? "theme-choice chosen" : "theme-choice"} onClick={() => persistPreferences({ ...settings, theme: "dark" })}><div className="theme-preview dark-preview"><div /><div /><div /></div><span>Dark mode</span>{settings.theme === "dark" && <Check size={15} />}</button>
+                      <button className={settings.theme === "light" ? "theme-choice chosen" : "theme-choice"} onClick={() => persistPreferences({ ...settings, theme: "light" })}><div className="theme-preview light-preview"><div /><div /><div /></div><span>Light mode</span>{settings.theme === "light" && <Check size={15} />}</button>
                     </div>
                   </div>
 
@@ -1308,12 +1312,12 @@ function App() {
                     <div className="settings-card-heading"><div className="settings-card-icon purple"><SlidersHorizontal size={18} /></div><div><h3>Language & zoom</h3><p>Choose your interface language and comfortable size.</p></div></div>
                     <label className="field-label">Language</label>
                     <div className="theme-choices language-choices">
-                      <button className={settings.language === "en" ? "theme-choice chosen" : "theme-choice"} onClick={() => { const next = { ...settings, language: "en" as AppLanguage }; setSettings(next); applyPreferences(next.theme, next.language, next.zoom); }}><span className="language-badge">EN</span><span>English</span>{settings.language === "en" && <Check size={15} />}</button>
-                      <button className={settings.language === "fa" ? "theme-choice chosen" : "theme-choice"} onClick={() => { const next = { ...settings, language: "fa" as AppLanguage }; setSettings(next); applyPreferences(next.theme, next.language, next.zoom); }}><span className="language-badge">فا</span><span>فارسی</span>{settings.language === "fa" && <Check size={15} />}</button>
+                      <button className={settings.language === "en" ? "theme-choice chosen" : "theme-choice"} onClick={() => persistPreferences({ ...settings, language: "en" })}><span className="language-badge">EN</span><span>English</span>{settings.language === "en" && <Check size={15} />}</button>
+                      <button className={settings.language === "fa" ? "theme-choice chosen" : "theme-choice"} onClick={() => persistPreferences({ ...settings, language: "fa" })}><span className="language-badge">فا</span><span>فارسی</span>{settings.language === "fa" && <Check size={15} />}</button>
                     </div>
                     <div className="memory-row zoom-row"><label className="field-label">Interface zoom</label><strong>{settings.zoom}%</strong></div>
-                    <input className="range-input zoom-range" type="range" min="80" max="125" step="5" value={settings.zoom} onChange={(event) => { const zoom = Number(event.target.value); const next = { ...settings, zoom }; setSettings(next); applyPreferences(next.theme, next.language, next.zoom); }} />
-                    <div className="zoom-scale"><span>80%</span><button className="text-button" onClick={() => { const next = { ...settings, zoom: 100 }; setSettings(next); applyPreferences(next.theme, next.language, next.zoom); }}>Reset</button><span>125%</span></div>
+                    <input className="range-input zoom-range" type="range" min="80" max="125" step="5" value={settings.zoom} onChange={(event) => persistPreferences({ ...settings, zoom: Number(event.target.value) })} />
+                    <div className="zoom-scale"><span>80%</span><button className="text-button" onClick={() => persistPreferences({ ...settings, zoom: 100 })}>Reset</button><span>125%</span></div>
                   </div>
 
                   <div className="settings-card">

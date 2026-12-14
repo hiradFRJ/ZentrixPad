@@ -116,6 +116,11 @@ html[data-theme=light]{color-scheme:light;--bg:#f4f6fc;--panel:#fff;--panel2:#f6
 <script>
 (function(){"use strict";var html=document.documentElement,lang="en",repo="hiradFRJ/ZentrixPad",artifactsUrl="https://api.github.com/repos/"+repo+"/actions/artifacts?per_page=100",workflowUrl="https://github.com/"+repo+"/actions/workflows/build-windows.yml",androidRepo="hiradFRJ/ZentrixPad-Android",androidArtifactsUrl="https://api.github.com/repos/"+androidRepo+"/actions/artifacts?per_page=100",androidWorkflowUrl="https://github.com/"+androidRepo+"/actions/workflows/android.yml";
 function t(en,fa){return lang==="fa"?fa:en}function node(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function safeStorageGet(key){try{return localStorage.getItem(key)}catch(e){return null}}
+function safeStorageSet(key,value){try{localStorage.setItem(key,value)}catch(e){}}
+function applyLanguage(next){lang=next==="fa"?"fa":"en";html.lang=lang;html.dir=lang==="fa"?"rtl":"ltr";var langButton=document.getElementById("lang");if(langButton){langButton.querySelector("span").textContent=lang==="fa"?"English":"فارسی";langButton.setAttribute("aria-label",lang==="fa"?"تغییر زبان به انگلیسی":"Switch to Persian")}
+document.querySelectorAll("[data-en][data-fa]").forEach(function(e){e.textContent=e.getAttribute("data-"+lang)})}
+function applyTheme(next){var theme=next==="light"?"light":"dark";html.setAttribute("data-theme",theme);var themeButton=document.getElementById("theme");if(themeButton){themeButton.innerHTML=theme==="light"?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>';themeButton.setAttribute("aria-label",theme==="light"?"تغییر به حالت تاریک":"Switch to light mode");themeButton.setAttribute("title",theme==="light"?"تغییر به حالت تاریک":"Switch to light mode")}document.querySelector('meta[name="theme-color"]').setAttribute("content",theme==="light"?"#f4f6fc":"#090b16")}
 function versionOf(a){var m=/^ZentrixPad-v?([0-9]+(?:\.[0-9]+){1,3}(?:[-+][a-z0-9.-]+)?)-Windows-x64$/i.exec(a.name||"");return m?m[1]:null}
 function cmp(a,b){var x=a.split(/[.+-]/),y=b.split(/[.+-]/),n=Math.max(x.length,y.length);for(var i=0;i<n;i++){var p=x[i]===undefined?"0":x[i],q=y[i]===undefined?"0":y[i],pn=/^\d+$/.test(p),qn=/^\d+$/.test(q);if(p===q)continue;if(pn&&qn)return Number(p)>Number(q)?1:-1;return String(p).localeCompare(String(q))}return 0}
 function size(n){return n>=1073741824?(n/1073741824).toFixed(2)+" GB":Math.round(n/1048576)+" MB"}function date(s){try{return new Date(s).toLocaleDateString(lang==="fa"?"fa-IR":"en-US",{year:"numeric",month:"short",day:"numeric"})}catch(e){return ""}}
@@ -171,8 +176,12 @@ function loadAndroid(){
  .catch(failAndroid);
 }
 
-document.getElementById("lang").addEventListener("click",function(){lang=lang==="en"?"fa":"en";html.lang=lang;html.dir=lang==="fa"?"rtl":"ltr";this.querySelector("span").textContent=lang==="fa"?"English":"فارسی";document.querySelectorAll("[data-en][data-fa]").forEach(function(e){e.textContent=e.getAttribute("data-"+lang)});load();loadAndroid()});
-document.getElementById("theme").addEventListener("click",function(){var light=html.getAttribute("data-theme")!=="light";html.setAttribute("data-theme",light?"light":"dark");this.innerHTML=light?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>'});load();loadAndroid()
+document.getElementById("lang").addEventListener("click",function(){applyLanguage(lang==="en"?"fa":"en");safeStorageSet("zentrixpad.language",lang);load();loadAndroid()});
+document.getElementById("theme").addEventListener("click",function(){var theme=html.getAttribute("data-theme")==="light"?"dark":"light";applyTheme(theme);safeStorageSet("zentrixpad.theme",theme)});
+var savedLanguage=safeStorageGet("zentrixpad.language"),savedTheme=safeStorageGet("zentrixpad.theme");
+applyLanguage(savedLanguage==="fa"?"fa":"en");
+if(savedTheme==="light"||savedTheme==="dark"){applyTheme(savedTheme)}else{applyTheme(window.matchMedia&&window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark")}
+load();loadAndroid()
 })();
 </script>
 </body></html>
